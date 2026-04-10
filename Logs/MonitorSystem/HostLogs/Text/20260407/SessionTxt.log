@@ -1,0 +1,54 @@
++----------------------------------------------------------------------------+
+| Å° Session Text Log -Ver.0.00-                                             |
+|   + App Name     = MonitorSystem Version 1.0.0                             |
+|   + Start  Time  = 26/04/07 11:15:04                                       |
+|   + Latest Time  = 26/04/07 11:15:14                                       |
+|   + Latest Index = 00009/00044                                             |
++-----+-----------------+-+--------------------------------------------------+
+|Index|   Date / Time   |F| Text Log Data                                    |
++-----+-----------------+-+--------------------------------------------------+
+|00001|26/04/07 10:03:52| |Event log start by Func:LogStart.
+|00002|26/04/07 10:03:52| |Initialization by the implementation of the LogControl module
+|00003|26/04/07 10:03:52| |Setting by LogSetConfig[limited history date30]
+|00004|26/04/07 10:03:52| |Setting by LogSetConfig [Limited Capacity0]
+|00005|26/04/07 10:03:52| |Realize the history of the log
+|00006|26/04/07 10:03:52| |The process in the mfunRenewLogFolder log[D:\Scientech\K019090194\Logs\MonitorSystem\HostLogs\Text\20260407] failed to generate in new folder
+|00007|26/04/07 10:03:52| |Event log stop by Func:LogStop.
+|00008|26/04/07 10:03:52| |Event log start by Func:LogStart.
+|00009|26/04/07 10:03:52| |LogSetConfig completes processing according to the set limits
+|00010|26/04/07 10:04:28| |The stopped LogControl log is performed by the module.
+|00011|26/04/07 10:04:28| |Event log stop by Func:LogStop.
+|00012|26/04/07 10:06:08| |Event log start by Func:LogStart.
+|00013|26/04/07 10:06:08| |Initialization by the implementation of the LogControl module
+|00014|26/04/07 10:06:08| |Setting by LogSetConfig[limited history date30]
+|00015|26/04/07 10:06:08| |Setting by LogSetConfig [Limited Capacity0]
+|00016|26/04/07 10:06:08| |Realize the history of the log
+|00017|26/04/07 10:06:08| |The process in the mfunRenewLogFolder log[D:\Scientech\K019090194\Logs\MonitorSystem\HostLogs\Text\20260407] failed to generate in new folder
+|00018|26/04/07 10:06:08| |Event log stop by Func:LogStop.
+|00019|26/04/07 10:06:09| |Event log start by Func:LogStart.
+|00020|26/04/07 10:06:09| |LogSetConfig completes processing according to the set limits
+|00021|26/04/07 11:04:21| |The stopped LogControl log is performed by the module.
+|00022|26/04/07 11:04:21| |Event log stop by Func:LogStop.
+|00023|26/04/07 11:13:03| |Event log start by Func:LogStart.
+|00024|26/04/07 11:13:03| |Initialization by the implementation of the LogControl module
+|00025|26/04/07 11:13:03| |Setting by LogSetConfig[limited history date30]
+|00026|26/04/07 11:13:03| |Setting by LogSetConfig [Limited Capacity0]
+|00027|26/04/07 11:13:03| |Realize the history of the log
+|00028|26/04/07 11:13:03| |The process in the mfunRenewLogFolder log[D:\Scientech\K019090194\Logs\MonitorSystem\HostLogs\Text\20260407] failed to generate in new folder
+|00029|26/04/07 11:13:03| |Event log stop by Func:LogStop.
+|00030|26/04/07 11:13:03| |Event log start by Func:LogStart.
+|00031|26/04/07 11:13:03| |LogSetConfig completes processing according to the set limits
+|00032|26/04/07 11:13:15| |The stopped LogControl log is performed by the module.
+|00033|26/04/07 11:13:15| |Event log stop by Func:LogStop.
+|00034|26/04/07 11:15:04| |Event log start by Func:LogStart.
+|00035|26/04/07 11:15:04| |Initialization by the implementation of the LogControl module
+|00036|26/04/07 11:15:04| |Setting by LogSetConfig[limited history date30]
+|00037|26/04/07 11:15:04| |Setting by LogSetConfig [Limited Capacity0]
+|00038|26/04/07 11:15:04| |Realize the history of the log
+|00039|26/04/07 11:15:04| |The process in the mfunRenewLogFolder log[D:\Scientech\K019090194\Logs\MonitorSystem\HostLogs\Text\20260407] failed to generate in new folder
+|00040|26/04/07 11:15:04| |Event log stop by Func:LogStop.
+|00041|26/04/07 11:15:04| |Event log start by Func:LogStart.
+|00042|26/04/07 11:15:04| |LogSetConfig completes processing according to the set limits
+|00043|26/04/07 11:15:14| |The stopped LogControl log is performed by the module.
+|00044|26/04/07 11:15:14| |Event log stop by Func:LogStop.
++-----+-----------------+-+

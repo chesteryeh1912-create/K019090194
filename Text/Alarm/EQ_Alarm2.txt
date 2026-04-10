@@ -1,0 +1,161 @@
+;------------------------------------------------------------------------------------------
+;
+;   Monitor System
+;
+;	File name : EQ_Alarm2.txt
+;
+;	Convert-Date :
+;
+;------------------------------------------------------------------------------------------
+;	Item	A. Alarm ID
+;               B. Alarm text: up to 15 half-characters
+;               C. Screen display: 0 = not displayed, 1 = display
+;               D. Data log: 0 = not save, 1 = save
+;		E. Display color: 0 = green (message only), 1 = red (critical alarm), 2 = yellow (alarm)
+;               F. Alarm level:	0x0 = Host unsued, 0x1 = concerning humman safety, 0x2 = concerning position(equitment) safety,
+;                     		0x3 = parameter control Alarm, 0x4 = parameter control error
+;                     		0x5 = turn-off impossible(permanently error), 0x6 = position status alarm(warning for equipment status)
+;				0x7 = attention flag
+;               G. Error code
+;               H. Alarm attribute: 0 = no alarm, 1 = wait alarm
+;               I. Bz on/off: 0x00 = manual off, 0x01 = manual on, 0x10 =  auto off, 0x11 = auto on
+;               J. C'Stop on/off: 0x00 = schedulerOFF off, 0x01 = schedulerOFF on, 0x10 = schedulerON off, 0x11 = schedulerON on
+;		K. Input stop: 0 = off, 1 = stop
+;               L. Loader stop: 0 = off, 1 = stop
+;               M. Unit number: used 0-99
+;               N. Retry: 0 = invalid, 1 = valid
+;               O. Continue: 0 = disabled, 1 = enabled
+;               P. Forced: 0 = invalid, 1 = valid
+;               Q. Stop: 0 = invalid, 1 = valid
+;
+;        0         1         2         3         4
+;234,12345678901234567890123456789012345678901234567890,1,1,1,1,1234,1,12,12,1,1,1234,1,1,1,1
+;-A-,------------------------B-------------------------,C,D,E,F,-G--,H,I-,J-,K,L,-M--,N,O,P,Q
+1000,Air pressure error                                ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1001,Vacuum pump#1 sensor off                          ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1002,(M0201) FFU1 Alarm                                ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1003,(M0202) FFU2 Alarm                                ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1004,(M0203) FFU3 Alarm                                ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1005,                                                  ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1006,                                                  ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1007,PC-PLC communication time out                     ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1008,                                                  ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1009,                                                  ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1010,Load robot communication error                    ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1011,Load robot cycle time over                        ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1012,Load robot sensor error                           ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1013,                                                  ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1014,                                                  ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1015,                                                  ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1016,                                                  ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1017,                                                  ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1018,                                                  ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1019,                                                  ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1020,                                                  ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1021,                                                  ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1022,                                                  ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1023,                                                  ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1024,                                                  ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1025,                                                  ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1026,                                                  ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1027,                                                  ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1028,                                                  ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1029,                                                  ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1030,                                                  ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1031,                                                  ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1100,LP1 inside shutter cycle time over                ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1101,LP2 inside shutter cycle time over                ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1102,LP1 OHT shutter cycle time over                   ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1103,LP2 OHT shutter cycle time over                   ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1104,IU1 inside shutter cycle time over                ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1105,IU2 inside shutter cycle time over                ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1106,FLU1 mapping sensor1 fwd/bwd cycle time over      ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1107,FLU2 mapping sensor2 fwd/bwd cycle time over      ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1108,FLU1 frame chuck cycle time over                  ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1109,FLU2 frame chuck cycle time over                  ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1110,FLU1 frame chuck up/down (upper) cycle time over  ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1111,FLU2 frame chuck up/down (upper) cycle time over  ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1112,FLU1 frame chuck up/down (lower) cycle time over  ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1113,FLU2 frame chuck up/down (lower) cycle time over  ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1114,Aligner 1 chuck cycle time over                   ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1115,Aligner 1 pusher side chuck cycle time over       ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1116,ID reader fwd/bwd cycle time over                 ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1117,Turn table frame loading pin cycle time over      ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1118,Glass demount up/down cycle time over             ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1119,Glass aligner chuck cycle time over               ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1120,Glass aligner up/down cycle time over             ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1121,Dancer Roller Up/Down position Time over          ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1122,Peel feed roller air chuck pressure low error     ,1,1,1,5,0002,1,00,00,0,0,0001,1,1,1,0
+1123,Peel wind roller air chuck pressure low error     ,1,1,1,5,0002,1,00,00,0,0,0001,1,1,1,0
+1124,                                                  ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1125,Laser marker cycle time out                       ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1126,                                                  ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1127,Peeling tape feeding error                        ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1128,                                                  ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1129,Peeling head AS roller set error                  ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1130,Turn table 1 size detection error                 ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1131,Turn table 2 size detection error                 ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1132,Glass demounter head size detection error         ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1133,Exhaust(Demounter) pressure error                 ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1134,                                                  ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1135,Load robot teaching mode error                    ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1136,Glass unload robot teaching mode error            ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1137,                                                  ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1138,Aligner 2 chuck cycle time over                   ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1139,                                                  ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1140,                                                  ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1141,                                                  ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1142,Turn table1 wafer vacuum error                    ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1143,Turn table2 wafer vacuum error                    ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1144,Turn table1 dicing tape vacuum error              ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1145,Turn table2 dicing tape vacuum error              ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1146,Turn table1 frame vacuum error                    ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1147,Turn table2 frame vacuum error                    ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1200,LP1 inside shutter simultaneous input error       ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1201,LP2 inside shutter simultaneous input error       ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1202,LP1 OHT shutter simultaneous input error          ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1203,LP2 OHT shutter simultaneous input error          ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1204,IU1 inside shutter simultaneous input error       ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1205,IU2 inside shutter simultaneous input error       ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1206,Mapping sensor1 fwd/bwd simultaneous input error  ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1207,Mapping sensor2 fwd/bwd simultaneous input error  ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1208,FLU1 frame chuck simultaneous input error         ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1209,FLU2 frame chuck simultaneous input error         ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1210,FLU1 frame chuck up/down(upper) simultaneous input,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1211,FLU2 frame chuck up/down(upper) simultaneous input,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1212,FLU1 frame chuck up/down(lower) simultaneous input,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1213,FLU2 frame chuck up/down(lower) simultaneous input,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1214,Aligner 1 Chuck simultaneous input error          ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1215,Aligner 2 data error                              ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1216,ID reader fwd/bwd simultaneous input error        ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1217,Turn table frame loading pin simultaneous input   ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1218,Glass demount up/down simultaneous input error    ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1219,Glass aligner chuck simultaneous input error      ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1220,Glass aligner up/down simultaneous input error    ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1221,Peeling unit dancer roller simultaneous input     ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1222,Turn table1 wafer vacuum sensor error             ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1223,Turn table1 tape vacuum sensor error              ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1224,Turn table1 frame vacuum sensor error             ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1225,Turn table2 wafer vacuum sensor error             ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1226,Turn table2 tape vacuum sensor error              ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1227,Turn table2 frame vacuum sensor error             ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1228,Aligner 1 head vacuum sensor error                ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1229,Glass demount head vacuum sensor error            ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1230,Aligner 2 head vacuum sensor error                ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1231,LP1 cassette detection error                      ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1232,LP2 cassette detection error                      ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1233,FLU1 upper stage data error                       ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1234,FLU2 upper stage data error                       ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1235,FLU1 lower stage data error                       ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1236,FLU2 lower stage data error                       ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1237,Load robot data error                             ,1,1,1,1,0002,1,00,00,0,0,0001,0,0,0,0
+1238,Aligner 1 data error                              ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1239,Laser stage data error                            ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1240,Laser hood data error                             ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1241,Peeling stage data error                          ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1242,Glass demount head data error                     ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1243,Glass aligner data error                          ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1244,IU1 upper tray data error                         ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1245,IU1 lower tray data error                         ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1246,IU2 upper tray data error                         ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0
+1247,IU2 lower tray data error                         ,1,1,1,5,0002,1,00,00,0,0,0001,0,0,0,0

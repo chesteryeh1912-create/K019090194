@@ -1,0 +1,161 @@
+;------------------------------------------------------------------------------------------
+;
+;   Monitor System
+;
+;	File name : GUP_Alarm.txt
+;
+;	Convert-Date :
+;
+;------------------------------------------------------------------------------------------
+;	Item	A. Alarm ID
+;               B. Alarm text: up to 15 half-characters
+;               C. Screen display: 0 = not displayed, 1 = display
+;               D. Data log: 0 = not save, 1 = save
+;		E. Display color: 0 = green (message only), 1 = red (critical alarm), 2 = yellow (alarm)
+;               F. Alarm level:	0x0 = Host unsued, 0x1 = concerning humman safety, 0x2 = concerning position(equitment) safety,
+;                     		0x3 = parameter control Alarm, 0x4 = parameter control error
+;                     		0x5 = turn-off impossible(permanently error), 0x6 = position status alarm(warning for equipment status)
+;				0x7 = attention flag
+;               G. Error code
+;               H. Alarm attribute: 0 = no alarm, 1 = wait alarm
+;               I. Bz on/off: 0x00 = manual off, 0x01 = manual on, 0x10 =  auto off, 0x11 = auto on
+;               J. C'Stop on/off: 0x00 = schedulerOFF off, 0x01 = schedulerOFF on, 0x10 = schedulerON off, 0x11 = schedulerON on
+;		K. Input stop: 0 = off, 1 = stop
+;               L. Loader stop: 0 = off, 1 = stop
+;               M. Unit number: used 0-99
+;               N. Retry: 0 = invalid, 1 = valid
+;               O. Continue: 0 = disabled, 1 = enabled
+;               P. Forced: 0 = invalid, 1 = valid
+;               Q. Stop: 0 = invalid, 1 = valid
+;
+;        0         1         2         3         4
+;234,12345678901234567890123456789012345678901234567890,1,1,1,1,1234,1,12,12,1,1,1234,1,1,1,1
+;-A-,------------------------B-------------------------,C,D,E,F,-G--,H,I-,J-,K,L,-M--,N,O,P,Q
+4001,Emergency stop                                    ,1,1,1,1,0005,1,00,00,0,0,0001,0,0,0,0
+4002,Servo error                                       ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4003,                                                  ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4004,Spare system error                                ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4005,Spare system error                                ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4006,Spare system error                                ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4007,Spare system error                                ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4008,Safety door error                                 ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4009,Spare system error                                ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4010,Spare system error                                ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4011,Spare system error                                ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4012,Spare system error                                ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4013,Spare system error                                ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4014,Spare system error                                ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4015,Spare system error                                ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4016,Spare system error                                ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4100,Glass unload unit air pressure error              ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4101,Glass unload unit vacuum pressure error           ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4102,                                                  ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4103,                                                  ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4104,Spare error                                       ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4105,Spare error                                       ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4106,Spare error                                       ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4107,Spare error                                       ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4108,GP1 dock cycle time over                          ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4109,GP2 dock cycle time over                          ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4110,Spare error                                       ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4111,Spare error                                       ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4112,Spare error                                       ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4113,Spare error                                       ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4114,Spare error                                       ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4115,Demounter - GUL communication error               ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4116,Glass robot communication error                   ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4117,Glass robot error                                 ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4118,Glass robot cycle over                            ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4119,Spare error                                       ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4120,Spare error                                       ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4121,Spare error                                       ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4122,Spare error                                       ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4123,Spare error                                       ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4124,Spare error                                       ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4125,Spare error                                       ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4126,Spare error                                       ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4127,Spare error                                       ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4128,Spare error                                       ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4129,Spare error                                       ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4130,Spare error                                       ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4131,Spare error                                       ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4132,                                                  ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4133,Temporary stage data error                        ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4134,Glass robot data error                            ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4135,GC1 data error                                    ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4136,GC2 data error                                    ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4137,Spare cycle time elapsed                          ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4138,Glass robot handling error                        ,1,1,1,5,0005,1,00,00,0,0,0001,1,0,0,0
+4139,Spare cycle time elapsed                          ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4140,Spare cycle time elapsed                          ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4141,Spare cycle time elapsed                          ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4142,Spare cycle time elapsed                          ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4143,Spare cycle time elapsed                          ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4144,Spare cycle time elapsed                          ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4145,Exhaust1 (Glass unload unit) pressure error       ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4146,Exhaust2 (Glass unload unit) pressure error       ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4147,                                                  ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4200,Glass robot vacuum error                          ,1,1,1,5,0005,1,00,00,0,0,0001,1,0,0,0
+4201,Error auto                                        ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4202,Error auto                                        ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4203,Error auto                                        ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4204,Error auto                                        ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4205,Error auto                                        ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4206,Error auto                                        ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4207,Error auto                                        ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4208,Error auto                                        ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4209,Error auto                                        ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4210,Error auto                                        ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4211,Error auto                                        ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4212,Error auto                                        ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4213,Error auto                                        ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4214,Glass unload port1 mapping error                  ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4215,Glass unload port2 mapping error                  ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4216,Error auto                                        ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4217,Error auto                                        ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4218,Error auto                                        ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4219,Error auto                                        ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4220,Glass unload port1 error                          ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4221,Glass unload port2 error                          ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4222,Error auto                                        ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4223,Error auto                                        ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4224,GUP1 TP4 timeout error                            ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,1,0
+4225,GUP1 error(OHT)                                   ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4226,GUP1 access violation LD(OHT)                     ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,1,0
+4227,Access mode violation GP1 ULD                     ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4228,GUP2 TP4 timeout error                            ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,1,0
+4229,GUP2 error(OHT)                                   ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4230,GUP2 access violation LD(OHT)                     ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,1,0
+4231,Access mode violation GP2 ULD                     ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4300,GUP1 receive the signal timed out at step6        ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4301,GUP1 receive the signal timed out at step13       ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4302,GUP2 receive the signal timed out at step6        ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4303,GUP2 receive the signal timed out at step13       ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4304,Glass robot mapping motion time out               ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4305,Glass robot glass aligner get motion time out     ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4306,Glass robot glass port put motion time out        ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4307,Glass robot glass exist idle time is too long     ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4308,                                                  ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4309,                                                  ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4310,                                                  ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4311,                                                  ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4312,                                                  ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4313,                                                  ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4314,                                                  ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4315,                                                  ,1,1,1,5,0005,1,00,00,0,0,0001,0,0,0,0
+4316,GUP1 RFID read error                              ,1,1,0,6,0005,1,00,00,0,0,0001,0,0,0,1
+4317,GUP2 RFID read error                              ,1,1,0,6,0005,1,00,00,0,0,0001,0,0,0,1
+4318,Glass cassette 1 request                          ,1,1,0,6,0005,1,00,00,0,0,0001,0,0,0,1
+4319,Glass cassette 2 request                          ,1,1,0,6,0005,1,00,00,0,0,0001,0,0,0,1
+4320,AL glass slot data error                          ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,1
+4321,TMP glass slot data error                         ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,1
+4322,Robot glass slot data error                       ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,1
+4323,Glass exist (robot and TMP st.)                   ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,1
+4324,                                                  ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,1
+4325,Glass unload port1 cassette change request        ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,1
+4326,Glass unload port2 cassette change request        ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,1
+4327,Glass unload port1 glass protrusion               ,1,1,2,6,0005,1,00,00,0,0,0001,0,0,0,1
+4328,Glass unload port2 glass protrusion               ,1,1,2,6,0005,1,00,00,0,0,0001,0,0,0,1
+4329,Glass unload port1 cassette exist warning         ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,1
+4330,Glass unload port2 cassette exist warning         ,1,1,2,6,0005,1,00,00,0,0,0001,0,0,0,1
+4331,Spare warning                                     ,1,1,2,6,0005,1,00,00,0,0,0001,0,0,0,1

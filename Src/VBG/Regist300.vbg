@@ -1,0 +1,3 @@
+VBGROUP 5.0
+StartupProject=..\MonitorSystem\Vbp\MonitorSystem.vbp
+Project=..\TxtDBUtility\Vbp\TxtDBUtility.vbp

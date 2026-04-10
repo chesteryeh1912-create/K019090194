@@ -1,0 +1,93 @@
+;------------------------------------------------------------------------------------------
+;
+;   Monitor System
+;
+;	File name : EQ_Alarm1.txt
+;
+;	Convert-Date :
+;
+;------------------------------------------------------------------------------------------
+;	Item	A. Alarm ID
+;               B. Alarm text: up to 15 half-characters
+;               C. Screen display: 0 = not displayed, 1 = display
+;               D. Data log: 0 = not save, 1 = save
+;		E. Display color: 0 = green (message only), 1 = red (critical alarm), 2 = yellow (alarm)
+;               F. Alarm level:	0x0 = Host unsued, 0x1 = concerning humman safety, 0x2 = concerning position(equitment) safety,
+;                     		0x3 = parameter control Alarm, 0x4 = parameter control error
+;                     		0x5 = turn-off impossible(permanently error), 0x6 = position status alarm(warning for equipment status)
+;				0x7 = attention flag
+;               G. Error code
+;               H. Alarm attribute: 0 = no alarm, 1 = wait alarm
+;               I. Bz on/off: 0x00 = manual off, 0x01 = manual on, 0x10 =  auto off, 0x11 = auto on
+;               J. C'Stop on/off: 0x00 = schedulerOFF off, 0x01 = schedulerOFF on, 0x10 = schedulerON off, 0x11 = schedulerON on
+;		K. Input stop: 0 = off, 1 = stop
+;               L. Loader stop: 0 = off, 1 = stop
+;               M. Unit number: used 0-99
+;               N. Retry: 0 = invalid, 1 = valid
+;               O. Continue: 0 = disabled, 1 = enabled
+;               P. Forced: 0 = invalid, 1 = valid
+;               Q. Stop: 0 = invalid, 1 = valid
+;
+;        0         1         2         3         4
+;234,12345678901234567890123456789012345678901234567890,1,1,1,1,1234,1,12,12,1,1,1234,1,1,1,1
+;-A-,------------------------B-------------------------,C,D,E,F,-G--,H,I-,J-,K,L,-M--,N,O,P,Q
+0001,Emergency stop                                    ,1,1,1,1,0001,1,00,00,0,0,0001,0,0,0,0
+0002,Tool is maintenance ON                            ,1,1,1,5,0001,1,00,00,0,0,0001,0,0,0,0
+0003,NC error                                          ,1,1,1,5,0001,1,00,00,0,0,0001,0,0,0,0
+0004,                                                  ,1,1,1,5,0001,1,00,00,0,0,0001,0,0,0,0
+0005,                                                  ,1,1,1,5,0001,1,00,00,0,0,0001,0,0,0,0
+0006,Laser marker error                                ,1,1,1,5,0001,1,00,00,0,0,0001,0,0,0,0
+0007,MC system error                                   ,1,1,1,5,0001,1,00,00,0,0,0001,0,0,0,0
+0008,Safety door open error                            ,1,1,1,5,0001,1,00,00,0,0,0001,0,0,0,0
+0009,                                                  ,1,1,1,5,0001,1,00,00,0,0,0001,0,0,0,0
+0010,Load robot power failure                          ,1,1,1,5,0001,1,00,00,0,0,0001,0,0,0,0
+0011,                                                  ,1,1,1,5,0001,1,00,00,0,0,0001,0,0,0,0
+0012,Laser marker cooling water leak                   ,1,1,1,5,0001,1,00,00,0,0,0001,0,0,0,0
+0013,                                                  ,1,1,1,5,0001,1,00,00,0,0,0001,0,0,0,0
+0014,                                                  ,1,1,1,5,0001,1,00,00,0,0,0001,0,0,0,0
+0015,                                                  ,1,1,1,5,0001,1,00,00,0,0,0001,0,0,0,0
+0016,                                                  ,1,1,1,5,0001,1,00,00,0,0,0001,0,0,0,0
+0100,DR0503(Peeling roller rotation) servo error       ,1,1,1,5,0001,1,00,00,0,0,0001,0,0,0,0
+0101,DR0515(Peeling head slide) servo error            ,1,1,1,5,0001,1,00,00,0,0,0001,0,0,0,0
+0102,DR0603(Peeling head up/down) servo error          ,1,1,1,5,0001,1,00,00,0,0,0001,0,0,0,0
+0103,                                                  ,1,1,1,5,0001,1,00,00,0,0,0001,0,0,0,0
+0104,DR0615(Glass demount up/down) servo error         ,1,1,1,5,0001,1,00,00,0,0,0001,0,0,0,0
+0105,DR0703(Glass demount swing) servo error           ,1,1,1,5,0001,1,00,00,0,0,0001,0,0,0,0
+0106,                                                  ,1,1,1,5,0001,1,00,00,0,0,0001,0,0,0,0
+0107,DR0803(TurnTableRotate) servo error               ,1,1,1,5,0001,1,00,00,0,0,0001,0,0,0,0
+0108,DR0815(LaserHoodUp/Down) servo error              ,1,1,1,5,0001,1,00,00,0,0,0001,0,0,0,0
+0109,                                                  ,1,1,1,5,0001,1,00,00,0,0,0001,0,0,0,0
+0110,                                                  ,1,1,1,5,0001,1,00,00,0,0,0001,0,0,0,0
+0111,DR0903(Aligner 1 head rotate) servo error         ,1,1,1,5,0001,1,00,00,0,0,0001,0,0,0,0
+0112,DR0915(Aligner 1 head up/down) servo error        ,1,1,1,5,0001,1,00,00,0,0,0001,0,0,0,0
+0113,                                                  ,1,1,1,5,0001,1,00,00,0,0,0001,0,0,0,0
+0114,DR1103(Load port 1 up/down) servo error           ,1,1,1,5,0001,1,00,00,0,0,0001,0,0,0,0
+0115,DR1115(Load port 2 up/down) servo error           ,1,1,1,5,0001,1,00,00,0,0,0001,0,0,0,0
+0116,DR1403(Peeling tape wind) servo error             ,1,1,1,5,0001,1,00,00,0,0,0001,0,0,0,0
+0117,                                                  ,1,1,1,5,0001,1,00,00,0,0,0001,0,0,0,0
+0118,                                                  ,1,1,1,5,0001,1,00,00,0,0,0001,0,0,0,0
+0119,                                                  ,1,1,1,5,0001,1,00,00,0,0,0001,0,0,0,0
+0120,DR1503(peel tape feed) inverter error             ,1,1,1,5,0001,1,00,00,0,0,0001,0,0,0,0
+0121,                                                  ,1,1,1,5,0001,1,00,00,0,0,0001,0,0,0,0
+0122,DR1303(Aligner 2 head rotate) servo error         ,1,1,1,5,0001,1,00,00,0,0,0001,0,0,0,0
+0123,DR1315(Aligner 2 head up/down) servo error        ,1,1,1,5,0001,1,00,00,0,0,0001,0,0,0,0
+0124,                                                  ,1,1,1,5,0001,1,00,00,0,0,0001,0,0,0,0
+0125,                                                  ,1,1,1,5,0001,1,00,00,0,0,0001,0,0,0,0
+0126,                                                  ,1,1,1,5,0001,1,00,00,0,0,0001,0,0,0,0
+0127,                                                  ,1,1,1,5,0001,1,00,00,0,0,0001,0,0,0,0
+0128,                                                  ,1,1,1,5,0001,1,00,00,0,0,0001,0,0,0,0
+0129,                                                  ,1,1,1,5,0001,1,00,00,0,0,0001,0,0,0,0
+0130,CON1001(FLU1 chuck fwd/bwd) error                 ,1,1,1,5,0001,1,00,00,0,0,0001,0,0,0,0
+0131,CON1013(FLU2 chuck fwd/bwd) error                 ,1,1,1,5,0001,1,00,00,0,0,0001,0,0,0,0
+0132,CON1201(LP1 fwd/bwd) error                        ,1,1,1,5,0001,1,00,00,0,0,0001,0,0,0,0
+0133,CON1213(LP2 fwd/bwd) error                        ,1,1,1,5,0001,1,00,00,0,0,0001,0,0,0,0
+0134,                                                  ,1,1,1,5,0001,1,00,00,0,0,0001,0,0,0,0
+0135,                                                  ,1,1,1,5,0001,1,00,00,0,0,0001,0,0,0,0
+0136,                                                  ,1,1,1,5,0001,1,00,00,0,0,0001,0,0,0,0
+0137,                                                  ,1,1,1,5,0001,1,00,00,0,0,0001,0,0,0,0
+0138,                                                  ,1,1,1,5,0001,1,00,00,0,0,0001,0,0,0,0
+0139,                                                  ,1,1,1,5,0001,1,00,00,0,0,0001,0,0,0,0
+0140,LP1 chuck fwd/bwd axis home return request        ,1,1,1,5,0001,1,00,00,0,0,0001,0,0,0,0
+0141,LP2 chuck fwd/bwd axis home return request        ,1,1,1,5,0001,1,00,00,0,0,0001,0,0,0,0
+0142,FLU1 fwd/bwd axis home return request             ,1,1,1,5,0001,1,00,00,0,0,0001,0,0,0,0
+0143,FLU2 fwd/bwd axis home return request             ,1,1,1,5,0001,1,00,00,0,0,0001,0,0,0,0

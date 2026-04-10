@@ -1,0 +1,41 @@
+;------------------------------------------------------------------------------------------
+;
+;   Monitor System
+;
+;       File name : GUP_OtherPara.txt
+;
+;	Convert-Date : 2013/11/14 00:00:00
+;
+;------------------------------------------------------------------------------------------
+;	Item	A. Device number
+;               B. Enabled or unenabled, @ = unenabled
+;               C. Group text: up to 20 half-characters
+;               D. Name text: up to 50 half-characters
+;               E. Unit: up to 15 half-characters
+;         	F. Set value edit attribute: 0 = Can be modified, 1 = cannot be modified
+;          	G. Display attribute: 0 = always displayed, 1 = displayed by pass word input
+;          	H. Minimun value: Minimum valid setting value.
+;          	I. Maximum value: Maximum valid setting value.
+;         	J. Decimal number: 0 = 0000, 1 = 000.0,  2 = 00.00, 3 = 0.000, 4 = 00.0000
+;		   If the value is set to N, only the unit (D) is displayed, not the maximum value(H) and minimum value(G)
+;		K. The value of the PLC lower register(class D register)
+; 		L. Word: store words
+;
+;          0         1     ,    0         1         2         3         4     ,       0
+;234,1,12345678901234567890,12345678901234567890123456789012345678901234567890,123456789012345,1,1,12345678,12345678,1,12345,12
+;-A-,B,---------C----------,-------------------D------------------------------,-------E-------,F,G,----H---,----I---,J,--K--,-L
+0001,@,GUP_Other Parameter ,Robot Over Ride                                   ,%              ,0,0,00000000,00000100,0,22885,01
+0002,@,GUP_Other Parameter ,Glass Thickness                                   ,mm             ,0,0,00000000,00030000,2,22886,01
+0003,@,GUP_Other Parameter ,                                                  ,               ,0,0,00000000,00010000,2,22887,01
+0004,@,GUP_Other Parameter ,                                                  ,               ,0,0,00000001,00020000,2,22888,01
+0005,@,GUP_Other Parameter ,                                                  ,               ,0,0,00000000,00007000,2,22889,01
+0006, ,GUP_Other Parameter ,Slide Cassette Pos.                               ,mm             ,0,0,00000100,00130000,2,22890,02
+0007, ,GUP_Other Parameter ,Slide Alignment Pos.                              ,mm             ,0,0,00000100,00130000,2,22892,02
+0008, ,GUP_Other Parameter ,Slide Cassette Speed                              ,mm/min         ,0,0,00000100,00020000,0,22894,02
+0009, ,GUP_Other Parameter ,Slide Alignment Speed                             ,mm/min         ,0,0,00000100,00020000,0,22896,02
+0010,@,GUP_Other Parameter ,                                                  ,               ,0,0,00000000,00000010,0,22898,01
+0011,@,GUP_Other Parameter ,                                                  ,               ,0,0,00000000,00004000,2,22899,01
+0012,@,GUP_Other Parameter ,                                                  ,               ,0,0,00000000,00001000,0,22900,01
+0013,@,GUP_Other Parameter ,                                                  ,               ,0,0,00000000,00001000,0,22901,01
+0014,@,GUP_Other Parameter ,                                                  ,               ,0,0,00000000,00001000,0,22902,01
+0015,@,GUP_Other Parameter ,                                                  ,               ,0,0,00000000,00001000,0,22903,01

@@ -1,0 +1,11 @@
+frmTest = 66, 87, 877, 738, Z, 44, 58, 855, 710, C
+frmRFIDEthernet = 110, 145, 921, 797, C, 88, 116, 801, 718, C
+frmWinsock = 0, 0, 0, 0, C, 0, 0, 0, 0, C
+ApiDefineCommonModule = 0, 0, 0, 0, C
+P_TcpIpInterface = 66, 87, 863, 524, C
+StringCommonModule = 88, 116, 1031, 651, C
+TcpIpCommunicationLog = 220, 290, 1031, 941, C
+TimerCommonModule = 88, 116, 885, 553, C
+RFIDEthernetClass = 66, 87, 877, 738, 
+TcpIpCommClass = 110, 145, 921, 796, C
+SystemCommonModule = 0, 0, 0, 0, C

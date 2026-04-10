@@ -1,0 +1,32 @@
++----------------------------------------------------------------------------+
+| Å° On Error Log. -Ver.0.00-                                                |
+|   + App Name     = MonitorSystem Version 1.0.0                             |
+|   + Start  Time  = 26/04/07 11:14:37                                       |
+|   + Latest Time  = 26/04/07 11:15:22                                       |
+|   + Latest Index = 00019/00022                                             |
++-----+-----------------+-+--------------------------------------------------+
+|Index|   Date / Time   |F| Log List.                                        |
++-----+-----------------+-+--------------------------------------------------+
+|00001|26/04/07 10:03:17| |Event log start by Func:LogStart.
+|00002|26/04/07 10:03:17| |LogStart By modLogClassDrive.subInitEventLog.
+|00003|26/04/07 10:03:46|*|TextLogClass fncWriteLog [Save Failure] FileName=D:\Scientech\K019090194\DATA\DATA-BASE\OPERATION\@2026_04_07\@2026_04_07_10.LOG
+|00004|26/04/07 10:04:27|*|TextLogClass fncWriteLog [Save Failure] FileName=D:\Scientech\K019090194\DATA\DATA-BASE\OPERATION\@2026_04_07\@2026_04_07_10.LOG
+|00005|26/04/07 10:04:35| |Event log stop by Func:LogStop.
+|00006|26/04/07 10:05:30| |Event log start by Func:LogStart.
+|00007|26/04/07 10:05:30| |LogStart By modLogClassDrive.subInitEventLog.
+|00008|26/04/07 10:06:03|*|TextLogClass fncWriteLog [Save Failure] FileName=D:\Scientech\K019090194\DATA\DATA-BASE\OPERATION\@2026_04_07\@2026_04_07_10.LOG
+|00009|26/04/07 10:06:14|*|TextLogClass fncWriteLog [Save Failure] FileName=D:\Scientech\K019090194\DATA\DATA-BASE\OPERATION\@2026_04_07\@2026_04_07_10.LOG
+|00010|26/04/07 11:04:21|*|TextLogClass fncWriteLog [Save Failure] FileName=D:\Scientech\K019090194\DATA\DATA-BASE\OPERATION\@2026_04_07\@2026_04_07_11.LOG
+|00011|26/04/07 11:04:29| |Event log stop by Func:LogStop.
+|00012|26/04/07 11:12:23| |Event log start by Func:LogStart.
+|00013|26/04/07 11:12:23| |LogStart By modLogClassDrive.subInitEventLog.
+|00014|26/04/07 11:12:54|*|TextLogClass fncWriteLog [Save Failure] FileName=D:\Scientech\K019090194\DATA\DATA-BASE\OPERATION\@2026_04_07\@2026_04_07_11.LOG
+|00015|26/04/07 11:13:10|*|TextLogClass fncWriteLog [Save Failure] FileName=D:\Scientech\K019090194\DATA\DATA-BASE\OPERATION\@2026_04_07\@2026_04_07_11.LOG
+|00016|26/04/07 11:13:15|*|TextLogClass fncWriteLog [Save Failure] FileName=D:\Scientech\K019090194\DATA\DATA-BASE\OPERATION\@2026_04_07\@2026_04_07_11.LOG
+|00017|26/04/07 11:14:37| |Event log start by Func:LogStart.
+|00018|26/04/07 11:14:37| |LogStart By modLogClassDrive.subInitEventLog.
+|00019|26/04/07 11:15:00|*|TextLogClass fncWriteLog [Save Failure] FileName=D:\Scientech\K019090194\DATA\DATA-BASE\OPERATION\@2026_04_07\@2026_04_07_11.LOG
+|00020|26/04/07 11:15:09|*|TextLogClass fncWriteLog [Save Failure] FileName=D:\Scientech\K019090194\DATA\DATA-BASE\OPERATION\@2026_04_07\@2026_04_07_11.LOG
+|00021|26/04/07 11:15:14|*|TextLogClass fncWriteLog [Save Failure] FileName=D:\Scientech\K019090194\DATA\DATA-BASE\OPERATION\@2026_04_07\@2026_04_07_11.LOG
+|00022|26/04/07 11:15:22| |Event log stop by Func:LogStop.
++-----+-----------------+-+

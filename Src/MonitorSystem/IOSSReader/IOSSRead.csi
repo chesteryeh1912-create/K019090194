@@ -1,0 +1,10 @@
+[History]
+B0=IOSSRead/WID110/CreateDll
+B1=IOSSRead/WID110/ProcessGetImage
+B2=IOSSRead/IOSSMain/fncWID110
+B3=IOSSRead/WID110/GetWaferCode
+B4=IOSSRead/WID110/ProcessRead
+B5=IOSSRead/WID110/Init
+B6=IOSSRead/IOSSMain/fncLog
+B7=IOSSRead/WID110/LiveRead
+B8=IOSSRead/IOSSMain/Main

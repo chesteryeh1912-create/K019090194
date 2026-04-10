@@ -1,0 +1,74 @@
+;------------------------------------------------------------------------------------------
+;
+;   Monitor System
+;
+;     File name : PeelOther.txt
+;
+;     Convert-Date : 2010/09/21 00:00:00
+;
+;------------------------------------------------------------------------------------------
+;	Item	A. Device number
+;               B. Enabled or unenabled, @ = unenabled
+;               C. Group text: up to 15 half-characters
+;               D. Name text: up to 25 half-characters
+;               E. Unit: up to 15 half-characters
+;         	F. Set value edit attribute: 0 = Can be modified, 1 = cannot be modified
+;          	G. Display attribute: 0 = always displayed, 1 = displayed by pass word input
+;          	H. Minimun value: Minimum valid setting value.
+;          	I. Maximum value: Maximum valid setting value.
+;         	J. Decimal number: 0 = 0000, 1 = 000.0,  2 = 00.00, 3 = 0.000, 4 = 00.0000
+;		   If the value is set to N, only the unit (D) is displayed, not the maximum value(H) and minimum value(G)
+;		K. The value of the PLC lower register(class D register)
+; 		L. Word: store words
+;
+;             0            0            1               0
+;234,1,123456789012345,1234567890123456789012345,123456789012345,1,1,12345678,12345678,1,1234,12
+;-A-,B,-------C-------,------------D------------,-------E-------,F,G,----H---,----I---,J,--K-,-L
+;
+; ÇªÇÃëºÉfÅ[É^
+;
+0001,@,PeelOther      ,                         ,               ,0,0,00000900,00001100,1,4200,01
+0002,@,PeelOther      ,                         ,               ,0,0,00000005,00000350,3,4201,01
+0003,@,PeelOther      ,                         ,               ,0,0,00000000,00000001,0,4202,01
+0004,@,PeelOther      ,                         ,               ,0,0,-0000500,00001000,3,4203,01
+0005,@,PeelOther      ,                         ,               ,0,0,-0000500,00001000,3,4204,01
+0006, ,PeelOther      ,Laser Current Value      ,A              ,0,0,00000000,00000580,1,4205,01
+0007, ,PeelOther      ,Laser Scan Speed         ,mm/sec         ,0,0,00000000,00008000,0,4206,01
+0008, ,PeelOther      ,Laser Frequency          ,Hz             ,0,0,00000000,00200000,0,4207,02
+0009, ,PeelOther      ,Laser File Name          ,ASCII8         ,0,0,00000000,00000000,0,4209,04
+0010,@,PeelOther      ,Alignmnet start deg.     ,deg            ,0,0,00000000,00035999,2,4213,01
+0011, ,PeelOther      ,Wafer Thickness          ,um             ,0,0,00000015,00001000,0,4214,01
+0012, ,PeelOther      ,Dicing tape Thickness    ,um             ,0,0,00000000,00001000,0,4215,01
+0013, ,PeelOther      ,Adhesive Layer Thickness ,um             ,0,0,00000000,00001000,0,4216,01
+0014, ,PeelOther      ,Peeling Tape Thickness   ,um             ,0,0,00000000,00001500,0,4217,01
+0015, ,PeelOther      ,TT1 Wafer Suction Break  ,MPa            ,0,0,00000000,00000500,3,4218,01
+0016, ,PeelOther      ,TT2 Wafer Suction Break  ,MPa            ,0,0,00000000,00000500,3,4219,01
+0017, ,PeelOther      ,TT1 Tape Suction Break   ,MPa            ,0,0,00000000,00000500,3,4220,01
+0018, ,PeelOther      ,TT2 Tape Suction Break   ,MPa            ,0,0,00000000,00000500,3,4221,01
+0019, ,PeelOther      ,TT1 Frame Suction Break  ,MPa            ,0,0,00000000,00000500,3,4222,01
+0020, ,PeelOther      ,TT2 Frame Suction Break  ,MPa            ,0,0,00000000,00000500,3,4223,01
+0021, ,PeelOther      ,WaferID angle            ,deg            ,0,0,00000000,00035999,2,4224,02
+0022, ,PeelOther      ,FrameID angle            ,deg            ,0,0,00000000,00035999,2,4226,02
+0023, ,PeelOther      ,Alignmnet angle          ,deg            ,0,0,00000000,00032000,2,4228,01
+0024,@,PeelOther      ,Can not use              ,               ,0,0,00000000,00000000,0,4229,01
+0025, ,PeelOther      ,Peel tape tension        ,               ,0,0,00000000,00016000,0,4230,01
+0026,@,PeelOther      ,                         ,               ,0,0,00000000,00000000,0,4231,01
+0027, ,PeelOther      ,Wafer lift-up delay      ,sec            ,0,0,00000000,00000999,2,4232,01
+0028, ,PeelOther      ,Ionizer position         ,mm             ,0,0,00000000,00004500,2,4233,01
+0029, ,PeelOther      ,Wafer lift-up speed      ,mm/sec         ,0,0,00000000,00010000,2,4234,01
+0030, ,PeelOther      ,Ionizer blow time        ,sec            ,0,0,00000000,00000999,1,4235,01
+0031, ,PeelOther      ,TT wafer suction break   ,sec            ,0,0,00000000,00000999,1,4236,01
+0032, ,PeelOther      ,TT tape suction break    ,sec            ,0,0,00000000,00000999,1,4237,01
+0033, ,PeelOther      ,TT frame suction break   ,sec            ,0,0,00000000,00000999,1,4238,01
+0034,@,PeelOther      ,                         ,               ,0,0,00000000,00000000,0,4239,01
+0035, ,PeelOther      ,FLU1 chuck power         ,MPa            ,0,0,00000000,00000500,3,4240,01
+0036, ,PeelOther      ,FLU2 chuck power         ,MPa            ,0,0,00000000,00000500,3,4241,01
+0037, ,PeelOther      ,Alignment chuck power    ,MPa            ,0,0,00000000,00000500,3,4242,01
+0038, ,PeelOther      ,Glass AL chuck power     ,MPa            ,0,0,00000000,00000500,3,4243,01
+0039,@,PeelOther      ,                         ,               ,0,0,00000000,00000000,0,4244,01
+0040,@,PeelOther      ,                         ,               ,0,0,00000000,00000000,0,4245,01
+0041,@,PeelOther      ,                         ,               ,0,0,00000000,00000000,0,4246,01
+0042,@,PeelOther      ,                         ,               ,0,0,00000000,00000000,0,4247,01
+0043,@,PeelOther      ,                         ,               ,0,0,00000000,00000000,0,4248,01
+0044,@,PeelOther      ,                         ,               ,0,0,00000000,00000000,0,4249,01
+0045,@,PeelOther      ,                         ,               ,0,0,00000000,00000000,0,4249,01

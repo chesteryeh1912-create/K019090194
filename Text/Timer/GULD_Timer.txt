@@ -1,0 +1,44 @@
+;------------------------------------------------------------------------------------------
+;
+;   Monitor System
+;
+;       File name : GULD_Timer.txt
+;
+;	Convert-Date : 2010/09/21 00:00:00
+;
+;------------------------------------------------------------------------------------------
+;	Item	A. Timer number
+;               B. Enabled or unenabled, @ = unenabled
+;               C. Text name: up to 50 half-characters
+;               D. Unit: up to 15 half-characters
+;         	E. Set value edit attribute: 0 = can be modified, 1 = can not be modified
+;          	F. Display attribute: 0 = always displayed, 1 = displayed by pass word input
+;          	G. Minimun value: Minimum valid setting value.
+;          	H. Maximum value: Maximum valid setting value.
+;         	I. Decimal number: 0 = 0000, 1 = 000.0,  2 = 00.00, 3 = 0.000, 4 = 00.0000
+;		   If the value is set to N, only the unit (D) is displayed, not the maximum value(H) and minimum value(G)
+;		J. The value of the PLC lower register(class D register)
+;
+;          0         1         2         3         4     ,       0
+;234,1,12345678901234567890123456789012345678901234567890,123456789012345,1,1,1234,1234,1,12345
+;-A-,B,-------------------C------------------------------,-------D-------,E,F,--G-,--H-,I,--J--
+T01 ,@,[GUP]Mapping Start Delay                          ,sec            ,0,0,0000,0999,1,22950
+T02 ,@,[GUP]Robot Vacuum On Verification Delay           ,sec            ,0,0,0000,0999,1,22951
+T03 ,@,[GUP]Robot Vacuum Off Delay                       ,sec            ,0,0,0000,0999,1,22952
+T04 ,@,                                                  ,sec            ,0,0,0000,0999,1,22953
+T05 ,@,                                                  ,sec            ,0,0,0000,0999,1,22954
+T06 ,@,                                                  ,sec            ,0,0,0000,0999,1,22955
+T07 ,@,                                                  ,sec            ,0,0,0000,0999,1,22956
+T08 ,@,                                                  ,sec            ,0,0,0000,0999,1,22957
+T09 ,@,                                                  ,sec            ,0,0,0000,0999,1,22958
+T10 ,@,                                                  ,sec            ,0,0,0000,0999,1,22959
+T11 ,@,[GUP]OHT TP1                                      ,sec            ,0,0,0000,0999,1,22960
+T12 ,@,[GUP]OHT TP2                                      ,sec            ,0,0,0000,0999,1,22961
+T13 ,@,[GUP]OHT TP3                                      ,sec            ,0,0,0000,0999,1,22962
+T14 ,@,[GUP]OHT TP4                                      ,sec            ,0,0,0000,0999,1,22963
+T15 ,@,[GUP]OHT TP5                                      ,sec            ,0,0,0000,0999,1,22964
+T16 ,@,[GUP]OHT TP6                                      ,sec            ,0,0,0000,0999,1,22965
+T17 ,@,                                                  ,sec            ,0,0,0000,0999,1,22966
+T18 ,@,                                                  ,sec            ,0,0,0000,0999,1,22967
+T19 ,@,                                                  ,sec            ,0,0,0000,0999,1,22968
+T20 ,@,                                                  ,sec            ,0,0,0000,0999,1,22969

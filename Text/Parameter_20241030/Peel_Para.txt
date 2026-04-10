@@ -1,0 +1,46 @@
+;------------------------------------------------------------------------------------------
+;
+;   Monitor System
+;
+;       File name : Peel_Para.txt
+;
+;	Convert-Date : 2010/09/21 00:00:00
+;
+;------------------------------------------------------------------------------------------
+;	Item	A. Device number
+;               B. Enabled or unenabled, @ = unenabled
+;               C. Group text: up to 20 half-characters
+;               D. Name text: up to 40 half-characters
+;               E. Unit: up to 15 half-characters
+;         	F. Set value edit attribute: 0 = Can be modified, 1 = cannot be modified
+;          	G. Display attribute: 0 = always displayed, 1 = displayed by pass word input
+;          	H. Minimun value: Minimum valid setting value.
+;          	I. Maximum value: Maximum valid setting value.
+;         	J. Decimal number: 0 = 0000, 1 = 000.0,  2 = 00.00, 3 = 0.000, 4 = 00.0000
+;		   If the value is set to N, only the unit (D) is displayed, not the maximum value(H) and minimum value(G)
+;		K. The value of the PLC lower register(class D register)
+; 		L. Word: store words
+;
+;          0         1     ,    0         1         2         3     ,       0
+;234,1,12345678901234567890,1234567890123456789012345678901234567890,123456789012345,1,1,12345678,12345678,1,1234,12
+;-A-,B,---------C----------,-------------------D--------------------,-------E-------,F,G,----H---,----I---,J,--K-,-L
+0001, ,Peel Eq constant    ,Peel tape draw rate                     ,%              ,0,0,00000900,00001100,1,1386,02
+0002, ,Peel Eq constant    ,Peel tape rewinding distance            ,mm             ,0,0,00000000,00040000,2,1388,02
+0003, ,Peel Eq constant    ,Peeling unit Contact point X            ,mm             ,0,0,00000000,00099999,2,1390,02
+0004, ,Peel Eq constant    ,Peeling unit Contact point Z            ,mm             ,0,0,00000000,00099999,2,1392,02
+0005, ,Peel Eq constant    ,Wafer edge detect(0:Non 1:Wafer 2:Cas)  ,               ,0,0,00000000,00000002,0,1394,02
+0006, ,Peel Eq constant    ,Standard Tape Wind Torque               ,               ,0,0,00000000,00008000,0,1396,02
+0007, ,Peel Eq constant    ,Automatic peel tape rewind time         ,h              ,0,0,00000000,00000999,0,1398,01
+0008, ,Peel Eq constant    ,Peel tape forwarding length             ,m              ,0,0,00000005,00000050,1,1399,01
+0009,@,Peel Eq constant    ,Last wafer add tape length              ,mm             ,0,0,00000000,00005000,1,1327,02
+0010, ,Peel Eq constant    ,(long time)tape auto rewind(0=No 1=Use) ,               ,0,0,00000000,00000001,0,1329,01
+0011,@,Peel Eq constant    ,(last wafer)tape auto rewind(0=No 1=Use),               ,0,0,00000000,00000001,0,1330,01
+0012,@,Peel Eq constant    ,peel tape length shorter Stop cycle     ,M              ,0,0,00000000,00003000,1,1331,01
+0013,@,Peel Eq constant    ,peel count Stop cycle(0=no use 1= use)  ,               ,0,0,00000000,00000001,0,1332,01
+0014,@,Peel Eq constant    ,peel tape Stop cycle(0=no use 1= use)   ,               ,0,0,00000000,00000001,0,1333,01
+0015, ,Peel Eq constant    ,Distance (Peel Bar Edge to Roller Top)  ,mm             ,0,0,00000000,00007000,2,1334,02
+0016, ,Peel Eq constant    ,Peeling tape total length               ,m              ,0,0,00000000,00050000,1,1336,02
+0017,@,Peel Eq constant    ,peel torque critical value              ,T              ,0,0,00000000,00009999,1,1338,01
+0018, ,Peel Eq constant    ,Warning Count of Peeling Counter        ,               ,0,0,00000000,00009999,0,1339,02
+0019, ,Peel Eq constant    ,Rewind distance for glue residue detect ,mm             ,0,0,00000000,00009999,2,1341,02
+0020, ,Peel Eq constant    ,peeling CCD use(0=no use 1= use)        ,               ,0,0,00000000,00000001,0,1343,01

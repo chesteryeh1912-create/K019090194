@@ -1,0 +1,10 @@
+frmTest = 0, 0, 0, 0, C, 0, 0, 0, 0, C
+ApiDefineCommonModule = 0, 0, 0, 0, C
+StringCommonModule = 0, 0, 0, 0, C
+frmMelsecEthernet = 0, 0, 0, 0, C, 0, 0, 0, 0, C
+frmWinsock = 0, 0, 0, 0, C, 0, 0, 0, 0, C
+TcpIpCommClass = 0, 0, 0, 0, C
+MelsecEthernetClass = 0, 0, 0, 0, C
+TimerCommonModule = 0, 0, 0, 0, C
+P_TcpIpInterface = 0, 0, 0, 0, C
+TcpIpCommunicationLog = 0, 0, 0, 0, C

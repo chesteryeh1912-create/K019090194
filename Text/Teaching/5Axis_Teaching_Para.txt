@@ -1,0 +1,87 @@
+;------------------------------------------------------------------------------------------
+;
+;   Monitor System
+;
+;	File name : 5Axis_Teaching_Para.txt
+;
+;	Convert-Date : 2015/09/18 00:00:00
+;
+;------------------------------------------------------------------------------------------
+;	Item	A. Device number
+;               B. Enabled or unenabled, @ = unenabled
+;               C. Group text: up to 20 half-characters
+;               D. Function text: up to 20 half-characters
+;               E. Name text: up to 30 half-characters
+;               F. Unit: up to 15 half-characters
+;         	G. Set value edit attribute: 0 = Can be modified, 1 = cannot be modified
+;          	H. Display attribute: 0 = always displayed, 1 = displayed by pass word input
+;          	I. Minimun value: Minimum valid setting value.
+;          	J. Maximum value: Maximum valid setting value.
+;         	K. Decimal number: 0 = 0000, 1 = 000.0,  2 = 00.00, 3 = 0.000, 4 = 00.0000
+;		   If the value is set to N, only the unit (D) is displayed, not the maximum value(H) and minimum value(G)
+;		L. The value of the PLC lower register(class D register)
+; 		M. Word: store wordsƒh
+;
+;          0         1     ,    0         1     ,    0         1         2     ,       0
+;234,1,12345678901234567890,12345678901234567890,123456789012345678901234567890,1234567890123456,1,1,12345678,12345678,1,1234,1234
+;-A-,B,---------C----------,---------D----------,--------------E---------------,-------F--------,G,H,----I---,----J---,K,--L-,--M-
+;
+; 5 axis position data
+;
+0001, ,Glass demount u-d   ,Position data       ,Vacuum(Down) position         ,mm              ,0,0,00000100,00002000,2,2200,2201
+0002, ,Glass demount u-d   ,Position data       ,Demount(Up) position          ,mm              ,0,0,00000100,00002000,2,2202,2203
+0003,@,Glass demount u-d   ,Position data       ,                              ,                ,0,0,00000000,00000000,0,2204,2205
+0004,@,Glass demount u-d   ,Position data       ,                              ,                ,0,0,00000000,00000000,0,2206,2207
+0005,@,Glass demount u-d   ,Position data       ,                              ,                ,0,0,00000000,00000000,0,2208,2209
+0006,@,Glass demount u-d   ,Position data       ,                              ,                ,0,0,00000000,00000000,0,2210,2211
+0007,@,Glass demount u-d   ,Position data       ,                              ,                ,0,0,00000000,00000000,0,2212,2213
+0008,@,Glass demount u-d   ,Position data       ,                              ,                ,0,0,00000000,00000000,0,2214,2215
+0009,@,Glass demount u-d   ,Position data       ,                              ,                ,0,0,00000000,00000000,0,2216,2217
+0010,@,Glass demount u-d   ,Position data       ,                              ,                ,0,0,00000000,00000000,0,2218,2219
+0011,@,Glass demount u-d   ,Position data       ,                              ,                ,0,0,00000000,00000000,0,2220,2221
+0012,@,Glass demount u-d   ,Position data       ,                              ,                ,0,0,00000000,00000000,0,2222,2223
+0013,@,Glass demount u-d   ,Position data       ,                              ,                ,0,0,00000000,00000000,0,2224,2225
+0014,@,Glass demount u-d   ,Position data       ,                              ,                ,0,0,00000000,00000000,0,2226,2227
+0015,@,Glass demount u-d   ,Position data       ,                              ,                ,0,0,00000000,00000000,0,2228,2229
+0016,@,Glass demount u-d   ,Position data       ,                              ,                ,0,0,00000000,00000000,0,2230,2231
+0017,@,Glass demount u-d   ,Position data       ,                              ,                ,0,0,00000000,00000000,0,2232,2233
+0018,@,Glass demount u-d   ,Position data       ,                              ,                ,0,0,00000000,00000000,0,2234,2235
+0019,@,Glass demount u-d   ,Position data       ,                              ,                ,0,0,00000000,00000000,0,2236,2237
+0020,@,Glass demount u-d   ,Position data       ,                              ,                ,0,0,00000000,00000000,0,2238,2239
+0021,@,Glass demount u-d   ,Position data       ,Prohibition of use            ,                ,0,0,00000000,00000000,0,2240,2241
+0022,@,Glass demount u-d   ,Position data       ,Prohibition of use            ,                ,0,0,00000000,00000000,0,2242,2243
+0023,@,Glass demount u-d   ,Position data       ,Prohibition of use            ,                ,0,0,00000000,00000000,0,2244,2245
+0024,@,Glass demount u-d   ,Position data       ,Prohibition of use            ,                ,0,0,00000000,00000000,0,2246,2247
+0025,@,Glass demount u-d   ,Position data       ,Prohibition of use            ,                ,0,0,00000000,00000000,0,2248,2249
+;
+; 5 axis speed data
+;
+0026, ,Glass demount u-d   ,Speed data          ,Vacuum(Down) pos. speed       ,mm/sec          ,0,0,00000001,00010000,2,2250,2251
+0027, ,Glass demount u-d   ,Speed data          ,Demount(Up) pos. speed        ,mm/sec          ,0,0,00000001,00010000,2,2252,2253
+0028,@,Glass demount u-d   ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,2254,2255
+0029,@,Glass demount u-d   ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,2256,2257
+0030,@,Glass demount u-d   ,Speed data          ,                              ,                ,0,0,00000030,00000150,0,2258,2259
+0031,@,Glass demount u-d   ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,2260,2261
+0032,@,Glass demount u-d   ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,2262,2263
+0033,@,Glass demount u-d   ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,2264,2265
+0034,@,Glass demount u-d   ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,2266,2267
+0035,@,Glass demount u-d   ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,2268,2269
+0036,@,Glass demount u-d   ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,2270,2271
+0037,@,Glass demount u-d   ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,2272,2273
+0038,@,Glass demount u-d   ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,2274,2275
+0039,@,Glass demount u-d   ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,2276,2277
+0040,@,Glass demount u-d   ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,2278,2279
+0041,@,Glass demount u-d   ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,2280,2281
+0042,@,Glass demount u-d   ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,2282,2283
+0043,@,Glass demount u-d   ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,2284,2285
+0044,@,Glass demount u-d   ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,2286,2287
+0045,@,Glass demount u-d   ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,2288,2289
+;
+; 5 axis acceleration and deceleration time
+;
+0046, ,Glass demount u-d   ,Acceleration time   ,Acceleration time             ,msec            ,0,0,00000001,00009999,0,2290,2291
+0047, ,Glass demount u-d   ,Deceleration time   ,Deceleration time             ,msec            ,0,0,00000001,00009999,0,2292,2293
+0048,@,Glass demount u-d   ,                    ,                              ,                ,0,0,00000000,00000000,0,2294,2295
+0049,@,Glass demount u-d   ,                    ,                              ,                ,0,0,00000000,00000000,0,2296,2297
+0050,@,Glass demount u-d   ,                    ,                              ,                ,0,0,00000000,00000000,0,2298,2299
+;

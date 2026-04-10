@@ -1,0 +1,443 @@
+; --------------------------------------------------------------------------------
+;
+; VID List Text file.
+;
+; Create: 2009/03/12 By T.Tometsuka.
+;  Moify: 2010/12/20 By M.Misumi.   VID_0029 to VID_0030 Added.
+;  Moify: 2012/11/19 By H.Imano     VID_0031 Added.
+;
+; --------------------------------------------------------------------------------
+
+;---------------------------------------------------------------------------------
+;   ?Ž®  ENTRY = aaaa,bbb,ccc,ddd,e,ffff
+;
+;         ENTRY:'VID_nnnn' Œ`Ž®‚Å 'nnnn' ‚Í1‚©‚çŽn‚Ü‚éd•¡‚µ‚È‚¢”Ô?‚Å?‚é?
+;          aaaa:Žd—l?‹LÚ‚ÌVID‚Æ“¯‚¶’l‚ð???ˆê‚É‚Ä‹Lq
+;           bbb:±²ÃÑÌ«°Ï¯ÄÀ²Ìß
+;           ccc:•¶?Œ^±²ÃÑ‚Ìê?‚Ì’·‚³ (•¶?Œ^ˆÈŠO‚ÍÈ—ª‰»)
+;           ddd:”z—ñ? (???‚É“®“I‰Â•Ï‚³‚¹‚é‚Ì‚ÅÅ’á1ŒÂ`‚ð’è‹`‚µ‚Ä‚¨‚­)
+;             e:List\‘¢1ŠK‘w—L–³(0:List\‘¢‚È‚µ, 1:List\‘¢1ŠK‘w?‚è, 2ˆÈã:List\‘¢‚Ì2ŠK‘w–Ú‚Ì±²ÃÑ?)
+;                                (¦List‚Ì3ŠK‘w–ÚˆÈã‚Í–¢‘Î?)
+;          ffff:–¼ÌÃ·½Ä
+;
+;---------------------------------------------------------------------------------
+
+;-------------------------------------------------
+; SVID‚Ì¼Ø°½?
+
+[SVID]
+VID_0001 = 0001,    F52,    ,   1, 1,  AlarmsEnabled
+VID_0002 = 0002,    F54,    ,   1, 1,  AlarmsSet
+VID_0003 = 0003,    F20,  32,   1, 0,  CLOCK
+VID_0004 = 0004,    F54,    ,   1, 1,  EventsEnabled
+VID_0005 = 0011,    F20,  20,   1, 0,  EqpModel
+VID_0006 = 0012,    F20,  20,   1, 0,  EqpSerialNum
+VID_0007 = 0101,    F51,    ,   1, 0,  ControlState
+VID_0008 = 0102,    F51,    ,   1, 0,  EquipmentStatus
+VID_0009 = 0103,    F51,    ,   1, 0,  ProcessState
+VID_0010 = 0104,    F51,    ,   1, 0,  PreviousProcessState
+VID_0011 = 0105,    F51,    ,   1, 0,  AlarmStatus
+VID_0012 = 0106,    F54,    ,   1, 0,  AlarmID
+VID_0013 = 0111,    F51,    ,   1, 0,  SignalLightRedStatus
+VID_0014 = 0112,    F51,    ,   1, 0,  SignalLightYellowStatus
+VID_0015 = 0113,    F51,    ,   1, 0,  SignalLightGreenStatus
+VID_0016 = 0114,    F51,    ,   1, 0,  SignalLightBlueStatus
+VID_0017 = 0121,    F20,   8,   1, 0,  CarrierID1
+VID_0018 = 0122,    F20,   8,   1, 0,  CarrierID2
+VID_0019 = 0123,    F20,   8,   1, 0,  CarrierID3
+VID_0020 = 0124,    F20,   8,   1, 0,  CarrierID4
+VID_0021 = 0131,    F51,    ,   1, 0,  PortID1
+VID_0022 = 0132,    F51,    ,   1, 0,  PortID2
+VID_0023 = 0133,    F51,    ,   1, 0,  PortID3
+VID_0024 = 0134,    F51,    ,   1, 0,  PortID4
+VID_0025 = 0141,    F20,   5,   1, 0,  LocationID1
+VID_0026 = 0142,    F20,   5,   1, 0,  LocationID2
+VID_0027 = 0143,    F20,   5,   1, 0,  LocationID3
+VID_0028 = 0144,    F20,   5,   1, 0,  LocationID4
+VID_0029 = 0145,    F20,   5,   1, 0,  LocationID5
+VID_0030 = 0146,    F20,   5,   1, 0,  LocationID6
+VID_0031 = 0147,    F20,   5,   1, 0,  LocationID7
+VID_0032 = 0148,    F20,   5,   1, 0,  LocationID8
+VID_0033 = 0161,    F20,   8,  16, 2,  CarrierLocationMatrix
+VID_0034 = 0201,    F51,    ,   1, 0,  PortRFIDStatus1
+VID_0035 = 0202,    F51,    ,   1, 0,  PortRFIDStatus2
+VID_0036 = 0203,    F51,    ,   1, 0,  PortRFIDStatus3
+VID_0037 = 0204,    F51,    ,   1, 0,  PortRFIDStatus4
+VID_0038 = 0211,    F51,    ,   1, 0,  AccessMode1
+VID_0039 = 0212,    F51,    ,   1, 0,  AccessMode2
+VID_0040 = 0213,    F51,    ,   1, 0,  AccessMode3
+VID_0041 = 0214,    F51,    ,   1, 0,  AccessMode4
+VID_0042 = 0221,    F51,    ,   1, 0,  PortTransferState1
+VID_0043 = 0222,    F51,    ,   1, 0,  PortTransferState2
+VID_0044 = 0223,    F51,    ,   1, 0,  PortTransferState3
+VID_0045 = 0224,    F51,    ,   1, 0,  PortTransferState4
+VID_0046 = 0227,    F51,    ,   4, 1,  PortTransferStateList
+VID_0047 = 0231,    F51,    ,   1, 0,  PortAssociationState1
+VID_0048 = 0232,    F51,    ,   1, 0,  PortAssociationState2
+VID_0049 = 0233,    F51,    ,   1, 0,  PortAssociationState3
+VID_0050 = 0234,    F51,    ,   1, 0,  PortAssociationState4
+VID_0051 = 0237,    F51,    ,   4, 1,  PortAssociationStateList
+VID_0052 = 0241,    F51,    ,   1, 0,  LoadPortReservationState1
+VID_0053 = 0242,    F51,    ,   1, 0,  LoadPortReservationState2
+VID_0054 = 0243,    F51,    ,   1, 0,  LoadPortReservationState3
+VID_0055 = 0244,    F51,    ,   1, 0,  LoadPortReservationState4
+VID_0056 = 0247,    F51,    ,   4, 1,  LoadPortReservationStateList
+VID_0057 = 0251,    F51,    ,   1, 0,  CarrierClampStatus1
+VID_0058 = 0252,    F51,    ,   1, 0,  CarrierClampStatus2
+VID_0059 = 0253,    F51,    ,   1, 0,  CarrierClampStatus3
+VID_0060 = 0254,    F51,    ,   1, 0,  CarrierClampStatus4
+VID_0061 = 0261,    F51,    ,   1, 0,  CarrierOpenStatus1
+VID_0062 = 0262,    F51,    ,   1, 0,  CarrierOpenStatus2
+VID_0063 = 0263,    F51,    ,   1, 0,  CarrierOpenStatus3
+VID_0064 = 0264,    F51,    ,   1, 0,  CarrierOpenStatus4
+VID_0065 = 0271,    F51,    ,   1, 0,  CarrierDockStatus1
+VID_0066 = 0272,    F51,    ,   1, 0,  CarrierDockStatus2
+VID_0067 = 0273,    F51,    ,   1, 0,  CarrierDockStatus3
+VID_0068 = 0274,    F51,    ,   1, 0,  CarrierDockStatus4
+VID_0069 = 0331,    F51,    ,   1, 0,  QueueAvailableSpace
+VID_0070 = 0332,    F20,  16,   2, 1,  QueuedCJobs
+VID_0071 = 0401,    F20,   5,   1, 0,  SubstLocID1
+VID_0072 = 0402,    F20,   5,   1, 0,  SubstLocID2
+VID_0073 = 0403,    F20,   5,   1, 0,  SubstLocID3
+VID_0074 = 0404,    F20,   5,   1, 0,  SubstLocID4
+VID_0075 = 0405,    F20,   5,   1, 0,  SubstLocID5
+VID_0076 = 0406,    F20,   5,   1, 0,  SubstLocID6
+VID_0077 = 0407,    F20,   5,   1, 0,  SubstLocID7
+VID_0078 = 0408,    F20,   5,   1, 0,  SubstLocID8
+VID_0079 = 0409,    F20,   5,   1, 0,  SubstLocID9
+VID_0080 = 0410,    F20,   5,   1, 0,  SubstLocID10
+VID_0081 = 0411,    F20,   5,   1, 0,  SubstLocID11
+VID_0082 = 0412,    F20,   5,   1, 0,  SubstLocID12
+VID_0083 = 0413,    F20,   5,   1, 0,  SubstLocID13
+VID_0084 = 0414,    F20,   5,   1, 0,  SubstLocID14
+VID_0085 = 0415,    F20,   5,   1, 0,  SubstLocID15
+VID_0086 = 0416,    F20,   5,   1, 0,  SubstLocID16
+VID_0087 = 0417,    F20,   5,   1, 0,  SubstLocID17
+VID_0088 = 0421,    F20,   5,   1, 0,  SubstLocSubstID1
+VID_0089 = 0422,    F20,   5,   1, 0,  SubstLocSubstID2
+VID_0090 = 0423,    F20,   5,   1, 0,  SubstLocSubstID3
+VID_0091 = 0424,    F20,   5,   1, 0,  SubstLocSubstID4
+VID_0092 = 0425,    F20,   5,   1, 0,  SubstLocSubstID5
+VID_0093 = 0426,    F20,   5,   1, 0,  SubstLocSubstID6
+VID_0094 = 0427,    F20,   5,   1, 0,  SubstLocSubstID7
+VID_0095 = 0428,    F20,   5,   1, 0,  SubstLocSubstID8
+VID_0096 = 0429,    F20,   5,   1, 0,  SubstLocSubstID9
+VID_0097 = 0430,    F20,   5,   1, 0,  SubstLocSubstID10
+VID_0098 = 0431,    F20,   5,   1, 0,  SubstLocSubstID11
+VID_0099 = 0432,    F20,   5,   1, 0,  SubstLocSubstID12
+VID_0100 = 0433,    F20,   5,   1, 0,  SubstLocSubstID13
+VID_0101 = 0434,    F20,   5,   1, 0,  SubstLocSubstID14
+VID_0102 = 0435,    F20,   5,   1, 0,  SubstLocSubstID15
+VID_0103 = 0436,    F20,   5,   1, 0,  SubstLocSubstID16
+VID_0104 = 0437,    F20,   5,   1, 0,  SubstLocSubstID17
+VID_0105 = 0441,    F51,    ,   1, 0,  SubstLocState1
+VID_0106 = 0442,    F51,    ,   1, 0,  SubstLocState2
+VID_0107 = 0443,    F51,    ,   1, 0,  SubstLocState3
+VID_0108 = 0444,    F51,    ,   1, 0,  SubstLocState4
+VID_0109 = 0445,    F51,    ,   1, 0,  SubstLocState5
+VID_0110 = 0446,    F51,    ,   1, 0,  SubstLocState6
+VID_0111 = 0447,    F51,    ,   1, 0,  SubstLocState7
+VID_0112 = 0448,    F51,    ,   1, 0,  SubstLocState8
+VID_0113 = 0449,    F51,    ,   1, 0,  SubstLocState9
+VID_0114 = 0450,    F51,    ,   1, 0,  SubstLocState10
+VID_0115 = 0451,    F51,    ,   1, 0,  SubstLocState11
+VID_0116 = 0452,    F51,    ,   1, 0,  SubstLocState12
+VID_0117 = 0453,    F51,    ,   1, 0,  SubstLocState13
+VID_0118 = 0454,    F51,    ,   1, 0,  SubstLocState14
+VID_0119 = 0455,    F51,    ,   1, 0,  SubstLocState15
+VID_0120 = 0456,    F51,    ,   1, 0,  SubstLocState16
+VID_0121 = 0457,    F51,    ,   1, 0,  SubstLocState17
+VID_0122 = 0501,    F51,    ,   1, 0,  SubstMtrlStatus1
+VID_0123 = 0502,    F51,    ,   1, 0,  SubstMtrlStatus2
+VID_0124 = 0503,    F51,    ,   1, 0,  SubstMtrlStatus3
+VID_0125 = 0504,    F51,    ,   1, 0,  SubstMtrlStatus4
+VID_0126 = 0505,    F51,    ,   1, 0,  SubstMtrlStatus5
+VID_0127 = 0506,    F51,    ,   1, 0,  SubstMtrlStatus6
+VID_0128 = 0507,    F51,    ,   1, 0,  SubstMtrlStatus7
+VID_0129 = 0508,    F51,    ,   1, 0,  SubstMtrlStatus8
+VID_0130 = 0509,    F51,    ,   1, 0,  SubstMtrlStatus9
+VID_0131 = 0510,    F51,    ,   1, 0,  SubstMtrlStatus10
+VID_0132 = 0511,    F51,    ,   1, 0,  SubstMtrlStatus11
+VID_0133 = 0512,    F51,    ,   1, 0,  SubstMtrlStatus12
+VID_0134 = 0513,    F51,    ,   1, 0,  SubstMtrlStatus13
+VID_0135 = 0514,    F51,    ,   1, 0,  SubstMtrlStatus14
+VID_0136 = 0515,    F51,    ,   1, 0,  SubstMtrlStatus15
+VID_0137 = 0516,    F51,    ,   1, 0,  SubstMtrlStatus16
+VID_0138 = 0517,    F51,    ,   1, 0,  SubstMtrlStatus17
+VID_0139 = 0521,    F20,  16,   1, 0,  StagePRJobID1
+VID_0140 = 0522,    F20,  16,   1, 0,  StagePRJobID2
+VID_0141 = 0523,    F20,  16,   1, 0,  StagePRJobID3
+VID_0142 = 0524,    F20,  16,   1, 0,  StagePRJobID4
+VID_0143 = 0525,    F20,  16,   1, 0,  StagePRJobID5
+VID_0144 = 0526,    F20,  16,   1, 0,  StagePRJobID6
+VID_0145 = 0527,    F20,  16,   1, 0,  StagePRJobID7
+VID_0146 = 0528,    F20,  16,   1, 0,  StagePRJobID8
+VID_0147 = 0529,    F20,  16,   1, 0,  StagePRJobID9
+VID_0148 = 0530,    F20,  16,   1, 0,  StagePRJobID10
+VID_0149 = 0531,    F20,  16,   1, 0,  StagePRJobID11
+VID_0150 = 0532,    F20,  16,   1, 0,  StagePRJobID12
+VID_0151 = 0533,    F20,  16,   1, 0,  StagePRJobID13
+VID_0152 = 0534,    F20,  16,   1, 0,  StagePRJobID14
+VID_0153 = 0535,    F20,  16,   1, 0,  StagePRJobID15
+VID_0154 = 0536,    F20,  16,   1, 0,  StagePRJobID16
+VID_0155 = 0537,    F20,  16,   1, 0,  StagePRJobID17
+VID_0156 = 0541,    F20,  16,   1, 0,  StageCtrlJob1
+VID_0157 = 0542,    F20,  16,   1, 0,  StageCtrlJob2
+VID_0158 = 0543,    F20,  16,   1, 0,  StageCtrlJob3
+VID_0159 = 0544,    F20,  16,   1, 0,  StageCtrlJob4
+VID_0160 = 0545,    F20,  16,   1, 0,  StageCtrlJob5
+VID_0161 = 0546,    F20,  16,   1, 0,  StageCtrlJob6
+VID_0162 = 0547,    F20,  16,   1, 0,  StageCtrlJob7
+VID_0163 = 0548,    F20,  16,   1, 0,  StageCtrlJob8
+VID_0164 = 0549,    F20,  16,   1, 0,  StageCtrlJob9
+VID_0165 = 0550,    F20,  16,   1, 0,  StageCtrlJob10
+VID_0166 = 0551,    F20,  16,   1, 0,  StageCtrlJob11
+VID_0167 = 0552,    F20,  16,   1, 0,  StageCtrlJob12
+VID_0168 = 0553,    F20,  16,   1, 0,  StageCtrlJob13
+VID_0169 = 0554,    F20,  16,   1, 0,  StageCtrlJob14
+VID_0170 = 0555,    F20,  16,   1, 0,  StageCtrlJob15
+VID_0171 = 0556,    F20,  16,   1, 0,  StageCtrlJob16
+VID_0172 = 0557,    F20,  16,   1, 0,  StageCtrlJob17
+VID_0173 = 0561,    F20,  20,   1, 0,  StagePPID1
+VID_0174 = 0562,    F20,  20,   1, 0,  StagePPID2
+VID_0175 = 0563,    F20,  20,   1, 0,  StagePPID3
+VID_0176 = 0564,    F20,  20,   1, 0,  StagePPID4
+VID_0177 = 0565,    F20,  20,   1, 0,  StagePPID5
+VID_0178 = 0566,    F20,  20,   1, 0,  StagePPID6
+VID_0179 = 0567,    F20,  20,   1, 0,  StagePPID7
+VID_0180 = 0568,    F20,  20,   1, 0,  StagePPID8
+VID_0181 = 0569,    F20,  20,   1, 0,  StagePPID9
+VID_0182 = 0570,    F20,  20,   1, 0,  StagePPID10
+VID_0183 = 0571,    F20,  20,   1, 0,  StagePPID11
+VID_0184 = 0572,    F20,  20,   1, 0,  StagePPID12
+VID_0185 = 0573,    F20,  20,   1, 0,  StagePPID13
+VID_0186 = 0574,    F20,  20,   1, 0,  StagePPID14
+VID_0187 = 0575,    F20,  20,   1, 0,  StagePPID15
+VID_0188 = 0576,    F20,  20,   1, 0,  StagePPID16
+VID_0189 = 0577,    F20,  20,   1, 0,  StagePPID17
+VID_0190 = 0601,    F51,    ,  25, 1,  CarrierMaterialStatusList1
+VID_0191 = 0602,    F51,    ,  25, 1,  CarrierMaterialStatusList2
+VID_0192 = 0603,    F51,    ,  25, 1,  CarrierMaterialStatusList3
+VID_0193 = 0604,    F51,    ,  25, 1,  CarrierMaterialStatusList4
+VID_0194 = 0701,    F20,  20,  25, 1,  CarrierSlotPPIDList1
+VID_0195 = 0702,    F20,  20,  25, 1,  CarrierSlotPPIDList2
+VID_0196 = 0703,    F20,  20,  25, 1,  CarrierSlotPPIDList3
+VID_0197 = 0704,    F20,  20,  25, 1,  CarrierSlotPPIDList4
+VID_0198 = 0801,    F20,  18,  25, 1,  CarrierSlotWaferIDList1
+VID_0199 = 0802,    F20,  18,  25, 1,  CarrierSlotWaferIDList2
+VID_0200 = 0803,    F20,  18,  25, 1,  CarrierSlotWaferIDList3
+VID_0201 = 0804,    F20,  18,  25, 1,  CarrierSlotWaferIDList4
+VID_0202 = 0901,    F20,  40,  25, 1,  CarrierSlotGlassIDList1
+VID_0203 = 0902,    F20,  40,  25, 1,  CarrierSlotGlassIDList2
+VID_0204 = 0903,    F20,  40,  25, 1,  CarrierSlotGlassIDList3
+VID_0205 = 0904,    F20,  40,  25, 1,  CarrierSlotGlassIDList4
+VID_0206 = 1001,    F20,  32,   1, 0,  PeelCount
+VID_0207 = 1002,    F20,  32,   1, 0,  PeelLength
+VID_0208 = 1010,    F20,  32,   1, 0,  PeelTorque
+VID_0209 = 1011,    F20,  32,   1, 0,  PeelTorqueMax
+VID_0210 = 1012,    F20,  32,   1, 0,  DemountTorque
+VID_0211 = 1013,    F20,  32,   1, 0,  DemountTorqueMax
+
+;-------------------------------------------------
+
+
+;-------------------------------------------------
+; DVID‚Ì¼Ø°½?
+
+[DVID]
+VID_0001 = 3001,    F52,    ,   1, 0,  EquipmentConstant
+VID_0002 = 3002,    F54,    ,   1, 0,  AlarmID
+VID_0003 = 3003,    F51,    ,   1, 0,  OperatorCommand
+VID_0004 = 3101,    F51,    ,   1, 0,  EquipmentMode
+VID_0005 = 3102,    F20,  20,   1, 0,  PPChangeName
+VID_0006 = 3103,    F51,    ,   1, 0,  PPChangeStatus
+VID_0007 = 3111,    F51,    ,   1, 0,  SignalLightRedStatus
+VID_0008 = 3112,    F51,    ,   1, 0,  SignalLightYellowStatus
+VID_0009 = 3113,    F51,    ,   1, 0,  SignalLightGreenStatus
+VID_0010 = 3114,    F51,    ,   1, 0,  SignalLightBlueStatus
+VID_0011 = 3121,    F20,   8,   1, 0,  CarrierID
+VID_0012 = 3122,    F51,    ,   1, 0,  PortID
+VID_0013 = 3123,    F20,   5,   1, 0,  LocationID
+VID_0014 = 3131,    F51,    ,   1, 0,  RFIDMode
+VID_0015 = 3132,    F51,    ,   1, 0,  AccessMode
+VID_0016 = 3141,    F51,    ,   1, 0,  PortTransferState
+VID_0017 = 3142,    F51,    ,   1, 0,  PortAssociationState
+VID_0018 = 3143,    F51,    ,   1, 0,  LoadPortReservationState
+VID_0019 = 3151,    F51,    ,   1, 0,  CarrierClampStatus
+VID_0020 = 3152,    F51,    ,   1, 0,  CarrierOpenStatus
+VID_0021 = 3153,    F51,    ,   1, 0,  CarrierDockStatus
+VID_0022 = 3161,    F51,    ,   1, 0,  CarrierAccessingStatus
+VID_0023 = 3162,    F51,    ,   1, 0,  CarrierIDStatus
+VID_0024 = 3163,    F51,    ,   1, 0,  SlotMapStatus
+VID_0025 = 3164,    F51,    ,  25, 1,  SlotMap
+VID_0026 = 3165,    F51,    ,   1, 0,  Reason
+VID_0027 = 3181,    F20,  16,   1, 0,  CtrlJobID
+VID_0028 = 3182,    F51,    ,   1, 0,  State
+VID_0029 = 3191,    F20,  16,   1, 0,  PRJobID
+VID_0030 = 3192,    F51,    ,   1, 0,  PRJobState
+VID_0031 = 3201,    F51,    ,   1, 0,  TableID
+VID_0032 = 3202,    F20,  20,   1, 0,  PPID
+VID_0033 = 3203,    F20,  18,   1, 0,  WaferID
+VID_0034 = 3204,    F20,  40,   1, 0,  GlassID
+VID_0035 = 3205,    F20,  18,   1, 0,  FrameID
+VID_0036 = 3211,    F20,   8,   1, 0,  LoadingCarrierID
+VID_0037 = 3212,    F20,   8,   1, 0,  UnloadingCarrierID
+VID_0038 = 3213,    F20,   8,   1, 0,  GlassUnloadingCarrierID
+VID_0039 = 3221,    F51,    ,   1, 0,  LoadingPortID
+VID_0040 = 3222,    F51,    ,   1, 0,  UnloadingPortID
+VID_0041 = 3223,    F51,    ,   1, 0,  GlassUnloadingPortID
+VID_0042 = 3231,    F20,  16,   1, 0,  LotStartTime
+VID_0043 = 3232,    F20,  16,   1, 0,  LotCompleteTime
+VID_0044 = 3233,    F20,  16,   1, 0,  WaferStartTime
+VID_0045 = 3234,    F20,  16,   1, 0,  WaferCompleteTime
+VID_0046 = 3241,    F51,    ,   1, 0,  LoadingSlot
+VID_0047 = 3242,    F51,    ,   1, 0,  UnloadingSlot
+VID_0048 = 3243,    F51,    ,   1, 0,  GlassUnloadingSlot
+VID_0049 = 3251,    F20,   4,   1, 0,  WaferCompleteStatus
+VID_0050 = 3252,    F20,  40,   1, 0,  QRCode
+VID_0051 = 3261,    F20,   5,   1, 0,  LaserCurrentValue
+VID_0052 = 3262,    F20,   5,   1, 0,  LaserSpeedValue
+VID_0053 = 3263,    F20,   5,   1, 0,  LaserIrradiationTime
+VID_0054 = 3264,    F20,   8,   1, 0,  LaserProcessingFile
+VID_0055 = 3265,    F20,   8,   1, 0,  LaserFrequency
+VID_0056 = 3266,    F20,   8,   1, 0,  LaserInitialPower
+VID_0057 = 3301,    F20,   5,   1, 0,  LoadingCorrectionX
+VID_0058 = 3302,    F20,   5,   1, 0,  LoadingCorrectionY
+VID_0059 = 3311,    F20,   5,   1, 0,  LaserTableAdsorptionPressureMaximum1
+VID_0060 = 3312,    F20,   5,   1, 0,  LaserTableAdsorptionPressureMinimum1
+VID_0061 = 3313,    F20,   5,   1, 0,  LaserTableAdsorptionPressureMaximum2
+VID_0062 = 3314,    F20,   5,   1, 0,  LaserTableAdsorptionPressureMinimum2
+VID_0063 = 3315,    F20,   5,   1, 0,  LaserTableAdsorptionPressureMaximum3
+VID_0064 = 3316,    F20,   5,   1, 0,  LaserTableAdsorptionPressureMinimum3
+VID_0065 = 3321,    F20,   5,   1, 0,  PeelTableAdsorptionPressureMaximum1
+VID_0066 = 3322,    F20,   5,   1, 0,  PeelTableAdsorptionPressureMinimum1
+VID_0067 = 3323,    F20,   5,   1, 0,  PeelTableAdsorptionPressureMaximum2
+VID_0068 = 3324,    F20,   5,   1, 0,  PeelTableAdsorptionPressureMinimum2
+VID_0069 = 3325,    F20,   5,   1, 0,  PeelTableAdsorptionPressureMaximum3
+VID_0070 = 3326,    F20,   5,   1, 0,  PeelTableAdsorptionPressureMinimum3
+VID_0071 = 3401,    F20,  40,   1, 0,  SubstID
+VID_0072 = 3402,    F20,   5,   1, 0,  SubstSource
+VID_0073 = 3403,    F20,   5,   1, 0,  SubstDestination
+VID_0074 = 3404,    F20,  32,   3, 3,  SubstHistory
+VID_0075 = 3405,    F20,   5,   1, 0,  SubstSubstLocID
+VID_0076 = 3406,    F20,  16,   1, 0,  SubstLotID
+VID_0077 = 3407,    F51,    ,   1, 0,  SubstMtrlStatus
+VID_0078 = 3408,    F51,    ,   1, 0,  SubstProcState
+VID_0079 = 3409,    F51,    ,   1, 0,  SubstState
+VID_0080 = 3410,    F51,    ,   1, 0,  SubstType
+VID_0081 = 3411,    F51,    ,   1, 0,  SubstUsage
+VID_0082 = 3412,    F51,    ,   1, 0,  SubstIDStatus
+VID_0083 = 3421,    F20,  40,   1, 0,  AcquiredID1
+VID_0084 = 3422,    F20,  40,   1, 0,  AcquiredID2
+VID_0085 = 3423,    F20,  40,   1, 0,  AcquiredID3
+VID_0086 = 3431,    F20,  40,  25, 1,  SubstIDList
+VID_0087 = 3432,    F20,  10,  25, 1,  SubstSourceList
+VID_0088 = 3433,    F20,  10,  25, 1,  SubstDestinationList
+VID_0089 = 3434,    F20,   5,  25, 1,  SubstLocIDList
+VID_0090 = 3435,    F51,    ,  25, 1,  SubstMtrlStatusList
+VID_0091 = 3501,    F20,   5,   1, 0,  SubstLocID
+VID_0092 = 3502,    F51,    ,   1, 0,  SubstLocState
+VID_0093 = 3503,    F20,  40,   1, 0,  SubstLocSubstID
+VID_0094 = 3330,    F20,   8,   1, 0,  Pos. Adj. with Pattern Match Match % = 0.000
+VID_0095 = 3331,    F20,   8,   1, 0,  Profile Defect defect count = 0~120
+VID_0096 = 3332,    F20,   8,   1, 0,  Judged with Shading Intensity Average = 0~255 format 0.000
+VID_0097 = 3333,    F20,   8,   1, 0,  Detect Flaw with Contrast with Background labels >=0
+;-------------------------------------------------
+
+; ECID‚Ì¼Ø°½?
+
+[ECID]
+VID_0001 = 5001,    F52,    ,   1, 0,  EstablishCommunicationsTimeout
+VID_0002 = 5002,    F51,    ,   1, 0,  TimeFormat
+VID_0003 = 5003,    F51,    ,   1, 0,  LocalRemoteState
+VID_0004 = 5004,    F51,    ,   1, 0,  InitializeControlState
+VID_0005 = 5005,    F51,    ,   1, 0,  CommunicationErrorState
+VID_0006 = 5006,    F20,  20,   1, 0,  EqpName
+VID_0007 = 5021,    F52,    ,   1, 0,  FrameIDRecoveryWaitTime
+VID_0008 = 5022,    F51,    ,   1, 0,  FrameIDRecoveryActionType
+VID_0009 = 5023,    F52,    ,   1, 0,  WaferIDRecoveryWaitTime
+VID_0010 = 5024,    F51,    ,   1, 0,  WaferIDRecoveryActionType
+VID_0011 = 5025,    F52,    ,   1, 0,  QRCodeRecoveryWaitTime
+VID_0012 = 5026,    F51,    ,   1, 0,  QRCodeRecoveryActionType
+VID_0013 = 5031,    F52,    ,   1, 0,  AlignmentRecoveryWaitTime
+VID_0014 = 5032,    F51,    ,   1, 0,  AlignmentRecoveryActionType
+VID_0015 = 5041,    F52,    ,   1, 0,  PeelRecoveryWaitTime
+VID_0016 = 5042,    F51,    ,   1, 0,  PeelRecoveryActionType
+VID_0017 = 5051,    F52,    ,   1, 0,  TP1
+VID_0018 = 5052,    F52,    ,   1, 0,  TP2
+VID_0019 = 5053,    F52,    ,   1, 0,  TP3
+VID_0020 = 5054,    F52,    ,   1, 0,  TP4
+VID_0021 = 5055,    F52,    ,   1, 0,  TP5
+VID_0022 = 5056,    F52,    ,   1, 0,  TP6
+VID_0023 = 5061,    F11,    ,   1, 0,  EnableSubstReadingSM
+VID_0024 = 5062,    F11,    ,   1, 0,  EnableFrameIDVerification
+;
+VID_0025 = 5101,    F51,    ,   1, 0,  Buzzer(0=no use 1=use)
+VID_0026 = 5103,    F51,    ,   1, 0,  Glass Stock Order(0:Top down 1:Bottom up)
+VID_0027 = 5104,    F51,    ,   1, 0,  Glass ID read (0=Disable 1=Enable)
+VID_0028 = 5108,    F51,    ,   1, 0,  Wafer ID read (0=Disable 1=Enable)
+VID_0029 = 5109,    F51,    ,   1, 0,  Frame ID read (0=Disable 1=Enable)
+VID_0030 = 5113,    F51,    ,   1, 0,  XY Measurement(0:no use 1:use)
+VID_0031 = 5114,    F51,    ,   1, 0,  Ionizer(0:no use 1:use)
+VID_0032 = 5201,    F51,    ,   1, 0,  Table select(0:both 1:TT1 2:TT2)
+VID_0033 = 5202,    F52,    ,   1, 0,  TR Normal Speed
+VID_0034 = 5203,    F52,    ,   1, 0,  TR Load/Unload Speed
+VID_0035 = 5204,    F52,    ,   1, 0,  TR 1Step Motion Speed
+VID_0036 = 5207,    F20,   5,   1, 0,  Distance (Peel Bar Edge to Roller Top)
+VID_0037 = 5209,    F20,   6,   1, 0,  25-Slot Cassette Slot Pitch
+VID_0038 = 5210,    F20,   4,   1, 0,  Frame Thickness
+VID_0039 = 5211,    F52,    ,   1, 0,  Warning Count of Peeling Counter
+VID_0040 = 5212,    F51,    ,   1, 0,  Alignment centering count
+VID_0041 = 5213,    F20,   5,   1, 0,  Laser power low limit (0=No use)
+VID_0042 = 5301,    F20,   5,   1, 0,  Peel Tape Draw Rate
+VID_0043 = 5302,    F20,   5,   1, 0,  Peel tape rewind distance
+VID_0044 = 5303,    F20,   6,   1, 0,  Peeling unit contact point X
+VID_0045 = 5304,    F20,   5,   1, 0,  Peeling unit contact point Z
+VID_0046 = 5305,    F51,    ,   1, 0,  Wafer edge(0=No 1=Wafer 2=Cassette)
+VID_0047 = 5306,    F52,    ,   1, 0,  Standard Tape Widn Torgue
+VID_0048 = 5307,    F52,    ,   1, 0,  Automatic peel tape rewind time
+VID_0049 = 5308,    F20,   3,   1, 0,  Peel tape forwarding length
+VID_0050 = 5501,    F20,   5,   1, 0,  Cassette Slot Pitch
+VID_0051 = 5502,    F52,    ,   1, 0,  Cassette Slot Numbers
+VID_0052 = 5503,    F51,    ,   1, 0,  Glass stack mode(0=no use 1=use)
+VID_0053 = 5504,    F51,    ,   1, 0,  Glass stack (0=bottom to top 1=top to bottom)
+VID_0054 = 5505,    F51,    ,   1, 0,  Glass LTHC side select(0=Up 1=Down)
+VID_0055 = 5506,    F20,   4,   1, 0,  [Cassette] Lower Space
+VID_0056 = 5507,    F20,   4,   1, 0,  [Cassette] Upper Space
+VID_0057 = 5508,    F20,   5,   1, 0,  [Cassette] Backward Space
+VID_0058 = 5511,    F20,   5,   1, 0,  [G-AL] Upper Space
+VID_0059 = 5512,    F20,   5,   1, 0,  [G-AL] Backward Space
+VID_0060 = 5516,    F20,   5,   1, 0,  [G-TMP] Lower Space
+VID_0061 = 5517,    F20,   5,   1, 0,  [G-TMP] Upper Space
+VID_0062 = 5518,    F20,   5,   1, 0,  [G-TMP] Backward Space
+VID_0063 = 5601,    F52,    ,   1, 0,  Robot Over Ride
+VID_0064 = 5602,    F20,   4,   1, 0,  Glass Thickness
+VID_0065 = 5701,    F20,   4,   1, 0,  TR Vacuum On delay
+VID_0066 = 5702,    F20,   4,   1, 0,  TR Vacuum Off delay
+VID_0067 = 5705,    F20,   4,   1, 0,  Alignmnet Base Centering delay
+VID_0068 = 5706,    F20,   4,   1, 0,  Alignment Centerling delay
+VID_0069 = 5707,    F20,   4,   1, 0,  Alignment Measurement delay
+VID_0070 = 5708,    F20,   4,   1, 0,  Alignment Head Vacuum On delay
+VID_0071 = 5709,    F20,   4,   1, 0,  Alignment Head Vacuum Off delay
+VID_0072 = 5710,    F20,   4,   1, 0,  Alignment Stage Vacuum On delay
+VID_0073 = 5711,    F20,   4,   1, 0,  Alignment Stage Vacuum Off delay
+VID_0074 = 5716,    F20,   4,   1, 0,  Turn Table Suction Time
+VID_0075 = 5717,    F20,   4,   1, 0,  Turn Table rotate delay
+VID_0076 = 5720,    F20,   4,   1, 0,  Laser Start Delay Time
+VID_0077 = 5723,    F20,   4,   1, 0,  Glass Demount Head up delay
+VID_0078 = 5724,    F20,   4,   1, 0,  Glass Demount Head vacuum delay
+VID_0079 = 5725,    F20,   4,   1, 0,  Glass Demount Head suction break Time
+VID_0080 = 5726,    F20,   4,   1, 0,  Glass Demount release Time
+VID_0081 = 5731,    F20,   4,   1, 0,  Alignmnet suction break Time
+VID_0082 = 5733,    F20,   4,   1, 0,  Turn Table 1 suction break Time
+VID_0083 = 5734,    F20,   4,   1, 0,  Turn Table 2 suction break Time
+VID_0084 = 5736,    F20,   4,   1, 0,  [LS]Loading Pin Up delay
+VID_0085 = 5737,    F20,   4,   1, 0,  [LS]Loading Pin Down delay
+VID_0086 = 5740,    F20,   4,   1, 0,  [FLU]Chuck close delay
+VID_0087 = 5741,    F20,   4,   1, 0,  [FLU]Chuck open delay
+VID_0088 = 5742,    F20,   4,   1, 0,  [FLU]Chuck Up-Down1 delay
+VID_0089 = 5743,    F20,   4,   1, 0,  [FLU]Chuck Up-Down2 delay
+VID_0090 = 5801,    F20,   4,   1, 0,  Mapping Start Delay
+VID_0091 = 5802,    F20,   4,   1, 0,  Robot Vacuum On Verification Delay
+VID_0092 = 5803,    F20,   4,   1, 0,  Robot Vacuum Off Delay
+;-------------------------------------------------

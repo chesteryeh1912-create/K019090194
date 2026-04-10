@@ -1,0 +1,1176 @@
+VERSION 5.00
+Object = "{0BA686C6-F7D3-101A-993E-0000C0EF6F5E}#1.0#0"; "THREED32.OCX"
+Object = "{831FDD16-0C5C-11D2-A9FC-0000F8754DA1}#2.0#0"; "MSCOMCTL.OCX"
+Begin VB.Form frmHostEventReportView 
+   BorderStyle     =   3  '固定ﾀﾞｲｱﾛｸﾞ
+   Caption         =   "HOST EVENT REPORT SEND (S6F11) LIST VIEWER"
+   ClientHeight    =   9120
+   ClientLeft      =   885
+   ClientTop       =   2115
+   ClientWidth     =   14385
+   ControlBox      =   0   'False
+   BeginProperty Font 
+      Name            =   "ＭＳ ゴシック"
+      Size            =   11.25
+      Charset         =   128
+      Weight          =   700
+      Underline       =   0   'False
+      Italic          =   0   'False
+      Strikethrough   =   0   'False
+   EndProperty
+   ForeColor       =   &H00000000&
+   Icon            =   "frmHostEvent.frx":0000
+   KeyPreview      =   -1  'True
+   LinkTopic       =   "Form1"
+   MaxButton       =   0   'False
+   MinButton       =   0   'False
+   PaletteMode     =   2  'ﾕｰｻﾞｰ定義
+   ScaleHeight     =   38
+   ScaleMode       =   4  'ｷｬﾗｸﾀ
+   ScaleWidth      =   119.875
+   Tag             =   "HostEventReportView"
+   Begin VB.CommandButton cmdScroll 
+      Caption         =   "∨"
+      BeginProperty Font 
+         Name            =   "ＭＳ ゴシック"
+         Size            =   20.25
+         Charset         =   128
+         Weight          =   700
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      Height          =   555
+      Index           =   5
+      Left            =   8115
+      Style           =   1  'ｸﾞﾗﾌｨｯｸｽ
+      TabIndex        =   19
+      Top             =   8475
+      Width           =   555
+   End
+   Begin VB.CommandButton cmdScroll 
+      Caption         =   "∧"
+      BeginProperty Font 
+         Name            =   "ＭＳ ゴシック"
+         Size            =   20.25
+         Charset         =   128
+         Weight          =   700
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      Height          =   555
+      Index           =   4
+      Left            =   8115
+      Style           =   1  'ｸﾞﾗﾌｨｯｸｽ
+      TabIndex        =   18
+      Top             =   5760
+      Width           =   555
+   End
+   Begin VB.CommandButton cmdScroll 
+      Caption         =   "∨"
+      BeginProperty Font 
+         Name            =   "ＭＳ ゴシック"
+         Size            =   20.25
+         Charset         =   128
+         Weight          =   700
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      Height          =   555
+      Index           =   3
+      Left            =   8115
+      Style           =   1  'ｸﾞﾗﾌｨｯｸｽ
+      TabIndex        =   17
+      Top             =   4770
+      Width           =   555
+   End
+   Begin VB.CommandButton cmdScroll 
+      Caption         =   "∧"
+      BeginProperty Font 
+         Name            =   "ＭＳ ゴシック"
+         Size            =   20.25
+         Charset         =   128
+         Weight          =   700
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      Height          =   555
+      Index           =   2
+      Left            =   8115
+      Style           =   1  'ｸﾞﾗﾌｨｯｸｽ
+      TabIndex        =   16
+      Top             =   1320
+      Width           =   555
+   End
+   Begin VB.VScrollBar ListScroll 
+      Height          =   2655
+      Index           =   2
+      Left            =   8115
+      TabIndex        =   15
+      Top             =   6060
+      Width           =   555
+   End
+   Begin VB.VScrollBar ListScroll 
+      Height          =   3390
+      Index           =   1
+      Left            =   8115
+      TabIndex        =   14
+      Top             =   1620
+      Width           =   555
+   End
+   Begin VB.CommandButton cmdScroll 
+      Caption         =   "∧"
+      BeginProperty Font 
+         Name            =   "ＭＳ ゴシック"
+         Size            =   20.25
+         Charset         =   128
+         Weight          =   700
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      Height          =   555
+      Index           =   0
+      Left            =   13800
+      Style           =   1  'ｸﾞﾗﾌｨｯｸｽ
+      TabIndex        =   13
+      Top             =   1320
+      Width           =   555
+   End
+   Begin VB.CommandButton cmdScroll 
+      Caption         =   "∨"
+      BeginProperty Font 
+         Name            =   "ＭＳ ゴシック"
+         Size            =   20.25
+         Charset         =   128
+         Weight          =   700
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      Height          =   555
+      Index           =   1
+      Left            =   13800
+      Style           =   1  'ｸﾞﾗﾌｨｯｸｽ
+      TabIndex        =   12
+      Top             =   8520
+      Width           =   555
+   End
+   Begin MSComctlLib.Toolbar tlbMenu 
+      Align           =   1  '上揃え
+      Height          =   630
+      Left            =   0
+      TabIndex        =   11
+      Top             =   0
+      Width           =   14385
+      _ExtentX        =   25374
+      _ExtentY        =   1111
+      ButtonWidth     =   609
+      ButtonHeight    =   953
+      Appearance      =   1
+      _Version        =   393216
+      Begin MSComctlLib.ImageList ilsMenu 
+         Left            =   0
+         Top             =   0
+         _ExtentX        =   1005
+         _ExtentY        =   1005
+         BackColor       =   -2147483643
+         MaskColor       =   12632256
+         _Version        =   393216
+      End
+   End
+   Begin VB.ListBox ReportIdList 
+      BackColor       =   &H00008000&
+      BeginProperty Font 
+         Name            =   "ＭＳ ゴシック"
+         Size            =   18
+         Charset         =   128
+         Weight          =   700
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H00FFFFFF&
+      Height          =   3300
+      Left            =   0
+      TabIndex        =   8
+      Top             =   5760
+      Width           =   8700
+   End
+   Begin VB.PictureBox DispPicture 
+      BackColor       =   &H00000000&
+      ForeColor       =   &H00FFFFFF&
+      Height          =   7785
+      Left            =   8760
+      ScaleHeight     =   32.188
+      ScaleMode       =   4  'ｷｬﾗｸﾀ
+      ScaleWidth      =   41.625
+      TabIndex        =   6
+      Top             =   1320
+      Width           =   5055
+   End
+   Begin VB.VScrollBar ListScroll 
+      Height          =   7152
+      Index           =   0
+      Left            =   13800
+      TabIndex        =   5
+      Top             =   1605
+      Width           =   555
+   End
+   Begin VB.ListBox CEIDList 
+      BackColor       =   &H00FF0000&
+      BeginProperty Font 
+         Name            =   "ＭＳ ゴシック"
+         Size            =   14.25
+         Charset         =   128
+         Weight          =   700
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H00FFFFFF&
+      Height          =   4050
+      Left            =   15
+      TabIndex        =   1
+      Top             =   1305
+      Width           =   8700
+   End
+   Begin Threed.SSPanel SpeedBar 
+      Height          =   495
+      Left            =   0
+      TabIndex        =   2
+      Top             =   0
+      Width           =   14385
+      _Version        =   65536
+      _ExtentX        =   25374
+      _ExtentY        =   873
+      _StockProps     =   15
+      ForeColor       =   -2147483640
+      BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         Name            =   "Times New Roman"
+         Size            =   9.75
+         Charset         =   0
+         Weight          =   700
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      BevelWidth      =   2
+      BorderWidth     =   5
+      Alignment       =   4
+      Autosize        =   1
+      Begin Threed.SSCommand CMDExit 
+         Cancel          =   -1  'True
+         Height          =   495
+         Left            =   0
+         TabIndex        =   3
+         Top             =   0
+         Width           =   1455
+         _Version        =   65536
+         _ExtentX        =   2566
+         _ExtentY        =   873
+         _StockProps     =   78
+         Caption         =   "E&XIT"
+         ForeColor       =   -2147483640
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "ＭＳ ゴシック"
+            Size            =   14.25
+            Charset         =   128
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         Font3D          =   2
+      End
+      Begin Threed.SSCommand DefaultCMD 
+         Height          =   495
+         Left            =   1440
+         TabIndex        =   9
+         Top             =   0
+         Width           =   1455
+         _Version        =   65536
+         _ExtentX        =   2566
+         _ExtentY        =   873
+         _StockProps     =   78
+         Caption         =   "&DEFAULT"
+         ForeColor       =   -2147483640
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "ＭＳ ゴシック"
+            Size            =   14.25
+            Charset         =   128
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         Font3D          =   2
+      End
+      Begin Threed.SSCommand DeleteCMD 
+         Height          =   495
+         Left            =   2880
+         TabIndex        =   10
+         Top             =   0
+         Width           =   1395
+         _Version        =   65536
+         _ExtentX        =   2461
+         _ExtentY        =   873
+         _StockProps     =   78
+         Caption         =   "D&ELETE"
+         ForeColor       =   -2147483640
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "ＭＳ ゴシック"
+            Size            =   14.25
+            Charset         =   128
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         Font3D          =   2
+      End
+   End
+   Begin VB.Label ReportIdTitle 
+      BorderStyle     =   1  '実線
+      Caption         =   "Report-ID <RPTID>"
+      Height          =   315
+      Left            =   0
+      TabIndex        =   7
+      Top             =   5400
+      Width           =   8700
+   End
+   Begin VB.Label ListLabel 
+      BorderStyle     =   1  '実線
+      Caption         =   "List Structure"
+      Height          =   315
+      Left            =   8760
+      TabIndex        =   4
+      Top             =   960
+      Width           =   5595
+   End
+   Begin VB.Label CEIDTitle 
+      BorderStyle     =   1  '実線
+      Caption         =   "Event Name                                 DATAID     CEID"
+      Height          =   315
+      Left            =   0
+      TabIndex        =   0
+      Top             =   960
+      Width           =   8700
+   End
+   Begin VB.Menu EditMenu 
+      Caption         =   "&MENU"
+      Begin VB.Menu DefaultItem 
+         Caption         =   "Default"
+         Shortcut        =   ^D
+      End
+      Begin VB.Menu DeleteItem 
+         Caption         =   "Delete"
+         Shortcut        =   ^E
+      End
+      Begin VB.Menu SenItem 
+         Caption         =   "-"
+      End
+      Begin VB.Menu ExitItem 
+         Caption         =   "E&XIT"
+         Shortcut        =   ^Q
+      End
+   End
+End
+Attribute VB_Name = "frmHostEventReportView"
+Attribute VB_GlobalNameSpace = False
+Attribute VB_Creatable = False
+Attribute VB_PredeclaredId = True
+Attribute VB_Exposed = False
+'============================================================================
+'
+'       ウェハー剥離装置
+'
+'           [ Host Event Report View Form ]
+'
+'
+'============================================================================
+
+Option Explicit
+' S6F11の構造を表示する
+'
+' <<<<< Const >>>>>
+Private Const DEFP_MY_PWFUNCNO1         As Integer = 641
+'
+Private Const FUNC_LOGIN                As Integer = 0
+Private Const FUNC_EXEC                 As Integer = 1
+Private Const FUNC_EDIT                 As Integer = 2
+'
+Private Const RPTID_MAX                 As Long = 9&
+
+' ログメッセージ
+Private Const DEF_OPLOG_FUNCTION_NAME_ENG   As String = "Host event list operation."
+Private Const DEF_OPLOG_FUNCTION_NAME_JPN   As String = "ホストイベントリスト操作"
+
+Private Enum AuthStateConst
+    AUTH_NONE = 0                           '未認証
+    AUTH_NOW = 1                            '認証中
+    AUTH_FINISHED = 2                       '認証済み
+    AUTH_STATUS_EXEC = 0
+    AUTH_STATUS_EDIT = 1
+End Enum
+
+Private Enum eToolButton
+    eTB_Separator1 = 1
+    eTB_ExitSub
+End Enum
+
+Private WithEvents m_frmPassIn      As frmPasswordInput
+Attribute m_frmPassIn.VB_VarHelpID = -1
+
+Private m_hPassIn                   As Integer
+Private m_intPassMode               As Integer  'FUNC_EXEC:起動時 FUNC_EDIT:編集時
+Private m_intAuthState(0 To 1)      As Integer  '認証状態（0:まだ 1:認証中 2:認証済み)
+'
+Private CeidSelectNo            As Integer
+Private ReportIdSelectNo        As Integer
+'
+Private sTitle()                As String
+Private sCeid()                 As String
+Private sDataid()               As String
+Private sRptIDList()            As String
+Private DisplayFlag             As Integer
+Private DisplayTopPos           As Integer
+Private DisplayMaxLine          As Integer
+' ----------------------------------------------------------------------
+
+'認証ステイタスの設定
+Private Property Let AuthState(ByVal Index As Integer, ByVal State As AuthStateConst)
+
+    m_intAuthState(Index) = State
+
+End Property
+' ----------------------------------------------------------------------
+
+'認証ステイタスの取得
+Private Property Get AuthState(ByVal Index As Integer) As AuthStateConst
+
+    AuthState = m_intAuthState%(Index)
+
+End Property
+' ----------------------------------------------------------------------
+
+Private Property Let PassMode(ByVal intMode As Integer)
+
+    m_intPassMode = intMode%
+
+End Property
+' ----------------------------------------------------------------------
+
+Private Property Get PassMode() As Integer
+
+    PassMode = m_intPassMode
+
+End Property
+' ----------------------------------------------------------------------
+
+Private Sub OpenPasswordForm()
+    
+    Dim intResult       As Integer
+    Dim intLevel        As Integer
+    '
+    If AuthState(AUTH_STATUS_EXEC) = AUTH_NONE Then
+
+        Me.Enabled = False
+        ' ツールバーのボタン割り当て
+        Call subToolBarEnableChange(False)
+
+        'PassInの新しいハンドルを取得する。
+        m_hPassIn = GetNewPassInHandle()
+
+        'PassInフォームへの参照を取得する。
+        Set m_frmPassIn = GetPassInFormInstance(m_hPassIn)
+
+        '認証レベルの取得
+        intLevel% = GetFunctionPasswordLevel(DEFP_MY_PWFUNCNO1)
+
+        'パスワード入力チェックを行う
+        intResult% = Password.PasswordCheck%(m_hPassIn%, intLevel%, , , , Me)
+        If intResult% = 0 Then
+            If m_intAuthState(AUTH_STATUS_EXEC) = AUTH_NONE Then
+                m_intAuthState(AUTH_STATUS_EXEC) = AUTH_NOW
+            End If
+        Else
+            Call m_frmPassIn_AuthTerminate(PASS_AUTH_NG)
+        End If
+    End If
+
+End Sub
+'----------------------------------------------------------------------------
+
+Private Sub Form_Activate()
+
+    If PassMode = FUNC_EXEC Then
+        If AuthState(AUTH_STATUS_EXEC) = AUTH_NONE Then
+            '
+        End If
+    End If
+
+End Sub
+'----------------------------------------------------------------------------
+
+Private Sub Form_KeyDown(KeyCode As Integer, Shift As Integer)
+
+    Call OperationKeyPanelService(KeyCode%, Shift%)
+
+    If KeyCode = vbKeyEscape Then
+        '
+        Call CMDExit_Click
+        '
+    End If
+
+End Sub
+'----------------------------------------------------------------------------
+
+Private Sub m_frmPassIn_AuthTerminate(intResult As PasswordAuthResultConst)
+
+    'ハンドルの開放
+    Call Password.ReleasePassInHandle(m_hPassIn)
+    Set m_frmPassIn = Nothing
+
+    '入力の許可
+    Me.Enabled = True
+    ' ツールバーのボタン割り当て
+    Call subToolBarEnableChange(True)
+
+    If PassMode = FUNC_LOGIN Then
+    ElseIf PassMode = FUNC_EXEC Then
+        Select Case intResult
+            Case PASS_AUTH_NG
+                AuthState(AUTH_STATUS_EXEC) = AUTH_NONE
+            Case PASS_AUTH_OK, PASS_AUTH_SUPERUSER
+                AuthState(AUTH_STATUS_EXEC) = AUTH_FINISHED
+        End Select
+    End If
+
+End Sub
+'----------------------------------------------------------------------------
+
+Private Sub CeidList_Click()
+
+    If -1 < CEIDList.ListIndex Then
+        ListScroll(1).Value = CEIDList.ListIndex
+    End If
+
+    CeidSelectNo% = CEIDList.ListIndex + 1
+    If CeidSelectNo% <= 0 Then Exit Sub
+
+    ReportIdList.ListIndex = -1
+    If CeidSelectNo% > 0 Then
+        ListScroll(0).Value = 1
+        Call DrawEventList
+    End If
+
+End Sub
+'----------------------------------------------------------------------------
+
+Private Sub CeidList_KeyPress(KeyAscii As Integer)
+
+    If KeyAscii% = &HD Then
+        Call CeidList_Click
+    End If
+
+End Sub
+'----------------------------------------------------------------------------
+
+Private Sub CMDExit_Click()
+
+    Unload Me
+
+End Sub
+'----------------------------------------------------------------------------
+
+Private Sub DefaultItem_Click()
+
+    ' ボタン未使用
+    
+End Sub
+'----------------------------------------------------------------------------
+
+Private Sub DeleteItem_Click()
+
+    ' ボタン未使用
+
+End Sub
+'----------------------------------------------------------------------------
+
+Private Sub DispPicture_Paint()
+
+    CeidSelectNo% = CEIDList.ListIndex + 1
+    If CeidSelectNo% > 0 Then
+        Call DrawEventList
+    End If
+
+End Sub
+'----------------------------------------------------------------------------
+
+Private Sub ExitItem_Click()
+
+    Call CMDExit_Click
+
+End Sub
+'----------------------------------------------------------------------------
+
+Private Sub Form_Load()
+
+    Dim lngArrayIndex()     As Long
+    Dim strArrayTag()       As String
+
+    ' ツールバーのボタン割り当て
+    ReDim lngArrayIndex&(1)
+    ReDim strArrayTag$(1)
+
+    lngArrayIndex&(0) = eTBR_Separator
+    lngArrayIndex&(1) = eTBR_ExitSub
+
+    ' ツールバー初期化
+    Call subToolbarSet(Me.ilsMenu, Me.tlbMenu, lngArrayIndex&, strArrayTag$)
+
+    Call subInitForm
+
+    ' ツールバーのボタン割り当て
+    If SYS_TOUCH_PANEL_ENABLED Then _
+        Call subChangeVisibleMenu(False)
+    '
+    PassMode = FUNC_EXEC
+    AuthState(AUTH_STATUS_EXEC) = AUTH_NONE
+    '
+    Call CenterMovetoForm(Me)
+    Call TopSetWindow(Me)
+    '
+End Sub
+'----------------------------------------------------------------------------
+
+Private Sub DrawEventList()
+
+    Dim Ip1             As Integer
+    Dim Ip2             As Integer
+    Dim intMax1         As Integer
+    Dim intMax2         As Integer
+    Dim ICount          As Integer
+    Dim Rptid           As Long
+    Dim Msg             As String
+    Dim sRptIDList      As String
+
+    DispPicture.Cls
+    ListLabel.Caption$ = "List Structure"
+    '
+    If CeidSelectNo% <= 0 Then Exit Sub
+    '
+    ListLabel.Caption$ = "List Structure <CEID:" & Trim$(sCeid$(CeidSelectNo%)) & ">"
+    Call CEIDDisplayMaxCount
+    '
+    DispPicture.CurrentX = 1
+    ICount% = ICount% + 1
+    Msg$ = "<DATAID>:" & Trim$(sDataid$(CeidSelectNo%))
+    GoSub LDrawEventList_Display
+    '
+    DispPicture.CurrentX = 1
+    ICount% = ICount% + 1
+    Msg$ = "  <CEID>:" & Trim$(sCeid$(CeidSelectNo%))
+    GoSub LDrawEventList_Display
+    '
+    intMax1% = g_clsEventCtrl.ListCEID.UnitByIndex(CeidSelectNo% - 1).RptidCount&
+    
+    For Ip1% = 1 To intMax1%
+        If g_clsEventCtrl.ListCEID.UnitByIndex(CeidSelectNo% - 1).RptidName(Ip1% - 1) = "" Then
+            Exit Sub
+        Else
+            Rptid& = CLng(g_clsEventCtrl.ListCEID.UnitByIndex(CeidSelectNo% - 1).RptidName(Ip1% - 1))
+        End If
+        '
+        ICount% = ICount% + 1
+        DispPicture.CurrentX = 13
+        Msg$ = "<RPTID" & Format$(Ip1%, "00") & ">:" & CStr(Rptid&)
+        GoSub LDrawEventList_Display
+        '
+        intMax2% = g_clsEventCtrl.ListRPTID.UnitByRptid(Rptid&).VidCount&
+        
+        For Ip2% = 1 To intMax2%
+            If g_clsEventCtrl.ListRPTID.UnitByRptid(Rptid&).VidName(Ip2% - 1) <> "" Then
+                ICount% = ICount% + 1
+                DispPicture.CurrentX = 26
+                Msg$ = "<VID" & Format$(Ip2%, "00") & ">:" & Right$("0000" & CStr(g_clsEventCtrl.ListRPTID.UnitByRptid(Rptid&).VidName(Ip2% - 1)), 4)
+                GoSub LDrawEventList_Display
+            Else
+                Exit For
+            End If
+        Next Ip2%
+    Next Ip1%
+    '
+    Exit Sub
+    '
+LDrawEventList_Display:
+
+     If ICount% >= DisplayTopPos% And ICount% <= DisplayMaxLine% Then
+        DispPicture.Print Msg$
+    End If
+    If ICount% >= DisplayMaxLine% Then
+        Exit Sub
+    End If
+
+Return
+
+End Sub
+'----------------------------------------------------------------------------
+
+Private Sub ListScrollChange(Index As Integer)
+
+    DisplayFlag% = 1
+    If Index = 0 Then
+        If CeidSelectNo% > 0 Then
+            Call DrawEventList
+        Else
+            Call DrawReportIdList
+        End If
+        '
+        DisplayFlag% = 0
+        DisplayTopPos% = ListScroll(Index).Value
+    End If
+
+End Sub
+'----------------------------------------------------------------------------
+
+Private Sub ListScroll_Change(Index As Integer)
+
+    Select Case Index
+        Case 0
+            If DisplayFlag% = 1 Then Exit Sub
+            Call ListScrollChange(Index)
+        Case 1
+            CEIDList.ListIndex = ListScroll(1).Value
+        Case 2
+            ReportIdList.ListIndex = ListScroll(2).Value
+
+    End Select
+
+End Sub
+'----------------------------------------------------------------------------
+
+Private Sub ListScroll_Scroll(Index As Integer)
+
+    Select Case Index
+        Case 0
+            If DisplayFlag% = 1 Then Exit Sub
+            Call ListScrollChange(Index)
+        Case 1
+            CEIDList.ListIndex = ListScroll(1).Value
+        Case 2
+            ReportIdList.ListIndex = ListScroll(2).Value
+    End Select
+
+End Sub
+'----------------------------------------------------------------------------
+
+Private Sub CEIDDisplayMaxCount()
+
+    Dim ICount      As Integer
+    Dim Ip1         As Long
+    Dim Ip2         As Long
+    Dim lngMax1     As Long
+    Dim lngMax2     As Long
+    Dim Rptid       As Long
+    '
+    If CeidSelectNo% <= 0 Then Exit Sub
+    '
+    lngMax1& = g_clsEventCtrl.ListCEID.UnitByIndex(CeidSelectNo% - 1).RptidCount&
+    '
+    ICount% = ICount% + 1
+    '
+    ICount% = ICount% + 1
+    '
+    For Ip1& = 1& To lngMax1&
+        If g_clsEventCtrl.ListCEID.UnitByIndex(CeidSelectNo% - 1).RptidName(Ip1& - 1) = "" Then
+            Exit For
+        Else
+            Rptid& = CLng(g_clsEventCtrl.ListCEID.UnitByIndex(CeidSelectNo% - 1).RptidName(Ip1& - 1))
+        End If
+        '
+        ICount% = ICount% + 1
+        '
+        lngMax2& = g_clsEventCtrl.ListRPTID.UnitByRptid(Rptid&).VidCount&
+        
+        For Ip2& = 0& To lngMax2& - 1&
+            If g_clsEventCtrl.ListRPTID.UnitByRptid(Rptid&).VidName(Ip2&) <> "" Then
+                ICount% = ICount% + 1
+            Else
+                Exit For
+            End If
+        Next Ip2&
+    Next Ip1&
+    '
+LCEIDDisplayMaxCount_CountEnd:
+
+    If ICount% >= DispPicture.Height Then
+        cmdScroll(0&).Enabled = True
+        cmdScroll(1&).Enabled = True
+        With ListScroll(0)
+
+            .Enabled = True
+            .Min = 1
+            .Max = ICount% - DispPicture.Height - 1
+            .SmallChange = 1
+            .LargeChange = DispPicture.Height + (cmdScroll(0&).Height / 2)
+            DisplayTopPos% = .Value
+        End With
+    Else
+        cmdScroll(0&).Enabled = False
+        cmdScroll(1&).Enabled = False
+        ListScroll(0).Enabled = False
+    End If
+    '
+    DisplayMaxLine% = ICount%
+    '
+End Sub
+'----------------------------------------------------------------------------
+
+Private Sub SetReportIdList()
+
+    Dim L1                  As Long
+    Dim ReportIdCountMax    As Long
+    '
+    ' エラーで落ちないようにする
+    On Error Resume Next
+
+    ReportIdCountMax& = g_clsEventCtrl.ListRPTID.UnitCount&
+    '
+    ReDim sRptIDList$(1& To ReportIdCountMax&)
+    '
+    ReportIdList.Clear
+    '
+    If ReportIdCountMax& > 0 Then
+        ReportIdList.Enabled = True
+        
+        If ReportIdCountMax& >= RPTID_MAX& Then
+            ListScroll(2).Enabled = True
+            cmdScroll(4).Enabled = True
+            cmdScroll(5).Enabled = True
+        Else
+            ListScroll(2).Enabled = False
+            cmdScroll(4).Enabled = False
+            cmdScroll(5).Enabled = False
+        End If
+        
+        For L1& = 1 To ReportIdCountMax&
+            sRptIDList$(L1&) = g_clsEventCtrl.ListRPTID.UnitByIndex(L1& - 1&).strRptid$
+            ReportIdList.AddItem g_clsEventCtrl.ListRPTID.UnitByIndex(L1& - 1&).strRptid$
+        Next L1&
+        
+        With ListScroll(2)
+            .Min = 0
+            .Max = ReportIdList.ListCount - 1
+            .LargeChange = 9
+            .SmallChange = 1
+        End With
+
+    Else
+        ReportIdList.Enabled = False
+        ListScroll(2).Enabled = False
+        cmdScroll(4).Enabled = False
+        cmdScroll(5).Enabled = False
+    End If
+    '
+End Sub
+'----------------------------------------------------------------------------
+
+Private Sub ReportIdList_Click()
+
+    ReportIdSelectNo% = ReportIdList.ListIndex + 1
+    If ReportIdSelectNo% <= 0 Then Exit Sub
+
+    CEIDList.ListIndex = -1
+    If ReportIdSelectNo% > 0 Then
+        ListScroll(0).Value = 1
+        Call DrawReportIdList
+    End If
+
+    If -1 < ReportIdList.ListIndex Then
+        ListScroll(2).Max = ReportIdList.ListCount - 1
+        ListScroll(2).Value = ReportIdList.ListIndex
+    End If
+
+End Sub
+'----------------------------------------------------------------------------
+
+Private Sub DrawReportIdList()
+    
+    Dim ICount      As Integer
+    Dim Ip1         As Long
+    Dim lngMax      As Long
+    Dim Msg         As String
+    Dim Rptid       As String
+    Dim Vid         As String
+    '
+    DispPicture.Cls
+    ListLabel.Caption$ = "List Structure"
+    '
+    If ReportIdSelectNo% <= 0 Then Exit Sub
+    '
+    Rptid$ = sRptIDList$(ReportIdSelectNo%)
+    '
+    ListLabel.Caption$ = "List Structure <RPTID:" & Trim$(Rptid$) & ">"
+    Call RPTIDDisplayMaxCount
+    '
+    DispPicture.CurrentX = 1
+    ICount% = ICount% + 1
+    Msg$ = "<RPTID>:" & Trim$(Rptid$)
+    GoSub LDrawReportIdList_Display
+    
+    If g_clsEventCtrl.ListRPTID.UnitCount& = 0& Then
+        Exit Sub
+    End If
+    '
+    If g_clsEventCtrl.ListRPTID.UnitByRptid(CLng(Rptid$)).VidCount& = 0 Then
+        ICount% = ICount% + 1
+        DispPicture.CurrentX = 13
+        Msg$ = "Error"
+        GoSub LDrawReportIdList_Display
+        Exit Sub
+    End If
+    '
+    lngMax& = g_clsEventCtrl.ListRPTID.UnitByRptid(CLng(Rptid$)).VidCount&
+    For Ip1& = 1& To lngMax&
+        If g_clsEventCtrl.ListRPTID.UnitByRptid(CLng(Rptid$)).VidName(Ip1& - 1) <> "" Then
+            ICount% = ICount% + 1
+            DispPicture.CurrentX = 13
+            Vid$ = Right$("0000" & g_clsEventCtrl.ListRPTID.UnitByRptid(CLng(Rptid$)).VidName(Ip1& - 1), 4)
+            Msg$ = "<VID" & Format$(Ip1&, "00") & ">:" & Vid$
+            GoSub LDrawReportIdList_Display
+        Else
+            Exit For
+        End If
+    Next Ip1&
+    '
+    Exit Sub
+    '
+LDrawReportIdList_Display:
+
+    If ICount% >= DisplayTopPos% And ICount <= DisplayMaxLine% Then
+        DispPicture.Print Msg$
+    End If
+    If ICount% >= DisplayMaxLine% Then
+        Exit Sub
+    End If
+
+Return
+
+End Sub
+'----------------------------------------------------------------------------
+
+Private Sub RPTIDDisplayMaxCount()
+    
+    Dim ICount      As Integer
+    Dim Ip1         As Long
+    Dim lngMax      As Long
+    Dim Rptid       As Long
+    '
+    If ReportIdSelectNo% <= 0 Then Exit Sub
+    '
+    ICount% = ICount% + 1
+    '
+    Rptid& = CLng(sRptIDList$(ReportIdSelectNo%))
+    
+    If g_clsEventCtrl.ListRPTID.UnitCount& = 0& Then
+        Exit Sub
+    End If
+    
+    If g_clsEventCtrl.ListRPTID.UnitByRptid(Rptid&).VidCount& = 0 Then
+        ICount% = ICount% + 1
+        GoTo LRPTIDDisplayMaxCount_CountEnd
+    End If
+    '
+    lngMax& = g_clsEventCtrl.ListRPTID.UnitByRptid(Rptid&).VidCount&
+    For Ip1& = 1& To lngMax&
+        If g_clsEventCtrl.ListRPTID.UnitByRptid(Rptid&).VidName(Ip1& - 1) <> "" Then
+            ICount% = ICount% + 1
+        Else
+            Exit For
+        End If
+    Next Ip1&
+    '
+LRPTIDDisplayMaxCount_CountEnd:
+
+    If ICount% >= DispPicture.Height Then
+        cmdScroll(0&).Enabled = True
+        cmdScroll(1&).Enabled = True
+        With ListScroll(0)
+            .Enabled = True
+            .Min = 1
+            .Max = ICount% - DispPicture.Height - 1
+            .SmallChange = 1
+            .LargeChange = DispPicture.Height
+             DisplayTopPos% = .Value
+        End With
+    Else
+        cmdScroll(0&).Enabled = False
+        cmdScroll(1&).Enabled = False
+        ListScroll(0).Enabled = False
+    End If
+    '
+    DisplayMaxLine% = ICount%
+    '
+End Sub
+'----------------------------------------------------------------------------
+
+Private Sub ReportIdList_KeyPress(KeyAscii As Integer)
+
+    If KeyAscii% = &HD Then
+        Call ReportIdList_Click
+    End If
+
+End Sub
+'----------------------------------------------------------------------------
+
+' ツールバーのボタン割り当て
+Private Sub tlbMenu_ButtonClick(ByVal Button As MSComctlLib.Button)
+
+    Select Case Button.Tag
+        Case eTBR_ExitSub                   ' 終了(Exit)
+            Call ExitItem_Click
+    End Select
+
+End Sub
+'----------------------------------------------------------------------------
+
+' ツールバーのボタン割り当て
+Private Sub subToolBarEnableChange(ByVal blnEnabled As Boolean)
+
+    With tlbMenu
+        .Buttons(eToolButton.eTB_ExitSub).Enabled = blnEnabled    ' 終了(Exit)
+    End With
+
+End Sub
+'----------------------------------------------------------------------------
+
+' メニューの表示切替
+Private Sub subChangeVisibleMenu(ByVal blnVisible As Boolean)
+
+    ' メニューバーの表示設定
+    EditMenu.Visible = blnVisible
+
+    ' フォームの高さ設定
+    If Not blnVisible Then
+        Me.Height = Me.Height - 255
+    Else
+        Me.Height = Me.Height + 270
+    End If
+End Sub
+'----------------------------------------------------------------------------
+
+' コマンドボタンによるスクロールバーの値変更
+Private Sub subChangeScrollValue(Index As Integer)
+
+    Select Case Index
+        Case 0, 2, 4         ' 縦スクロールバーUp
+            With ListScroll((Index%) / 2)
+                If .Value <= .SmallChange Then
+                    .Value = .Min
+                Else
+                    .Value = .Value - .SmallChange
+                End If
+            End With
+        Case 1, 3, 5         ' 縦スクロールバーDown
+            With ListScroll((Index - 1) / 2)
+                If .Max - .SmallChange < .Value Then
+                    .Value = .Max
+                Else
+                    .Value = .Value + .SmallChange
+                End If
+            End With
+    End Select
+
+End Sub
+'----------------------------------------------------------------------------
+
+' スクロールボタンクリック時
+Private Sub cmdScroll_Click(Index As Integer)
+
+    Call subChangeScrollValue(Index)
+
+End Sub
+'----------------------------------------------------------------------------
+
+' フォームの初期化
+Private Sub subInitForm()
+
+    Dim Ip1             As Long
+    Dim lngCEIDMax      As Long
+    Dim lngDataIDMax    As Long
+    Dim S1              As String
+
+    SpeedBar.Visible = False
+
+    Call GetCEIDData(sTitle$(), sDataid$(), sCeid$())
+    
+    lngCEIDMax& = g_clsEventCtrl.ListCEID.UnitCount&
+
+    CEIDList.Clear
+    
+    For Ip1& = 1& To lngCEIDMax&
+        S1$ = sTitle$(Ip1&) & sDataid$(Ip1&) & Space(4) & sCeid$(Ip1&)
+        CEIDList.AddItem S1$
+    Next Ip1&
+    '
+    Call SetReportIdList
+
+    ' スクロールバーの初期化
+    With ListScroll(1)
+        .LargeChange = 11
+        .SmallChange = 1
+        .Min = 0
+        .Max = CEIDList.ListCount - 1
+    End With
+    '
+    With ListScroll(2)
+        .LargeChange = 9
+        .SmallChange = 1
+        .Min = 0
+        .Max = ReportIdList.ListCount - 1
+    End With
+    '
+    cmdScroll(0&).Enabled = False
+    cmdScroll(1&).Enabled = False
+    ListScroll(0).Enabled = False
+
+    DisplayTopPos% = 1
+    DisplayFlag% = 0
+    '
+    CeidSelectNo% = 0
+    ReportIdSelectNo% = 0
+    '
+    ' スクロールボタンのアイコン初期化
+    Call subInitVScrollButtonIcon( _
+                            cmdScroll(0&), cmdScroll(1&))
+    Call subInitVScrollButtonIcon( _
+                            cmdScroll(2), cmdScroll(3))
+    Call subInitVScrollButtonIcon( _
+                            cmdScroll(4), cmdScroll(5))
+
+End Sub
+'----------------------------------------------------------------------------
+
+Private Sub GetCEIDData(lpTitle$(), lpDATAID$(), lpCEID$())
+    '
+    Dim L1          As Long
+    Dim lngCEIDMax  As Long
+    '
+    lngCEIDMax& = g_clsEventCtrl.ListCEID.UnitCount&
+
+    ReDim sTitle$(1& To lngCEIDMax&)
+    ReDim sCeid$(1& To lngCEIDMax&)
+    ReDim sDataid(1& To lngCEIDMax&)
+    '
+    For L1& = 1& To lngCEIDMax&
+        lpTitle$(L1&) = Left$(g_clsEventCtrl.ListDATAID.UnitByIndex(L1& - 1&).TitleName$ & Space(37), 37)
+        lpDATAID$(L1&) = g_clsEventCtrl.ListDATAID.UnitByIndex(L1& - 1&).IDString$
+        lpCEID$(L1&) = Right$(Space(3) & g_clsEventCtrl.ListCEID.UnitByIndex(L1& - 1&).strCEID$, 3)
+    Next L1&
+End Sub
+

@@ -1,0 +1,8 @@
+P_TcpIpInterface = 0, 0, 0, 0, C
+frmWinsock = 0, 0, 0, 0, C, 0, 0, 0, 0, C
+SystemMainModule = 44, 44, 888, 646, 
+MainForm = 66, 66, 910, 668, , 0, 0, 0, 0, C
+TcpIpCommClass = 22, 22, 866, 624, 
+TcpIpCommandModule = 0, 0, 0, 0, C
+TimerCommonModule = 0, 0, 0, 0, C
+ApiDefineCommonModule = 0, 0, 0, 0, C

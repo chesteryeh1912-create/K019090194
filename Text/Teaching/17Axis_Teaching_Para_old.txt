@@ -1,0 +1,86 @@
+;------------------------------------------------------------------------------------------
+;
+;   Monitor System
+;
+;	File name : 17Axis_Teaching_Para.txt
+;
+;	Convert-Date : 2015/09/18 00:00:00
+;
+;------------------------------------------------------------------------------------------
+;	Item	A. Device number
+;               B. Enabled or unenabled, @ = unenabled
+;               C. Group text: up to 20 half-characters
+;               D. Function text: up to 20 half-characters
+;               E. Name text: up to 30 half-characters
+;               F. Unit: up to 15 half-characters
+;         	G. Set value edit attribute: 0 = Can be modified, 1 = cannot be modified
+;          	H. Display attribute: 0 = always displayed, 1 = displayed by pass word input
+;          	I. Minimun value: Minimum valid setting value.
+;          	J. Maximum value: Maximum valid setting value.
+;         	K. Decimal number: 0 = 0000, 1 = 000.0,  2 = 00.00, 3 = 0.000, 4 = 00.0000
+;		   If the value is set to N, only the unit (D) is displayed, not the maximum value(H) and minimum value(G)
+;		L. The value of the PLC lower register(class D register)
+; 		M. Word: store wordsƒh
+;          0         1     ,    0         1     ,    0         1         2     ,       0
+;234,1,12345678901234567890,12345678901234567890,123456789012345678901234567890,1234567890123456,1,1,12345678,12345678,1,1234,1234
+;-A-,B,---------C----------,---------D----------,--------------E---------------,-------F--------,G,H,----I---,----J---,K,--L-,--M-
+;
+; 17 axis position data
+;
+0001, ,Transfer Robot      ,Position data       ,Normal speed                  ,%               ,0,0,00000001,00000099,0,3000,3001
+0002, ,Transfer Robot      ,Position data       ,Cassette access speed         ,%               ,0,0,00000001,00000099,0,3002,3003
+0003, ,Transfer Robot      ,Position data       ,Vertical transfer speed       ,%               ,0,0,00000001,00000099,0,3004,3005
+0004, ,Transfer Robot      ,Position data       ,Mapping speed                 ,%               ,0,0,00000001,00000099,0,3006,3007
+0005, ,Transfer Robot      ,Position data       ,Spare speed                   ,%               ,0,0,00000001,00000099,0,3008,3009
+0006,@,Transfer Robot      ,Position data       ,                              ,                ,0,0,00000000,00000000,0,3010,3011
+0007,@,Transfer Robot      ,Position data       ,                              ,                ,0,0,00000000,00000000,0,3012,3013
+0008,@,Transfer Robot      ,Position data       ,                              ,                ,0,0,00000000,00000000,0,3014,3015
+0009,@,Transfer Robot      ,Position data       ,                              ,                ,0,0,00000000,00000000,0,3016,3017
+0010,@,Transfer Robot      ,Position data       ,                              ,                ,0,0,00000000,00000000,0,3018,3019
+0011,@,Transfer Robot      ,Position data       ,                              ,                ,0,0,00000000,00000000,0,3020,3021
+0012,@,Transfer Robot      ,Position data       ,                              ,                ,0,0,00000000,00000000,0,3022,3023
+0013,@,Transfer Robot      ,Position data       ,                              ,                ,0,0,00000000,00000000,0,3024,3025
+0014,@,Transfer Robot      ,Position data       ,                              ,                ,0,0,00000000,00000000,0,3026,3027
+0015,@,Transfer Robot      ,Position data       ,                              ,                ,0,0,00000000,00000000,0,3028,3029
+0016,@,Transfer Robot      ,Position data       ,                              ,                ,0,0,00000000,00000000,0,3030,3031
+0017,@,Transfer Robot      ,Position data       ,                              ,                ,0,0,00000000,00000000,0,3032,3033
+0018,@,Transfer Robot      ,Position data       ,                              ,                ,0,0,00000000,00000000,0,3034,3035
+0019,@,Transfer Robot      ,Position data       ,                              ,                ,0,0,00000000,00000000,0,3036,3037
+0020,@,Transfer Robot      ,Position data       ,                              ,                ,0,0,00000000,00000000,0,3038,3039
+0021,@,Transfer Robot      ,Position data       ,Prohibition of use            ,                ,0,0,00000000,00000000,0,3040,3041
+0022,@,Transfer Robot      ,Position data       ,Prohibition of use            ,                ,0,0,00000000,00000000,0,3042,3043
+0023,@,Transfer Robot      ,Position data       ,Prohibition of use            ,                ,0,0,00000000,00000000,0,3044,3045
+0024,@,Transfer Robot      ,Position data       ,Prohibition of use            ,                ,0,0,00000000,00000000,0,3046,3047
+0025,@,Transfer Robot      ,Position data       ,Prohibition of use            ,                ,0,0,00000000,00000000,0,3048,3049
+;
+; 17 axis speed data
+;
+0026,@,Transfer Robot      ,Speed data          ,                              ,deg/min         ,0,0,00000100,09999900,2,3050,3051
+0027,@,Transfer Robot      ,Speed data          ,                              ,deg/min         ,0,0,00000100,09999900,2,3052,3053
+0028,@,Transfer Robot      ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,3054,3055
+0029,@,Transfer Robot      ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,3056,3057
+0030,@,Transfer Robot      ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,3058,3059
+0031,@,Transfer Robot      ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,3060,3061
+0032,@,Transfer Robot      ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,3062,3063
+0033,@,Transfer Robot      ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,3064,3065
+0034,@,Transfer Robot      ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,3066,3067
+0035,@,Transfer Robot      ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,3068,3069
+0036,@,Transfer Robot      ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,3070,3071
+0037,@,Transfer Robot      ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,3072,3073
+0038,@,Transfer Robot      ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,3074,3075
+0039,@,Transfer Robot      ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,3076,3077
+0040,@,Transfer Robot      ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,3078,3079
+0041,@,Transfer Robot      ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,3080,3081
+0042,@,Transfer Robot      ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,3082,3083
+0043,@,Transfer Robot      ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,3084,3085
+0044,@,Transfer Robot      ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,3086,3087
+0045,@,Transfer Robot      ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,3088,3089
+;
+; 17 axis acceleration and deceleration time
+;
+0046,@,Transfer Robot      ,Acceleration time   ,Acceleration time             ,msec            ,0,0,00000001,00009999,0,3090,3091
+0047,@,Transfer Robot      ,Deceleration time   ,Deceleration time             ,msec            ,0,0,00000001,00009999,0,3092,3093
+0048,@,Transfer Robot      ,                    ,                              ,                ,0,0,00000000,00000000,0,3094,3095
+0049,@,Transfer Robot      ,                    ,                              ,                ,0,0,00000000,00000000,0,3096,3097
+0050,@,Transfer Robot      ,                    ,                              ,                ,0,0,00000000,00000000,0,3098,3099
+;

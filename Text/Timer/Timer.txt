@@ -1,0 +1,75 @@
+;------------------------------------------------------------------------------------------
+;
+;   Monitor System
+;
+;       File name : Timer.txt
+;
+;	Convert-Date : 2010/09/21 00:00:00
+;
+;------------------------------------------------------------------------------------------
+;	Item	A. Timer number
+;               B. Enabled or unenabled, @ = unenabled
+;               C. Name text: up to 40 half-characters
+;               D. Unit: up to 15 half-characters
+;         	E. Set value edit attribute: 0 = can be modified, 1 = can not be modified
+;          	F. Display attribute: 0 = always displayed, 1 = displayed by pass word input
+;          	G. Minimun value: Minimum valid setting value.
+;          	H. Maximum value: Maximum valid setting value.
+;         	I. Decimal number: 0 = 0000, 1 = 000.0,  2 = 00.00, 3 = 0.000, 4 = 00.0000
+;		   If the value is set to N, only the unit (D) is displayed, not the maximum value(H) and minimum value(G)
+;		J. The value of the PLC lower register(class D register)
+;
+;          0         1         2         3     ,       0
+;234,1,1234567890123456789012345678901234567890,123456789012345,1,1,1234,1234,1,1234
+;-A-,B,-------------------C--------------------,-------D-------,E,F,--G-,--H-,I,--J-
+T01 , ,TR Vacuum On delay                      ,sec            ,0,0,0000,0999,1,1400
+T02 , ,TR Vacuum Off delay                     ,sec            ,0,0,0000,0999,1,1401
+T03 , ,Peel stick detection sensor delay       ,sec            ,0,0,0000,0999,1,1402
+T04 ,@,                                        ,sec            ,0,0,0000,0999,1,1403
+T05 , ,Alignmnet Base Centering delay          ,sec            ,0,0,0000,0999,1,1404
+T06 , ,Alignment Centering delay               ,sec            ,0,0,0000,0999,1,1405
+T07 , ,Alignment Measurement delay             ,sec            ,0,0,0000,0999,1,1406
+T08 , ,Alignment Head Vacuum On delay          ,sec            ,0,0,0000,0999,1,1407
+T09 , ,Alignment Head Vacuum Off delay         ,sec            ,0,0,0000,0999,1,1408
+T10 , ,Alignment Stage Vacuum On delay         ,sec            ,0,0,0000,0999,1,1409
+T11 , ,Alignment Stage Vacuum Off delay        ,sec            ,0,0,0000,0999,1,1410
+T12 ,@,                                        ,sec            ,0,0,0000,0999,1,1411
+T13 , ,Peeling wafer out robot up delay        ,sec            ,0,0,0000,0999,1,1412
+T14 ,@,                                        ,sec            ,0,0,0000,0999,1,1413
+T15 , ,Turn Table vacuum delay                 ,sec            ,0,0,0000,0999,1,1414
+T16 , ,Turn Table Suction Time                 ,sec            ,0,0,0000,0999,1,1415
+T17 , ,Turn Table rotate delay                 ,sec            ,0,0,0000,0999,1,1416
+T18 ,@,                                        ,sec            ,0,0,0000,0999,1,1417
+T19 ,@,                                        ,sec            ,0,0,0000,0999,1,1418
+T20 , ,Laser Start Delay Time                  ,sec            ,0,0,0000,0999,1,1419
+T21 , ,Laser hood Suction Delay                ,sec            ,0,0,0000,0999,1,1420
+T22 , ,Laser hood Suction Break Delay          ,sec            ,0,0,0000,0999,1,1421
+T23 , ,Glass Demount Head up delay             ,sec            ,0,0,0000,0999,1,1422
+T24 , ,Glass Demount Head vacuum delay         ,sec            ,0,0,0000,0999,1,1423
+T25 , ,Glass Demount Head suction break Time   ,sec            ,0,0,0000,0999,1,1424
+T26 , ,Glass Demount release Time              ,sec            ,0,0,0000,0999,1,1425
+T27 ,@,                                        ,sec            ,0,0,0000,0999,1,1426
+T28 ,@,                                        ,sec            ,0,0,0000,0999,1,1427
+T29 ,@,                                        ,sec            ,0,0,0000,0999,1,1428
+T30 ,@,                                        ,sec            ,0,0,0000,0999,1,1429
+T31 , ,Alignmnet suction break Time            ,sec            ,0,0,0000,0999,1,1430
+T32 ,@,                                        ,sec            ,0,0,0000,0999,1,1431
+T33 , ,Turn Table 1 suction break Time         ,sec            ,0,0,0000,0999,1,1432
+T34 , ,Turn Table 2 suction break Time         ,sec            ,0,0,0000,0999,1,1433
+T35 ,@,                                        ,sec            ,0,0,0000,0999,1,1434
+T36 , ,[LS]Loading Pin Up delay                ,sec            ,0,0,0000,0999,1,1435
+T37 , ,[LS]Loading Pin Down delay              ,sec            ,0,0,0000,0999,1,1436
+T38 ,@,                                        ,sec            ,0,0,0000,0999,1,1437
+T39 ,@,                                        ,sec            ,0,0,0000,0999,1,1438
+T40 , ,[FLU]Chuck close delay                  ,sec            ,0,0,0000,0999,1,1439
+T41 , ,[FLU]Chuck open delay                   ,sec            ,0,0,0000,0999,1,1440
+T42 , ,[FLU]Chuck Up-Down1 delay               ,sec            ,0,0,0000,0999,1,1441
+T43 , ,[FLU]Chuck Up-Down2 delay               ,sec            ,0,0,0000,0999,1,1442
+T44 , ,FLU work over time                      ,sec            ,0,0,0000,9999,1,1443
+T45 , ,Robot work over time                    ,sec            ,0,0,0000,9999,1,1444
+T46 , ,Align. work over time                   ,sec            ,0,0,0000,9999,1,1445
+T47 , ,Laser work over time                    ,sec            ,0,0,0000,9999,1,1446
+T48 , ,Glass demounter work over time          ,sec            ,0,0,0000,9999,1,1447
+T49 , ,Peeling work over time                  ,sec            ,0,0,0000,9999,1,1448
+T50 , ,Laser hood work over time               ,sec            ,0,0,0000,9999,1,1449
+T51 , ,Glass robot work over time              ,sec            ,0,0,0000,9999,1,1450

@@ -1,0 +1,13 @@
+[History]
+B0=TxtDBUtility/frmLotHis/fncConvertDate
+B1=TxtDBUtility/frmHostHis/zfunSearchListup
+B2=TxtDBUtility/frmAlarmHis/m_frmCSVSelect_cmdExec
+B3=TxtDBUtility/frmAlarmHis/Form_Load
+B4=TxtDBUtility/SysMain/Main
+B5=TxtDBUtility/frmAlarmHis/subRefreshAlarmDataFile
+B6=TxtDBUtility/frmAlarmHis/cmdCSV_Click
+B7=TxtDBUtility/frmLotHis/subRefreshLotDataFile
+B8=TxtDBUtility/frmLotHis/cmdSearch_Click
+B9=TxtDBUtility/basKeySetting/InPutKeyBoard
+B10=TxtDBUtility/frmLotHis/txtSearchItem_KeyPress
+B11=TxtDBUtility/frmLotHis/Form_Load

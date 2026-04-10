@@ -1,0 +1,33 @@
+;------------------------------------------------------------------------------------------
+;
+;   Monitor System
+;
+;	File name : MsgText4.txt
+;
+;	Convert-Date	: 2009/01/20 15:00:00
+;			: 2011/06/14 "No50" is used for port control messages K.Okutani
+;
+;------------------------------------------------------------------------------------------
+;	Item	A. Text ID
+;		B. Text: up to 80 half-characters
+;
+;        0         1         2         3         4         5         6         7
+;234,12345678901234567890123456789012345678901234567890123456789012345678901234567890
+;-A-,-------------------------------------------------B------------------------------
+0001,Press the AUTO button to resume.
+0002,
+0003,
+0004,Initialization incomplete.
+0005,
+0006,
+0007,Tape set mode now. Release tape set mode before auto operation start.
+0008,
+0009,Hard error occur.
+0010,Alarm occur.
+0011,
+0020,
+0030,Stop operating.
+0031,Stop at cycle operating.
+0040,Please close all safety doors before auto operation.
+0050,Please press the OP.Access button on Unload Port 1.
+0051,Please remove the cassette on Unload Port 1

@@ -1,0 +1,39 @@
+;------------------------------------------------------------------------------------------
+;
+;   Monitor System
+;
+;	File name : MsgText5.txt
+;
+;	Convert-Date 	: 2009/01/20 15:00:00
+;                  	: 2009/05/01 Added text for battery error K.okutani
+;                  	: 2009/12/21 300mm correspondence K.Goto
+;			: 2011/06/14 "No50" is used for port control messages K.Okutani
+;
+;------------------------------------------------------------------------------------------
+;	Item	A. Text ID
+;		B. Text: up to 80 half-characters
+;
+;        0         1         2         3         4         5         6         7
+;234,12345678901234567890123456789012345678901234567890123456789012345678901234567890
+;-A-,-------------------------------------------------B------------------------------
+0001,PLC battery error. Do not turn off main power until replace.
+0002,Motion controler battery error. Do not turn off main power until replace.
+0003,Servo amp (DR0415) battery error. Do not turn off main power until replace.
+0004,Servo amp (DR0503) battery error. Do not turn off main power until replace.
+0005,Servo amp (DR0603) battery error. Do not turn off main power until replace.
+0006,Servo amp (DR0615) battery error. Do not turn off main power until replace.
+0007,Servo amp (DR0703) battery error. Do not turn off main power until replace.
+0008,Servo amp (DR0715) battery error. Do not turn off main power until replace.
+0009,Servo amp (DR0803) battery error. Do not turn off main power until replace.
+0010,Tool ready for tape change
+0011,
+0012,
+0013,
+0014,
+0015,
+0016,
+0017,The laser marker is shutting down.
+0040,The peel unit idling time exceeded.
+0041,Under tape rewind...
+0050,Please press the OP.Access button on Unload Port 2.
+0051,Please remove the cassette on Unload Port 2

@@ -1,0 +1,161 @@
+;------------------------------------------------------------------------------------------
+;
+;   Monitor System
+;
+;	File name : OHT_Alarm.txt
+;
+;	Convert-Date :
+;
+;------------------------------------------------------------------------------------------
+;	Item	A. Alarm ID
+;               B. Alarm text: up to 15 half-characters
+;               C. Screen display: 0 = not displayed, 1 = display
+;               D. Data log: 0 = not save, 1 = save
+;		E. Display color: 0 = green (message only), 1 = red (critical alarm), 2 = yellow (alarm)
+;               F. Alarm level:	0x0 = Host unsued, 0x1 = concerning humman safety, 0x2 = concerning position(equitment) safety,
+;                     		0x3 = parameter control Alarm, 0x4 = parameter control error
+;                     		0x5 = turn-off impossible(permanently error), 0x6 = position status alarm(warning for equipment status)
+;				0x7 = attention flag
+;               G. Error code
+;               H. Alarm attribute: 0 = no alarm, 1 = wait alarm
+;               I. Bz on/off: 0x00 = manual off, 0x01 = manual on, 0x10 =  auto off, 0x11 = auto on
+;               J. C'Stop on/off: 0x00 = schedulerOFF off, 0x01 = schedulerOFF on, 0x10 = schedulerON off, 0x11 = schedulerON on
+;		K. Input stop: 0 = off, 1 = stop
+;               L. Loader stop: 0 = off, 1 = stop
+;               M. Unit number: used 0-99
+;               N. Retry: 0 = invalid, 1 = valid
+;               O. Continue: 0 = disabled, 1 = enabled
+;               P. Forced: 0 = invalid, 1 = valid
+;               Q. Stop: 0 = invalid, 1 = valid
+;
+;        0         1         2         3         4
+;234,12345678901234567890123456789012345678901234567890,1,1,1,1,1234,1,12,12,1,1,1234,1,1,1,1
+;-A-,------------------------B-------------------------,C,D,E,F,-G--,H,I-,J-,K,L,-M--,N,O,P,Q
+5129,GUP2.CH1 command timeout                          ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5130,GUP2.CH1 Command be rejected.                     ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5131,GUP2 Motion timeout.                              ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5132,GUP2 CH1 Serial communication is not ready        ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5133,GUP2 communication respond error                  ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5134,GUP2.Load Cassette/Foup Failure                   ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5135,                                                  ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5136,                                                  ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5137,                                                  ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5138,                                                  ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5139,                                                  ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5140,GUP2.Manual Mode.                                 ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5141,GUP2.mapping result error because GUP1 have glass ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5142,GUP2.Get mapping data time out                    ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5143,GUP2.Mapp_Error. (Cross Slot)                     ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5144,GUP2.Mapp_Error(Up/Down tile)                     ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5145,GUP2.Mapp_Error.(Thick Wafer)                     ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5146,GUP2.Mapp_Error.(Thin Wafer)                      ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5147,GUP2.Cassette be take away when Load              ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5148,                                                  ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5149,GUP2.Ini Stop when Lp in Auto                     ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5150,GUP2 Port1 not Ready                              ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5151,GUP2.COM Port#1 have the Error                    ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5152,GUP2.Robot Not Standby Position                   ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5153,GUP2.Robot Wafer In/Out ing                       ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5154,GUP2.Protrusion sensor On                         ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5155,GUP2.Lp inhibit when Lp Busy                      ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5156,GUP2.Map inhibit Lp not Dock                      ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5157,GUP2.Clamp inhibit Lp not Foup                    ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5158,GUP2.UnClamp inhibit Lp in Dock                   ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5159,GUP2.Lp inhibit  Wafer Protrusion                 ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5160,GUP2.Lp Not OPR                                   ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5161,GUP2.door up/down axis timeout                    ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5162,GUP2.dock axis timeout                            ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5163,GUP2.wafer out sensor detect                      ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5164,GUP2.FIMS axis timeout                            ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5165,GUP2papper open/close timeout                     ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5166,GUP2.mapping z-axis over run                      ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5167,GUP2.mapping z-axis timeout                       ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5168,GUP2.Clamp axis unclamp time out                  ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5169,GUP2.Clamp axis clamp time out                    ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5170,GUP2.latch axis unlock time out                   ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5171,GUP2.latch axis lock timeout                      ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5172,GUP2.vacuum on timeout                            ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5173,GUP2.vacuum off timeout                           ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5174,GUP2.foup illegal plac open                       ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5175,GUP2.foup illegal plac close                      ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5176,GUP2.signal error from host                       ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5177,GUP2.fouhand-caught  interlock                    ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5178,GUP2.Initialization  timeout.                     ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5179,GUP2.OPR Motion timeout.                          ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5180,GUP2.Load Motion timeout.                         ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5181,GUP2.UnLoad Motion timeout.                       ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5182,GUP2.Mapping Motion timeout.                      ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5183,GUP2.Clamp Motion timeout.                        ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5184,GUP2.UnClamp Motion timeout.                      ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5185,GUP2.Alarm Reset Timeout                          ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5186,GUP2.Foup type is not match                       ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5187,                                                  ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5188,GUP2.motion inhibit because robot arms are not in origin position ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5189,                                                  ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5190,                                                  ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5191,                                                  ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5192,GUP2.have error                                   ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5193,GUP1.Reset Failure When Auto Or No Error          ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5194,GUP1.Standby Failure Because DO Not Ready         ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5195,GUP1.Standby Failure Because E84 Sensors          ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5196,GUP1.Standby Failure Because Foup Sensors         ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5197,GUP1.Standby Failure Because DI Not Ready         ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5198,GUP1.Cs_0 timeout (ErrCode H80)                   ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5199,GUP1.Td_0 timeout (ErrCode H81)                   ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5200,GUP1.Tp1 timeout (ErrCode H82)                    ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5201,GUP1.Tp2 timeout (ErrCode H83)                    ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5202,GUP1.Tp3 L1 timeout (ErrCode H84)                 ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5203,GUP1.Tp3 U1 timeout (ErrCode H86)                 ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5204,GUP1.Tp4 timeout (ErrCode H88)                    ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5205,GUP1.Tp5 timeout (ErrCode H8B)                    ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5206,GUP1.GoOn Abnormal (On). (ErrCode HA0)            ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5207,GUP1.CsOn AbnormalOff (ErrCode HA1)               ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5208,GUP1.CsOn AbnormalOn (ErrCode HA2)                ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5209,GUP1.ValidOnAbnormalOff (ErrCode HA3)             ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5210,GUP1.ValidOnAbnormalOn (ErrCode HA4)              ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5211,GUP1.TrReqOnAbnormalOff (ErrCode HA5)             ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5212,GUP1.TrReqOnAbnormalOn (ErrCode HA6)              ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5213,GUP1.BusyOnAbnormalOff (ErrCode HA7)              ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5214,GUP1.BusyOnAbnormalOn (ErrCode HA8)               ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5215,GUP1.BusyOffAbnormalOff (ErrCode HA9)             ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5216,GUP1.ValidOffAbnormalOff (ErrCode HAF)            ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5217,GUP1.ValidOffAbnormalOn (ErrCode HB0)             ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5218,GUP1.PsOnAbnormalOff (ErrCode HC0)                ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5219,GUP1.PsOnAbnormalOn (ErrCode HC1)                 ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5220,GUP1.PlOnAbnormalOff (ErrCode HC2)                ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5221,GUP1.PlOnAbnormalOn (ErrCode HC3)                 ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5222,GUP1.PlOffAbnormalOff (ErrCode HC4)               ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5223,GUP1.PlOffAbnormalOn (ErrCode HC5)                ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5224,GUP1.PsOffAbnormalOff (ErrCode HC6)               ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5225,GUP1.PsOffAbnormalOn (ErrCode HC7)                ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5226,GUP1.GoOnErr (ErrCode HD0)                        ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5227,GUP1.CsOnErr (ErrCode HD1)                        ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5228,GUP1.ValidOnErr (ErrCode HD2)                     ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5229,GUP1.Ta1Err (ErrCode HD3)                         ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5230,GUP1.TrReqOnErr (ErrCode HD4)                     ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5231,GUP1.Ta2Err (ErrCode HD5)                         ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5232,GUP1.BusyOnErr (ErrCode HD6)                      ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5233,GUP1.PsOnErr (ErrCode HDC)                        ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5234,GUP1.PlOnErr (ErrCode HDD)                        ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5235,GUP1.PlOffErr (ErrCode HDE)                       ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5236,GUP1.PsOffErr (ErrCode HDF)                       ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5237,GUP1.BusyOffErr (ErrCode HE0)                     ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5238,GUP1.Ta3Err (ErrCode HE1)                         ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5239,GUP1.TrReqOffErr (ErrCode HE2)                    ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5240,GUP1.ComptOnErr (ErrCode HE3)                     ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5241,GUP1.ValidOffErr (ErrCode HE4)                    ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5242,GUP1.ComptOffErr (ErrCode HE5)                    ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5243,GUP1.CsOffErr (ErrCode HE6)                       ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5244,GUP1.GoOffErr (ErrCode HE7)                       ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5245,GUP1.ClampOnWarning (ErrCode HF2)                 ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5246,GUP1.ClampOff (ErrCode HF3)                       ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5247,GUP1.ClampOnErr (ErrCode HF4)                     ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5248,GUP1.LightcurtainOn (ErrCode HF5)                 ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5249,GUP1.LightcurtainOff (ErrCode HF6)                ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5250,GUP1.LightcurtainOnErr (ErrCode HF7)              ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5251,GUP1.AlarmErr (ErrCode HF8)                       ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5252,GUP1.EsErr (ErrCode HFB)                          ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5253,GUP1.PowerErr (ErrCode HFC)                       ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5254,GUP1.Manual Mode (ErrCode HFD)                    ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5255,GUP1.AUTO mode (ErrCode HFE)                      ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5256,GUP1.Environment Signal not Ready                 ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0

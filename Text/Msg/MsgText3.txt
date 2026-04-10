@@ -1,0 +1,30 @@
+;------------------------------------------------------------------------------------------
+;
+;   Monitor System
+;
+;	File name : MsgText3.txt
+;
+;     	Convert-Date	: 2009/01/20 15:00:00
+;			: 2011/06/14 "No50" is used for port control messages K.Okutani
+;
+;------------------------------------------------------------------------------------------
+;	Item	A. Text ID
+;		B. Text: up to 80 half-characters
+;
+;        0         1         2         3         4         5         6         7
+;234,12345678901234567890123456789012345678901234567890123456789012345678901234567890
+;-A-,-------------------------------------------------B------------------------------
+0001,EQ mode is not Auto. Press the AUTO button on the main panel.
+0002,
+0003,Initialize is complete.
+0004,Under tape set mode.
+0005,Glass stock cassette changing.
+0006,Under hard error generating.
+0007,Alarm occur.
+0008,Initializing......
+0009,
+0010,Press the "Job" icon and "EQ.Init." on the main monitor to initialize.
+0011,Laser marker is not ready. Please check the laser marker condition.
+0012,Glass Unload Stocker is not ready.
+0050,Please press the OP.Access button on Load Port 2.
+0051,Please remove the cassette on Load Port 2

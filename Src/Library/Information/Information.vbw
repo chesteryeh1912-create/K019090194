@@ -1,0 +1,9 @@
+frmInformationForm = 0, 0, 0, 0, C, 0, 0, 0, 0, C
+frmInfoTestForm = 0, 0, 0, 0, C, 0, 0, 0, 0, C
+ApiDefineCommonModule = 0, 0, 0, 0, C
+SystemCommonModule = 0, 0, 0, 0, C
+WindowCommonModule = 0, 0, 0, 0, C
+InformationModule = 0, 0, 0, 0, C
+MonitorDefineModule = 0, 0, 0, 0, C
+TimerCommonModule = 0, 0, 0, 0, C
+P_ToolbarModule = 0, 0, 0, 0, C

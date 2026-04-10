@@ -1,0 +1,86 @@
+﻿;------------------------------------------------------------------------------------------
+;
+;   Monitor System
+;
+;	File name : 17Axis_Teaching_Para.txt
+;
+;	Convert-Date : 2015/09/18 00:00:00
+;
+;------------------------------------------------------------------------------------------
+;	Item	A. Device number
+;               B. Enabled or unenabled, @ = unenabled
+;               C. Group text: up to 20 half-characters
+;               D. Function text: up to 20 half-characters
+;               E. Name text: up to 30 half-characters
+;               F. Unit: up to 15 half-characters
+;         	G. Set value edit attribute: 0 = Can be modified, 1 = cannot be modified
+;          	H. Display attribute: 0 = always displayed, 1 = displayed by pass word input
+;          	I. Minimun value: Minimum valid setting value.
+;          	J. Maximum value: Maximum valid setting value.
+;         	K. Decimal number: 0 = 0000, 1 = 000.0,  2 = 00.00, 3 = 0.000, 4 = 00.0000
+;		   If the value is set to N, only the unit (D) is displayed, not the maximum value(H) and minimum value(G)
+;		L. The value of the PLC lower register(class D register)
+; 		M. Word: store words�h
+;          0         1     ,    0         1     ,    0         1         2     ,       0
+;234,1,12345678901234567890,12345678901234567890,123456789012345678901234567890,1234567890123456,1,1,12345678,12345678,1,1234,1234
+;-A-,B,---------C----------,---------D----------,--------------E---------------,-------F--------,G,H,----I---,----J---,K,--L-,--M-
+;
+;  Alignment 2 rotate ;17 axis position data
+;
+0001, ,Alignment 2 rotate      ,Position data       ,Waiting position              ,deg             ,0,0,00000000,00035999,2,3000,3001
+0002,@,Alignment 2 rotate      ,Position data       ,Spare                         ,%               ,0,0,00000000,00035999,0,3002,3003
+0003,@,Alignment 2 rotate      ,Position data       ,Spare                         ,%               ,0,0,00000000,00035999,0,3004,3005
+0004,@,Alignment 2 rotate      ,Position data       ,Spare                         ,%               ,0,0,00000001,00000099,0,3006,3007
+0005,@,Alignment 2 rotate      ,Position data       ,Spare                         ,%               ,0,0,00000001,00000099,0,3008,3009
+0006,@,Alignment 2 rotate      ,Position data       ,                              ,                ,0,0,00000000,00000000,0,3010,3011
+0007,@,Alignment 2 rotate      ,Position data       ,                              ,                ,0,0,00000000,00000000,0,3012,3013
+0008,@,Alignment 2 rotate      ,Position data       ,                              ,                ,0,0,00000000,00000000,0,3014,3015
+0009,@,Alignment 2 rotate      ,Position data       ,                              ,                ,0,0,00000000,00000000,0,3016,3017
+0010,@,Alignment 2 rotate      ,Position data       ,                              ,                ,0,0,00000000,00000000,0,3018,3019
+0011, ,Alignment 2 rotate      ,Position data       ,Waiting pos speed             ,deg/sec         ,0,0,00000001,00020000,2,3020,3021
+0012,@,Alignment 2 rotate      ,Position data       ,                              ,                ,0,0,00000000,00000000,0,3022,3023
+0013,@,Alignment 2 rotate      ,Position data       ,Wafer ID read rotate speed    ,deg/sec         ,0,0,00000001,00020000,2,3024,3025
+0014,@,Alignment 2 rotate      ,Position data       ,                              ,                ,0,0,00000000,00000000,0,3026,3027
+0015,@,Alignment 2 rotate      ,Position data       ,                              ,                ,0,0,00000000,00000000,0,3028,3029
+0016,@,Alignment 2 rotate      ,Position data       ,                              ,                ,0,0,00000000,00000000,0,3030,3031
+0017,@,Alignment 2 rotate      ,Position data       ,                              ,                ,0,0,00000000,00000000,0,3032,3033
+0018,@,Alignment 2 rotate      ,Position data       ,                              ,                ,0,0,00000000,00000000,0,3034,3035
+0019,@,Alignment 2 rotate      ,Position data       ,                              ,                ,0,0,00000000,00000000,0,3036,3037
+0020,@,Alignment 2 rotate      ,Position data       ,                              ,                ,0,0,00000000,00000000,0,3038,3039
+0021, ,Alignment 2 rotate      ,Position data       ,Acceleration time             ,msec            ,0,0,00000001,00009999,0,3040,3041
+0022, ,Alignment 2 rotate      ,Position data       ,Deceleration time             ,msec            ,0,0,00000001,00009999,0,3042,3043
+0023,@,Alignment 2 rotate      ,Position data       ,Prohibition of use            ,                ,0,0,00000000,00000000,0,3044,3045
+0024,@,Alignment 2 rotate      ,Position data       ,Prohibition of use            ,                ,0,0,00000000,00000000,0,3046,3047
+0025,@,Alignment 2 rotate      ,Position data       ,Prohibition of use            ,                ,0,0,00000000,00000000,0,3048,3049
+;
+; 18 axis speed data
+;
+0026, ,Alignment 2 Up-Down      ,Position data      ,Waiting position              ,mm              ,0,0,-0001000,00006500,2,3050,3051
+0027, ,Alignment 2 Up-Down      ,Position data      ,Frame suction position        ,mm              ,0,0,00000000,00006750,2,3052,3053
+0028, ,Alignment 2 Up-Down      ,Position data      ,Rotate enable position        ,mm              ,0,0,00000000,00006500,2,3054,3055
+0029,@,Alignment 2 Up-Down      ,Position data      ,Wafer ID read position        ,mm              ,0,0,00000000,00000100,2,3056,3057
+0030,@,Alignment 2 Up-Down      ,Speed data         ,                              ,                ,0,0,00000000,00006500,2,3058,3059
+0031,@,Alignment 2 Up-Down      ,Speed data         ,                              ,                ,0,0,00000000,00000000,0,3060,3061
+0032,@,Alignment 2 Up-Down      ,Speed data         ,                              ,                ,0,0,00000000,00000000,0,3062,3063
+0033,@,Alignment 2 Up-Down      ,Speed data         ,                              ,                ,0,0,00000000,00000000,0,3064,3065
+0034,@,Alignment 2 Up-Down      ,Speed data         ,                              ,                ,0,0,00000000,00000000,0,3066,3067
+0035,@,Alignment 2 Up-Down      ,Speed data         ,                              ,                ,0,0,00000000,00000000,0,3068,3069
+0036, ,Alignment 2 Up-Down      ,Speed data         ,Waiting pos speed             ,mm/sec          ,0,0,00000001,00010000,2,3070,3071
+0037, ,Alignment 2 Up-Down      ,Speed data         ,Frame suction pos speed       ,mm/sec          ,0,0,00000001,00010000,2,3072,3073
+0038, ,Alignment 2 Up-Down      ,Speed data         ,Rotate enable pos speed       ,mm/sec          ,0,0,00000001,00010000,2,3074,3075
+0039,@,Alignment 2 Up-Down      ,Speed data         ,Wafer ID read pos speed       ,mm/sec          ,0,0,00000001,00010000,2,3076,3077
+0040,@,Alignment 2 Up-Down      ,Speed data         ,                              ,                ,0,0,00000000,00000000,0,3078,3079
+0041,@,Alignment 2 Up-Down      ,Speed data         ,                              ,                ,0,0,00000000,00000000,0,3080,3081
+0042,@,Alignment 2 Up-Down      ,Speed data         ,                              ,                ,0,0,00000000,00000000,0,3082,3083
+0043,@,Alignment 2 Up-Down      ,Speed data         ,                              ,                ,0,0,00000000,00000000,0,3084,3085
+0044,@,Alignment 2 Up-Down      ,Speed data         ,                              ,                ,0,0,00000000,00000000,0,3086,3087
+0045,@,Alignment 2 Up-Down      ,Speed data         ,                              ,                ,0,0,00000000,00000000,0,3088,3089
+;
+; 18 axis acceleration and deceleration time
+;
+0046, ,Alignment 2 Up-Down      ,Acceleration time  ,Acceleration time             ,msec            ,0,0,00000001,00009999,0,3090,3091
+0047, ,Alignment 2 Up-Down      ,Deceleration time  ,Deceleration time             ,msec            ,0,0,00000001,00009999,0,3092,3093
+0048,@,Alignment 2 Up-Down      ,                   ,                              ,                ,0,0,00000000,00000000,0,3094,3095
+0049,@,Alignment 2 Up-Down      ,                   ,                              ,                ,0,0,00000000,00000000,0,3096,3097
+0050,@,Alignment 2 Up-Down      ,                   ,                              ,                ,0,0,00000000,00000000,0,3098,3099
+;

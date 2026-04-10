@@ -1,0 +1,161 @@
+;------------------------------------------------------------------------------------------
+;
+;   Monitor System
+;
+;	File name : OHT_Alarm.txt
+;
+;	Convert-Date :
+;
+;------------------------------------------------------------------------------------------
+;	Item	A. Alarm ID
+;               B. Alarm text: up to 15 half-characters
+;               C. Screen display: 0 = not displayed, 1 = display
+;               D. Data log: 0 = not save, 1 = save
+;		E. Display color: 0 = green (message only), 1 = red (critical alarm), 2 = yellow (alarm)
+;               F. Alarm level:	0x0 = Host unsued, 0x1 = concerning humman safety, 0x2 = concerning position(equitment) safety,
+;                     		0x3 = parameter control Alarm, 0x4 = parameter control error
+;                     		0x5 = turn-off impossible(permanently error), 0x6 = position status alarm(warning for equipment status)
+;				0x7 = attention flag
+;               G. Error code
+;               H. Alarm attribute: 0 = no alarm, 1 = wait alarm
+;               I. Bz on/off: 0x00 = manual off, 0x01 = manual on, 0x10 =  auto off, 0x11 = auto on
+;               J. C'Stop on/off: 0x00 = schedulerOFF off, 0x01 = schedulerOFF on, 0x10 = schedulerON off, 0x11 = schedulerON on
+;		K. Input stop: 0 = off, 1 = stop
+;               L. Loader stop: 0 = off, 1 = stop
+;               M. Unit number: used 0-99
+;               N. Retry: 0 = invalid, 1 = valid
+;               O. Continue: 0 = disabled, 1 = enabled
+;               P. Forced: 0 = invalid, 1 = valid
+;               Q. Stop: 0 = invalid, 1 = valid
+;
+;        0         1         2         3         4
+;234,12345678901234567890123456789012345678901234567890,1,1,1,1,1234,1,12,12,1,1,1234,1,1,1,1
+;-A-,------------------------B-------------------------,C,D,E,F,-G--,H,I-,J-,K,L,-M--,N,O,P,Q
+5257,GUP1.Tp6 timeout (ErrCode H8C)v                   ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5258,GUP1.E84 timeout error                            ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5259,GUP1.E84 signal violate error                     ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5260,GUP1.E84 FOUP sensor signal error                 ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5261,GUP1.E84 other error                              ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5262,GUP1.E84 controller have error                    ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5263,GUP1.TP1 timer setting error                      ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5264,GUP1.TP2 timer setting error                      ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5265,GUP1.TP3 timer setting error                      ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5266,GUP1.TP4 timer setting error                      ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5267,GUP1.TP5 timer setting error                      ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5268,GUP1.TP6 timer setting error                      ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5269,                                                  ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5270,GUP1.CH2 command timeout                          ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5271,GUP1.CH2 Command be rejected.                     ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5272,GUP1 CH2 Serial communication is not ready        ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5273,GUP2.Reset Failure When Auto Or No Error          ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5274,GUP2.Standby Failure Because DO Not Ready         ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5275,GUP2.Standby Failure Because E84 Sensors          ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5276,GUP2.Standby Failure Because Foup Sensors         ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5277,GUP2.Standby Failure Because DI Not Ready         ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5278,GUP2.Cs_0 timeout (ErrCode H80)                   ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5279,GUP2.Td_0 timeout (ErrCode H81)                   ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5280,GUP2.Tp1 timeout (ErrCode H82)                    ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5281,GUP2.Tp2 timeout (ErrCode H83)                    ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5282,GUP2.Tp3 L1 timeout (ErrCode H84)                 ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5283,GUP2.Tp3 U1 timeout (ErrCode H86)                 ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5284,GUP2.Tp4 timeout (ErrCode H88)                    ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5285,GUP2.Tp5 timeout (ErrCode H8B)                    ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5286,GUP2.GoOn Abnormal (On). (ErrCode HA0)            ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5287,GUP2.CsOn AbnormalOff (ErrCode HA1)               ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5288,GUP2.CsOn AbnormalOn (ErrCode HA2)                ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5289,GUP2.ValidOnAbnormalOff (ErrCode HA3)             ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5290,GUP2.ValidOnAbnormalOn (ErrCode HA4)              ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5291,GUP2.TrReqOnAbnormalOff (ErrCode HA5)             ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5292,GUP2.TrReqOnAbnormalOn (ErrCode HA6)              ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5293,GUP2.BusyOnAbnormalOff (ErrCode HA7)              ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5294,GUP2.BusyOnAbnormalOn (ErrCode HA8)               ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5295,GUP2.BusyOffAbnormalOff (ErrCode HA9)             ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5296,GUP2.ValidOffAbnormalOff (ErrCode HAF)            ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5297,GUP2.ValidOffAbnormalOn (ErrCode HB0)             ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5298,GUP2.PsOnAbnormalOff (ErrCode HC0)                ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5299,GUP2.PsOnAbnormalOn (ErrCode HC1)                 ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5300,GUP2.PlOnAbnormalOff (ErrCode HC2)                ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5301,GUP2.PlOnAbnormalOn (ErrCode HC3)                 ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5302,GUP2.PlOffAbnormalOff (ErrCode HC4)               ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5303,GUP2.PlOffAbnormalOn (ErrCode HC5)                ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5304,GUP2.PsOffAbnormalOff (ErrCode HC6)               ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5305,GUP2.PsOffAbnormalOn (ErrCode HC7)                ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5306,GUP2.GoOnErr (ErrCode HD0)                        ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5307,GUP2.CsOnErr (ErrCode HD1)                        ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5308,GUP2.ValidOnErr (ErrCode HD2)                     ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5309,GUP2.Ta1Err (ErrCode HD3)                         ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5310,GUP2.TrReqOnErr (ErrCode HD4)                     ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5311,GUP2.Ta2Err (ErrCode HD5)                         ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5312,GUP2.BusyOnErr (ErrCode HD6)                      ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5313,GUP2.PsOnErr (ErrCode HDC)                        ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5314,GUP2.PlOnErr (ErrCode HDD)                        ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5315,GUP2.PlOffErr (ErrCode HDE)                       ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5316,GUP2.PsOffErr (ErrCode HDF)                       ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5317,GUP2.BusyOffErr (ErrCode HE0)                     ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5318,GUP2.Ta3Err (ErrCode HE1)                         ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5319,GUP2.TrReqOffErr (ErrCode HE2)                    ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5320,GUP2.ComptOnErr (ErrCode HE3)                     ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5321,GUP2.ValidOffErr (ErrCode HE4)                    ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5322,GUP2.ComptOffErr (ErrCode HE5)                    ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5323,GUP2.CsOffErr (ErrCode HE6)                       ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5324,GUP2.GoOffErr (ErrCode HE7)                       ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5325,GUP2.ClampOnWarning (ErrCode HF2)                 ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5326,GUP2.ClampOff (ErrCode HF3)                       ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5327,GUP2.ClampOnErr (ErrCode HF4)                     ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5328,GUP2.LightcurtainOn (ErrCode HF5)                 ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5329,GUP2.LightcurtainOff (ErrCode HF6)                ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5330,GUP2.LightcurtainOnErr (ErrCode HF7)              ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5331,GUP2.AlarmErr (ErrCode HF8)                       ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5332,GUP2.EsErr (ErrCode HFB)                          ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5333,GUP2.PowerErr (ErrCode HFC)                       ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5334,GUP2.Manual Mode (ErrCode HFD)                    ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5335,GUP2.AUTO mode (ErrCode HFE)                      ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5336,GUP2.Environment Signal not Ready                 ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5337,GUP2.Tp6 timeout (ErrCode H8C)                    ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5338,GUP2.E84 timeout error                            ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5339,GUP2.E84 signal violate error                     ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5340,GUP2.E84 FOUP sensor signal error                 ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5341,GUP2.E84 other error                              ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5342,GUP2.E84 controller have error                    ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5343,GUP2.TP1 timer setting error                      ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5344,GUP2.TP2 timer setting error                      ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5345,GUP2.TP3 timer setting error                      ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5346,GUP2.TP4 timer setting error                      ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5347,GUP2.TP5 timer setting error                      ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5348,GUP2.TP6 timer setting error                      ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5349,                                                  ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5350,GUP2.CH2 command timeout                          ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5351,GUP2.CH2 Command be rejected.                     ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5352,GUP2 CH2 Serial communication is not ready        ,1,1,1,6,0005,1,00,00,0,0,0001,0,0,0,0
+5353,                                                  ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5354,                                                  ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5355,                                                  ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5356,                                                  ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5357,                                                  ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5358,                                                  ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5359,                                                  ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5360,                                                  ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5361,                                                  ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5362,                                                  ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5363,                                                  ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5364,                                                  ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5365,                                                  ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5366,                                                  ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5367,                                                  ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5368,                                                  ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5369,                                                  ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5370,                                                  ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5371,                                                  ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5372,                                                  ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5373,                                                  ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5374,                                                  ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5375,                                                  ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5376,                                                  ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5377,                                                  ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5378,                                                  ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5379,                                                  ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5380,                                                  ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5381,                                                  ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5382,                                                  ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5383,                                                  ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0
+5384,                                                  ,1,1,1,6,0006,1,00,00,0,0,0001,0,0,0,0

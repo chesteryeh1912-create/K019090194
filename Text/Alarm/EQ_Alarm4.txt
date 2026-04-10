@@ -1,0 +1,164 @@
+;------------------------------------------------------------------------------------------
+;
+;   Monitor System
+;
+;	File name : EQ_Alarm4.txt
+;
+;	Convert-Date :
+;
+;------------------------------------------------------------------------------------------
+;	Item	A. Alarm ID
+;               B. Alarm text: up to 15 half-characters
+;               C. Screen display: 0 = not displayed, 1 = display
+;               D. Data log: 0 = not save, 1 = save
+;		E. Display color: 0 = green (message only), 1 = red (critical alarm), 2 = yellow (alarm)
+;               F. Alarm level:	0x0 = Host unsued, 0x1 = concerning humman safety, 0x2 = concerning position(equitment) safety,
+;                     		0x3 = parameter control Alarm, 0x4 = parameter control error
+;                     		0x5 = turn-off impossible(permanently error), 0x6 = position status alarm(warning for equipment status)
+;				0x7 = attention flag
+;               G. Error code
+;               H. Alarm attribute: 0 = no alarm, 1 = wait alarm
+;               I. Bz on/off: 0x00 = manual off, 0x01 = manual on, 0x10 =  auto off, 0x11 = auto on
+;               J. C'Stop on/off: 0x00 = schedulerOFF off, 0x01 = schedulerOFF on, 0x10 = schedulerON off, 0x11 = schedulerON on
+;		K. Input stop: 0 = off, 1 = stop
+;               L. Loader stop: 0 = off, 1 = stop
+;               M. Unit number: used 0-99
+;               N. Retry: 0 = invalid, 1 = valid
+;               O. Continue: 0 = disabled, 1 = enabled
+;               P. Forced: 0 = invalid, 1 = valid
+;               Q. Stop: 0 = invalid, 1 = valid
+;
+;        0         1         2         3         4
+;234,12345678901234567890123456789012345678901234567890,1,1,1,1,1234,1,12,12,1,1,1234,1,1,1,1
+;-A-,------------------------B-------------------------,C,D,E,F,-G--,H,I-,J-,K,L,-M--,N,O,P,Q
+3000,Load port1 cassette change request                ,1,1,0,6,0004,1,00,00,0,0,0001,0,0,0,1
+3001,Load port2 cassette change request                ,1,1,0,6,0004,1,00,00,0,0,0001,0,0,0,1
+3002,                                                  ,1,1,0,6,0004,1,00,00,0,0,0001,0,0,0,0
+3003,                                                  ,1,1,0,6,0004,1,00,00,0,0,0001,0,0,0,0
+3004,                                                  ,1,1,0,6,0004,1,00,00,0,0,0001,0,0,0,0
+3005,                                                  ,1,1,0,6,0004,1,00,00,0,0,0001,0,0,0,0
+3006,                                                  ,1,1,0,6,0004,1,00,00,0,0,0001,0,0,0,0
+3007,                                                  ,1,1,0,6,0004,1,00,00,0,0,0001,0,0,0,0
+3008,LP1 cassette exist warning                        ,1,1,2,6,0004,1,00,00,0,0,0001,0,0,0,1
+3009,LP2 cassette exist warning                        ,1,1,2,6,0004,1,00,00,0,0,0001,0,0,0,1
+3010,Inspection CST1 exist warning                     ,1,1,2,6,0004,1,00,00,0,0,0001,0,0,0,1
+3011,Inspection CST2 exist warning                     ,1,1,2,6,0004,1,00,00,0,0,0001,0,0,0,1
+3012,                                                  ,1,1,0,6,0004,1,00,00,0,0,0001,0,0,0,0
+3013,                                                  ,1,1,0,6,0004,1,00,00,0,0,0001,0,0,0,0
+3014,                                                  ,1,1,0,6,0004,1,00,00,0,0,0001,0,0,0,0
+3015,                                                  ,1,1,0,6,0004,1,00,00,0,0,0001,0,0,0,0
+3016,                                                  ,1,1,0,6,0004,1,00,00,0,0,0001,0,0,0,0
+3017,                                                  ,1,1,0,6,0004,1,00,00,0,0,0001,0,0,0,0
+3018,                                                  ,1,1,0,6,0004,1,00,00,0,0,0001,0,0,0,0
+3019,                                                  ,1,1,0,6,0004,1,00,00,0,0,0001,0,0,0,0
+3020,Laser marker warning                              ,1,1,2,6,0004,1,00,00,0,0,0001,0,0,0,1
+3021,Battery warning                                   ,1,1,2,6,0004,1,00,00,0,0,0001,0,0,0,1
+3022,                                                  ,1,1,0,6,0004,1,00,00,0,0,0001,0,0,0,0
+3023,                                                  ,1,1,0,6,0004,1,00,00,0,0,0001,0,0,0,0
+3024,                                                  ,1,1,0,6,0004,1,00,00,0,0,0001,0,0,0,0
+3025,                                                  ,1,1,0,6,0004,1,00,00,0,0,0001,0,0,0,0
+3026,                                                  ,1,1,0,6,0004,1,00,00,0,0,0001,0,0,0,0
+3027,                                                  ,1,1,0,6,0004,1,00,00,0,0,0001,0,0,0,0
+3028,                                                  ,1,1,0,6,0004,1,00,00,0,0,0001,0,0,0,0
+3029,                                                  ,1,1,0,6,0004,1,00,00,0,0,0001,0,0,0,0
+3030,Peeling tape end tag detection warning            ,1,1,2,6,0004,1,00,00,0,0,0001,0,0,0,1
+3031,Peeling tape feeding roll empty warning           ,1,1,2,6,0004,1,00,00,0,0,0001,0,0,0,1
+3032,Peeling tape wind full warning                    ,1,1,2,6,0004,1,00,00,0,0,0001,0,0,0,1
+3033,Peeling count over                                ,1,1,2,6,0004,1,00,00,0,0,0001,0,0,0,1
+3034,Peel tape length shorter			       ,1,1,0,6,0004,1,00,00,0,0,0001,0,0,0,1
+3035,Tool ready for tape change                        ,1,1,0,6,0004,1,00,00,0,0,0001,0,0,0,0
+3036,                                                  ,1,1,0,6,0004,1,00,00,0,0,0001,0,0,0,0
+3037,                                                  ,1,1,0,6,0004,1,00,00,0,0,0001,0,0,0,0
+3038,                                                  ,1,1,0,6,0004,1,00,00,0,0,0001,0,0,0,0
+3039,                                                  ,1,1,0,6,0004,1,00,00,0,0,0001,0,0,0,0
+3040,LP1 ionizer warning                               ,1,1,2,6,0004,1,00,00,0,0,0001,0,0,0,1
+3041,LP2 ionizer warning                               ,1,1,2,6,0004,1,00,00,0,0,0001,0,0,0,1
+3042,FLU1 ionizer warning                              ,1,1,2,6,0004,1,00,00,0,0,0001,0,0,0,1
+3043,FLU2 ionizer warning                              ,1,1,2,6,0004,1,00,00,0,0,0001,0,0,0,1
+3044,Aligner 1 upper side ionizer warning              ,1,1,2,6,0004,1,00,00,0,0,0001,0,0,0,1
+3045,Aligner 1 lower side ionizer warning              ,1,1,2,6,0004,1,00,00,0,0,0001,0,0,0,1
+3046,Laser stage ionizer warning                       ,1,1,2,6,0004,1,00,00,0,0,0001,0,0,0,1
+3047,Peeling stage ionizer warning                     ,1,1,2,6,0004,1,00,00,0,0,0001,0,0,0,1
+3048,Aligner 2 upper side ionizer warning              ,1,1,2,6,0004,1,00,00,0,0,0001,0,0,0,1
+3049,Aligner 2 lower side ionizer warning              ,1,1,2,6,0004,1,00,00,0,0,0001,0,0,0,1
+3050,LP1 carrier ID (RFID) read error                  ,1,1,2,6,0004,1,00,00,0,0,0001,0,0,0,1
+3051,LP2 carrier ID (RFID) read error                  ,1,1,2,6,0004,1,00,00,0,0,0001,0,0,0,1
+3052,GUP1 carrier ID (RFID) read error                 ,1,1,2,6,0004,1,00,00,0,0,0001,0,0,0,1
+3053,GUP2 carrier ID (RFID) read error                 ,1,1,2,6,0004,1,00,00,0,0,0001,0,0,0,1
+3054,                                                  ,1,1,0,6,0004,1,00,00,0,0,0001,0,0,0,0
+3055,                                                  ,1,1,0,6,0004,1,00,00,0,0,0001,0,0,0,0
+3056,                                                  ,1,1,0,6,0004,1,00,00,0,0,0001,0,0,0,0
+3057,                                                  ,1,1,0,6,0004,1,00,00,0,0,0001,0,0,0,0
+3058,                                                  ,1,1,0,6,0004,1,00,00,0,0,0001,0,0,0,0
+3059,                                                  ,1,1,0,6,0004,1,00,00,0,0,0001,0,0,0,0
+3060,LP1 carrier ID (RFID) verify error                ,1,1,2,6,0004,1,00,00,0,0,0001,0,0,0,1
+3061,LP2 carrier ID (RFID) verify error                ,1,1,2,6,0004,1,00,00,0,0,0001,0,0,0,1
+3062,GUP1 carrier ID (RFID) verify error               ,1,1,2,6,0004,1,00,00,0,0,0001,0,0,0,1
+3063,GUP2 carrier ID (RFID) verify error               ,1,1,2,6,0004,1,00,00,0,0,0001,0,0,0,1
+3064,Initial step116 motion time out                   ,1,1,0,6,0004,1,00,00,0,0,0001,0,0,0,0
+3065,Initial step117 motion time out                   ,1,1,0,6,0004,1,00,00,0,0,0001,0,0,0,0
+3066,Initial step118 motion time out                   ,1,1,0,6,0004,1,00,00,0,0,0001,0,0,0,0
+3067,                                                  ,1,1,0,6,0004,1,00,00,0,0,0001,0,0,0,0
+3068,                                                  ,1,1,0,6,0004,1,00,00,0,0,0001,0,0,0,0
+3069,                                                  ,1,1,0,6,0004,1,00,00,0,0,0001,0,0,0,0
+3070,LP1 slot map verify error                         ,1,1,2,6,0004,1,00,00,0,0,0001,0,0,0,1
+3071,LP2 slot map verify error                         ,1,1,2,6,0004,1,00,00,0,0,0001,0,0,0,1
+3072,GUP1 slot map verify error                        ,1,1,2,6,0004,1,00,00,0,0,0001,0,0,0,1
+3073,GUP2 slot map verify error                        ,1,1,2,6,0004,1,00,00,0,0,0001,0,0,0,1
+3074,GUS initial motion time out                       ,1,1,0,6,0004,1,00,00,0,0,0001,0,0,0,1
+3075,Initial step0 motion time out                     ,1,1,0,6,0004,1,00,00,0,0,0001,0,0,0,0
+3076,JEL Robot Commuction time out                     ,1,1,0,6,0004,1,00,00,0,0,0001,0,0,0,0
+3077,Initial step2 motion time out                     ,1,1,0,6,0004,1,00,00,0,0,0001,0,0,0,0
+3078,Initial step3 motion time out                     ,1,1,0,6,0004,1,00,00,0,0,0001,0,0,0,0
+3079,Initial step4 motion time out                     ,1,1,0,6,0004,1,00,00,0,0,0001,0,0,0,0
+3080,Initial step5 motion time out                     ,1,1,0,6,0004,1,00,00,0,0,0001,0,0,0,0
+3081,Initial step6 motion time out                     ,1,1,0,6,0004,1,00,00,0,0,0001,0,0,0,0
+3082,Initial step7 motion time out                     ,1,1,0,6,0004,1,00,00,0,0,0001,0,0,0,0
+3083,Initial step8 motion time out                     ,1,1,0,6,0004,1,00,00,0,0,0001,0,0,0,0
+3084,Initial step9 motion time out                     ,1,1,0,6,0004,1,00,00,0,0,0001,0,0,0,0
+3085,Initial step10 motion time out                    ,1,1,0,6,0004,1,00,00,0,0,0001,0,0,0,0
+3086,Initial step11 motion time out                    ,1,1,0,6,0004,1,00,00,0,0,0001,0,0,0,0
+3087,Initial step12 motion time out                    ,1,1,0,6,0004,1,00,00,0,0,0001,0,0,0,0
+3088,Initial step13 motion time out                    ,1,1,0,6,0004,1,00,00,0,0,0001,0,0,0,0
+3089,Initial step15 motion time out                    ,1,1,0,6,0004,1,00,00,0,0,0001,0,0,0,0
+3090,Initial step16 motion time out                    ,1,1,0,6,0004,1,00,00,0,0,0001,0,0,0,0
+3091,Initial step17 motion time out                    ,1,1,0,6,0004,1,00,00,0,0,0001,0,0,0,0
+3092,Initial step18 motion time out                    ,1,1,0,6,0004,1,00,00,0,0,0001,0,0,0,0
+3093,Initial step19 motion time out                    ,1,1,0,6,0004,1,00,00,0,0,0001,0,0,0,0
+3094,Initial step20 motion time out                    ,1,1,0,6,0004,1,00,00,0,0,0001,0,0,0,0
+3095,Initial step21 motion time out                    ,1,1,0,6,0004,1,00,00,0,0,0001,0,0,0,0
+3096,Initial step22 motion time out                    ,1,1,0,6,0004,1,00,00,0,0,0001,0,0,0,0
+3097,Initial step23 motion time out                    ,1,1,0,6,0004,1,00,00,0,0,0001,0,0,0,0
+3098,Initial step24 motion time out                    ,1,1,0,6,0004,1,00,00,0,0,0001,0,0,0,0
+3099,Initial step25 motion time out                    ,1,1,0,6,0004,1,00,00,0,0,0001,0,0,0,0
+3100,Initial step27 motion time out                    ,1,1,0,6,0004,1,00,00,0,0,0001,0,0,0,0
+3101,Initial step28 motion time out                    ,1,1,0,6,0004,1,00,00,0,0,0001,0,0,0,0
+3102,Initial step29 motion time out                    ,1,1,0,6,0004,1,00,00,0,0,0001,0,0,0,0
+3103,Initial step30 motion time out                    ,1,1,0,6,0004,1,00,00,0,0,0001,0,0,0,0
+3104,Initial step31 motion time out                    ,1,1,0,6,0004,1,00,00,0,0,0001,0,0,0,0
+3105,Initial step34 motion time out                    ,1,1,0,6,0004,1,00,00,0,0,0001,0,0,0,0
+3106,Initial step35 motion time out                    ,1,1,0,6,0004,1,00,00,0,0,0001,0,0,0,0
+3107,Initial step36 motion time out                    ,1,1,0,6,0004,1,00,00,0,0,0001,0,0,0,0
+3108,Initial step37 motion time out                    ,1,1,0,6,0004,1,00,00,0,0,0001,0,0,0,0
+3109,Initial step41 motion time out                    ,1,1,0,6,0004,1,00,00,0,0,0001,0,0,0,0
+3110,Initial step80 motion time out                    ,1,1,0,6,0004,1,00,00,0,0,0001,0,0,0,0
+3111,Initial step81 motion time out                    ,1,1,0,6,0004,1,00,00,0,0,0001,0,0,0,0
+3112,Initial step82 motion time out                    ,1,1,0,6,0004,1,00,00,0,0,0001,0,0,0,0
+3113,Initial step84 motion time out                    ,1,1,0,6,0004,1,00,00,0,0,0001,0,0,0,0
+3114,Initial step100 motion time out                   ,1,1,0,6,0004,1,00,00,0,0,0001,0,0,0,0
+3115,Initial step101 motion time out                   ,1,1,0,6,0004,1,00,00,0,0,0001,0,0,0,0
+3116,Initial step102 motion time out                   ,1,1,0,6,0004,1,00,00,0,0,0001,0,0,0,0
+3117,Initial step103 motion time out                   ,1,1,0,6,0004,1,00,00,0,0,0001,0,0,0,0
+3118,Initial step104 motion time out                   ,1,1,0,6,0004,1,00,00,0,0,0001,0,0,0,0
+3119,Initial step106 motion time out                   ,1,1,0,6,0004,1,00,00,0,0,0001,0,0,0,0
+3120,Initial step107 motion time out                   ,1,1,0,6,0004,1,00,00,0,0,0001,0,0,0,0
+3121,Initial step108 motion time out                   ,1,1,0,6,0004,1,00,00,0,0,0001,0,0,0,0
+3122,Initial step109 motion time out                   ,1,1,0,6,0004,1,00,00,0,0,0001,0,0,0,0
+3123,Initial step110 motion time out                   ,1,1,0,6,0004,1,00,00,0,0,0001,0,0,0,0
+3124,Initial step111 motion time out                   ,1,1,0,6,0004,1,00,00,0,0,0001,0,0,0,0
+3125,Initial step112 motion time out                   ,1,1,0,6,0004,1,00,00,0,0,0001,0,0,0,0
+3126,Initial step113 motion time out                   ,1,1,0,6,0004,1,00,00,0,0,0001,0,0,0,0
+3127,Initial step115 motion time out                   ,1,1,0,6,0004,1,00,00,0,0,0001,0,0,0,0
+3128,Initial step116 motion time out                   ,1,1,0,6,0004,1,00,00,0,0,0001,0,0,0,0
+3129,Initial step117 motion time out                   ,1,1,0,6,0004,1,00,00,0,0,0001,0,0,0,0
+3130,Initial step118 motion time out                   ,1,1,0,6,0004,1,00,00,0,0,0001,0,0,0,0

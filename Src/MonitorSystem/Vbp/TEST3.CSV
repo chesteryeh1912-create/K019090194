@@ -1,0 +1,94 @@
+RecipeData
+RecipeID,P-DF12-160
+01,0001,PeelSlide      ,XP1:Peel start point                    ,mm             ,0.00
+01,0002,PeelSlide      ,XP2:Speed change pos2                   ,mm             ,33.00
+01,0003,PeelSlide      ,XP3:Speed change pos3                   ,mm             ,45.00
+01,0004,PeelSlide      ,XP4:Speed change pos4                   ,mm             ,90.00
+01,0005,PeelSlide      ,XP5:Speed change pos5                   ,mm             ,150.00
+01,0006,PeelSlide      ,XP6:Speed change pos6                   ,mm             ,185.00
+01,0007,PeelSlide      ,XP7:Speed change pos7                   ,mm             ,200.00
+01,0008,PeelSlide      ,XP8:Speed change pos8                   ,mm             ,230.00
+01,0009,PeelSlide      ,XP9:Speed change pos9                   ,mm             ,260.00
+01,0010,PeelSlide      ,XPA:Speed change pos10                  ,mm             ,290.00
+01,0011,PeelSlide      ,XPB:Speed change pos11                  ,mm             ,330.00
+01,0013,PeelSlide      ,XPD:Peel finish pos                     ,mm             ,367.00
+01,0026,PeelSlide      ,XS1:Forward speed1                      ,mm/sec         ,2.00
+01,0027,PeelSlide      ,XS2:Forward speed2                      ,mm/sec         ,2.00
+01,0028,PeelSlide      ,XS3:Forward speed3                      ,mm/sec         ,2.00
+01,0029,PeelSlide      ,XS4:Forward speed4                      ,mm/sec         ,2.00
+01,0030,PeelSlide      ,XS5:Forward speed5                      ,mm/sec         ,3.00
+01,0031,PeelSlide      ,XS6:Forward speed6                      ,mm/sec         ,3.00
+01,0032,PeelSlide      ,XS7:Forward speed7                      ,mm/sec         ,3.00
+01,0033,PeelSlide      ,XS8:Forward speed8                      ,mm/sec         ,3.00
+01,0034,PeelSlide      ,XS9:Forward speed9                      ,mm/sec         ,3.00
+01,0035,PeelSlide      ,XSA:Forward speed10                     ,mm/sec         ,3.00
+01,0036,PeelSlide      ,XSB:Forward speed11                     ,mm/sec         ,3.00
+01,0038,PeelSlide      ,XSD:Return speed                        ,mm/sec         ,30.00
+01,0046,PeelSlide      ,Peeling acceleration time               ,msec           ,1000
+01,0047,PeelSlide      ,Peeling deceleration time               ,msec           ,1000
+01,0048,PeelSlide      ,Moving acceleration time                ,msec           ,300
+01,0049,PeelSlide      ,Moving deceleration time                ,msec           ,300
+02,0001,PeelHead       ,ZP0:Slowdown point                      ,mm             ,-5.00
+02,0002,PeelHead       ,ZP1:Peel start point                    ,mm             ,1.00
+02,0003,PeelHead       ,ZP2:Pressure point2                     ,mm             ,1.00
+02,0004,PeelHead       ,ZP3:Pressure point3                     ,mm             ,1.00
+02,0005,PeelHead       ,ZP4:Pressure point4                     ,mm             ,1.00
+02,0006,PeelHead       ,ZP5:Pressure point5                     ,mm             ,1.00
+02,0007,PeelHead       ,ZP6:Pressure point6                     ,mm             ,1.00
+02,0008,PeelHead       ,ZP7:Pressure point7                     ,mm             ,1.00
+02,0009,PeelHead       ,ZP8:Pressure point8                     ,mm             ,1.00
+02,0010,PeelHead       ,ZP9:Pressure point9                     ,mm             ,1.00
+02,0011,PeelHead       ,ZPA:Pressure point10                    ,mm             ,1.00
+02,0012,PeelHead       ,ZPB:Pressure point11                    ,mm             ,1.00
+02,0013,PeelHead       ,ZPC:Pressure point12                    ,mm             ,1.00
+02,0014,PeelHead       ,ZPD:Peel finish point                   ,mm             ,-20.00
+02,0026,PeelHead       ,ZX0:Slowdown point                      ,mm             ,0.00
+02,0027,PeelHead       ,ZX1:Peel start point                    ,mm             ,0.00
+02,0028,PeelHead       ,ZX2:Pressure point2                     ,mm             ,30.00
+02,0029,PeelHead       ,ZX3:Pressure point3                     ,mm             ,35.00
+02,0030,PeelHead       ,ZX4:Pressure point4                     ,mm             ,40.00
+02,0031,PeelHead       ,ZX5:Pressure point5                     ,mm             ,30.00
+02,0032,PeelHead       ,ZX6:Pressure point6                     ,mm             ,30.00
+02,0033,PeelHead       ,ZX7:Pressure point7                     ,mm             ,30.00
+02,0034,PeelHead       ,ZX8:Pressure point8                     ,mm             ,60.00
+02,0035,PeelHead       ,ZX9:Pressure point9                     ,mm             ,90.00
+02,0036,PeelHead       ,ZXA:Pressure point10                    ,mm             ,120.00
+02,0037,PeelHead       ,ZXB:Pressure point11                    ,mm             ,150.00
+02,0041,PeelHead       ,ZS1:Initial drop speed                  ,mm/sec         ,10.00
+02,0042,PeelHead       ,ZS2:Slowdown speed                      ,mm/sec         ,3.00
+02,0043,PeelHead       ,ZS3:Peeling speed                       ,mm/sec         ,10.00
+02,0044,PeelHead       ,ZS4:Elevation speed                     ,mm/sec         ,10.00
+02,0046,PeelHead       ,Peeling acceleration time               ,msec           ,500
+02,0047,PeelHead       ,Peeling deceleration time               ,msec           ,500
+02,0048,PeelHead       ,Moving acceleration time                ,msec           ,500
+02,0049,PeelHead       ,Moving deceleration time                ,msec           ,500
+03,0006,PeelOther      ,Laser Current Value                     ,A              ,50.0
+03,0007,PeelOther      ,Laser Scan Speed                        ,mm/sec         ,2000
+03,0008,PeelOther      ,Laser Frequency                         ,Hz             ,0
+03,0009,PeelOther      ,Laser File Name                         ,ASCII8         ,20170510
+03,0011,PeelOther      ,Wafer Thickness                         ,um             ,160
+03,0012,PeelOther      ,Dicing tape Thickness                   ,um             ,90
+03,0013,PeelOther      ,Adhesive Layer Thickness                ,um             ,55
+03,0014,PeelOther      ,Peeling Tape Thickness                  ,um             ,90
+03,0015,PeelOther      ,TT1 Wafer Suction Break                 ,MPa            ,0.300
+03,0016,PeelOther      ,TT2 Wafer Suction Break                 ,MPa            ,0.300
+03,0017,PeelOther      ,TT1 Tape Suction Break                  ,MPa            ,0.300
+03,0018,PeelOther      ,TT2 Tape Suction Break                  ,MPa            ,0.300
+03,0019,PeelOther      ,TT1 Frame Suction Break                 ,MPa            ,0.300
+03,0020,PeelOther      ,TT2 Frame Suction Break                 ,MPa            ,0.300
+03,0021,PeelOther      ,WaferID angle                           ,deg            ,168.97
+03,0022,PeelOther      ,FrameID angle                           ,deg            ,349.23
+03,0023,PeelOther      ,Alignmnet angle                         ,deg            ,120.00
+03,0025,PeelOther      ,Peel tape tension                       ,               ,0
+03,0027,PeelOther      ,Wafer lift-up delay                     ,sec            ,5.00
+03,0028,PeelOther      ,Ionizer position                        ,mm             ,0.00
+03,0029,PeelOther      ,Wafer lift-up speed                     ,mm/sec         ,0.00
+03,0030,PeelOther      ,Ionizer blow time                       ,sec            ,10.0
+03,0031,PeelOther      ,TT wafer suction break                  ,sec            ,10.0
+03,0032,PeelOther      ,TT tape suction break                   ,sec            ,10.0
+03,0033,PeelOther      ,TT frame suction break                  ,sec            ,10.0
+03,0035,PeelOther      ,FLU1 chuck power                        ,MPa            ,0.000
+03,0036,PeelOther      ,FLU2 chuck power                        ,MPa            ,0.000
+03,0037,PeelOther      ,Alignment chuck power                   ,MPa            ,0.000
+03,0038,PeelOther      ,Glass AL chuck power                    ,MPa            ,0.000
+UpdateDay,20170627111001

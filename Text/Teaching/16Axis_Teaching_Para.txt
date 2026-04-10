@@ -1,0 +1,87 @@
+;------------------------------------------------------------------------------------------
+;
+;   Monitor System
+;
+;	File name : 16Axis_Teaching_Para.txt
+;
+;	Convert-Date : 2015/09/18 00:00:00
+;
+;------------------------------------------------------------------------------------------
+;	Item	A. Device number
+;               B. Enabled or unenabled, @ = unenabled
+;               C. Group text: up to 20 half-characters
+;               D. Function text: up to 20 half-characters
+;               E. Name text: up to 30 half-characters
+;               F. Unit: up to 15 half-characters
+;         	G. Set value edit attribute: 0 = Can be modified, 1 = cannot be modified
+;          	H. Display attribute: 0 = always displayed, 1 = displayed by pass word input
+;          	I. Minimun value: Minimum valid setting value.
+;          	J. Maximum value: Maximum valid setting value.
+;         	K. Decimal number: 0 = 0000, 1 = 000.0,  2 = 00.00, 3 = 0.000, 4 = 00.0000
+;		   If the value is set to N, only the unit (D) is displayed, not the maximum value(H) and minimum value(G)
+;		L. The value of the PLC lower register(class D register)
+; 		M. Word: store wordsƒh
+;
+;          0         1     ,    0         1     ,    0         1         2     ,       0
+;234,1,12345678901234567890,12345678901234567890,123456789012345678901234567890,1234567890123456,1,1,12345678,12345678,1,1234,1234
+;-A-,B,---------C----------,---------D----------,--------------E---------------,-------F--------,G,H,----I---,----J---,K,--L-,--M-
+;
+; 16 axis position data
+;
+0001, ,Load Port2 Up-Down  ,Position data       ,Waiting position              ,mm              ,0,0,00000000,00033000,2,2900,2901
+0002, ,Load Port2 Up-Down  ,Position data       ,OHT receive position          ,mm              ,0,0,00000000,00033000,2,2902,2903
+0003, ,Load Port2 Up-Down  ,Position data       ,Wafer pick-up position        ,mm              ,0,0,00000000,00033000,2,2904,2905
+0004, ,Load Port2 Up-Down  ,Position data       ,Wafer put-on position         ,mm              ,0,0,00000000,00033000,2,2906,2907
+0005, ,Load Port2 Up-Down  ,Position data       ,Cassette Mapping position     ,mm              ,0,0,00000000,00033000,2,2908,2909
+0006, ,Load Port2 Up-Down  ,Position data       ,Cassette Mapping end position ,mm              ,0,0,00000000,00033000,2,2910,2911
+0007,@,Load Port2 Up-Down  ,Position data       ,                              ,                ,0,0,00000000,00000000,0,2912,2913
+0008,@,Load Port2 Up-Down  ,Position data       ,                              ,                ,0,0,00000000,00000000,0,2914,2915
+0009,@,Load Port2 Up-Down  ,Position data       ,                              ,                ,0,0,00000000,00000000,0,2916,2917
+0010,@,Load Port2 Up-Down  ,Position data       ,                              ,                ,0,0,00000000,00000000,0,2918,2919
+0011,@,Load Port2 Up-Down  ,Position data       ,                              ,                ,0,0,00000000,00000000,0,2920,2921
+0012,@,Load Port2 Up-Down  ,Position data       ,                              ,                ,0,0,00000000,00000000,0,2922,2923
+0013,@,Load Port2 Up-Down  ,Position data       ,                              ,                ,0,0,00000000,00000000,0,2924,2925
+0014,@,Load Port2 Up-Down  ,Position data       ,                              ,                ,0,0,00000000,00000000,0,2926,2927
+0015,@,Load Port2 Up-Down  ,Position data       ,                              ,                ,0,0,00000000,00000000,0,2928,2929
+0016,@,Load Port2 Up-Down  ,Position data       ,                              ,                ,0,0,00000000,00000000,0,2930,2931
+0017,@,Load Port2 Up-Down  ,Position data       ,                              ,                ,0,0,00000000,00000000,0,2932,2933
+0018,@,Load Port2 Up-Down  ,Position data       ,                              ,                ,0,0,00000000,00000000,0,2934,2935
+0019,@,Load Port2 Up-Down  ,Position data       ,                              ,                ,0,0,00000000,00000000,0,2936,2937
+0020,@,Load Port2 Up-Down  ,Position data       ,                              ,                ,0,0,00000000,00000000,0,2938,2939
+0021,@,Load Port2 Up-Down  ,Position data       ,Prohibition of use            ,                ,0,0,00000000,00000000,0,2940,2941
+0022,@,Load Port2 Up-Down  ,Position data       ,Prohibition of use            ,                ,0,0,00000000,00000000,0,2942,2943
+0023,@,Load Port2 Up-Down  ,Position data       ,Prohibition of use            ,                ,0,0,00000000,00000000,0,2944,2945
+0024,@,Load Port2 Up-Down  ,Position data       ,Prohibition of use            ,                ,0,0,00000000,00000000,0,2946,2947
+0025,@,Load Port2 Up-Down  ,Position data       ,Prohibition of use            ,                ,0,0,00000000,00000000,0,2948,2949
+;
+; 16 axis speed data
+;
+0026, ,Load Port2 Up-Down  ,Speed data          ,Waiting pos speed             ,mm/sec          ,0,0,00000001,00005000,2,2950,2951
+0027, ,Load Port2 Up-Down  ,Speed data          ,OHT receive pos speed         ,mm/sec          ,0,0,00000001,00005000,2,2952,2953
+0028, ,Load Port2 Up-Down  ,Speed data          ,Wafer pick-up pos speed       ,mm/sec          ,0,0,00000001,00005000,2,2954,2955
+0029, ,Load Port2 Up-Down  ,Speed data          ,Wafer put-on pos speed        ,mm/sec          ,0,0,00000001,00005000,2,2956,2957
+0030, ,Load Port2 Up-Down  ,Speed data          ,Cassette Mapping pos speed    ,mm/sec          ,0,0,00000001,00005000,2,2958,2959
+0031, ,Load Port2 Up-Down  ,Speed data          ,Cassette Mapping end pos speed,mm/sec          ,0,0,00000001,00005000,2,2960,2961
+0032,@,Load Port2 Up-Down  ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,2962,2963
+0033,@,Load Port2 Up-Down  ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,2964,2965
+0034,@,Load Port2 Up-Down  ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,2966,2967
+0035,@,Load Port2 Up-Down  ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,2968,2969
+0036,@,Load Port2 Up-Down  ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,2970,2971
+0037,@,Load Port2 Up-Down  ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,2972,2973
+0038,@,Load Port2 Up-Down  ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,2974,2975
+0039,@,Load Port2 Up-Down  ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,2976,2977
+0040,@,Load Port2 Up-Down  ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,2978,2979
+0041,@,Load Port2 Up-Down  ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,2980,2981
+0042,@,Load Port2 Up-Down  ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,2982,2983
+0043,@,Load Port2 Up-Down  ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,2984,2985
+0044,@,Load Port2 Up-Down  ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,2986,2987
+0045,@,Load Port2 Up-Down  ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,2988,2989
+;
+; 16 axis acceleration and deceleration time
+;
+0046, ,Load Port2 Up-Down  ,Acceleration time   ,Acceleration time             ,msec            ,0,0,00000001,00009999,0,2990,2991
+0047, ,Load Port2 Up-Down  ,Deceleration time   ,Deceleration time             ,msec            ,0,0,00000001,00009999,0,2992,2993
+0048,@,Load Port2 Up-Down  ,                    ,                              ,                ,0,0,00000000,00000000,0,2994,2995
+0049,@,Load Port2 Up-Down  ,                    ,                              ,                ,0,0,00000000,00000000,0,2996,2997
+0050,@,Load Port2 Up-Down  ,                    ,                              ,                ,0,0,00000000,00000000,0,2998,2999
+;

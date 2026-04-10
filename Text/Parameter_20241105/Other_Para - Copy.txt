@@ -1,0 +1,44 @@
+;------------------------------------------------------------------------------------------
+;
+;   Monitor System
+;
+;       File name : Other_Para.txt
+;
+;	Convert-Date : 2008/11/17 15:37:50
+;	               2009/03/31 Koyama ?
+;                      2009/11/25 K.Okutani Correspond 12"
+;                      2011/06/11 K.Okutani D column increased to 50 (40 to 50) 
+;                      2013/04/05 K.Okutani RFID-related password merge (modified version of debug text)
+;
+;------------------------------------------------------------------------------------------
+;	Item	A. Device number
+;               B. Enabled or unenabled, @ = unenabled
+;               C. Group text: up to 20 half-characters
+;               D. Name text: up to 50 half-characters
+;               E. Unit: up to 15 half-characters
+;         	F. Set value edit attribute: 0 = Can be modified, 1 = cannot be modified
+;          	G. Display attribute: 0 = always displayed, 1 = displayed by pass word input
+;          	H. Minimun value: Minimum valid setting value.
+;          	I. Maximum value: Maximum valid setting value.
+;         	J. Decimal number: 0 = 0000, 1 = 000.0,  2 = 00.00, 3 = 0.000, 4 = 00.0000
+;		   If the value is set to N, only the unit (D) is displayed, not the maximum value(H) and minimum value(G)
+;		K. The value of the PLC lower register(class D register)
+; 		L. Word: store words
+;
+;          0         1     ,    0         1         2         3         4     ,       0
+;234,1,12345678901234567890,12345678901234567890123456789012345678901234567890,123456789012345,1,1,12345678,12345678,1,1234,12
+;-A-,B,---------C----------,-------------------D------------------------------,-------E-------,F,G,----H---,----I---,J,--K-,-L
+0001, ,Other               ,Buzzer(0=no use 1=use)                            ,               ,0,0,00000000,00000001,0,1350,01
+0002,@,Other               ,FFU(0=no use 1=use)                               ,               ,0,0,00000000,00000001,0,1351,01
+0003,@,Other               ,Glass Stock Order(0:Top down 1:Bottom up)         ,               ,0,0,00000000,00000001,0,1352,01
+0004, ,Other               ,Glass ID read (0=Disable 1=Enable)                ,               ,0,0,00000000,00000001,0,1353,01
+0005, ,Other               ,LP RFID(0=All Active : 1=LP1 2=LP2 3=All disable) ,               ,0,0,00000000,00000003,0,1354,01
+0006, ,Other               ,UP RFID(0=All Active : 1=UP1 2=UP2 3=All disable) ,               ,0,0,00000000,00000003,0,1355,01
+0007, ,Other               ,GUP RFID(0=All 1=GUP1 2=GUP2 3=All disable)       ,               ,0,0,00000000,00000003,0,1356,01
+0008, ,Other               ,Wafer ID read (0=Disable 1=Enable)                ,               ,0,0,00000000,00000001,0,1357,01
+0009, ,Other               ,Frame ID read (0=Disable 1=Enable)                ,               ,0,0,00000000,00000001,0,1358,01
+0010,@,Other               ,                                                  ,               ,0,0,00000000,00000001,0,1359,01
+0011, ,Other               ,QR Recovery Mode(0=Normally 1=A-Abort 2=A-Force)  ,               ,0,0,00000000,00000002,0,1360,01
+0012, ,Other               ,Action [0=product Only(1=Laser 2=Peel 3=Transfer)],               ,0,0,00000000,00000003,0,1361,01
+0013, ,Other               ,XY Measurement(0:no use 1:use)                    ,               ,0,0,00000000,00000001,0,1362,01
+0014, ,Other               ,Ionizer(0:no use 1:use)                           ,               ,0,0,00000000,00000001,0,1363,01

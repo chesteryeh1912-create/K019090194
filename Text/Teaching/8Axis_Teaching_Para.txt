@@ -1,0 +1,87 @@
+;------------------------------------------------------------------------------------------
+;
+;   Monitor System
+;
+;	File name : 8Axis_Teaching_Para.txt
+;
+;	Convert-Date : 2015/09/17 00:00:00
+;
+;------------------------------------------------------------------------------------------
+;	Item	A. Device number
+;               B. Enabled or unenabled, @ = unenabled
+;               C. Group text: up to 20 half-characters
+;               D. Function text: up to 20 half-characters
+;               E. Name text: up to 30 half-characters
+;               F. Unit: up to 15 half-characters
+;         	G. Set value edit attribute: 0 = Can be modified, 1 = cannot be modified
+;          	H. Display attribute: 0 = always displayed, 1 = displayed by pass word input
+;          	I. Minimun value: Minimum valid setting value.
+;          	J. Maximum value: Maximum valid setting value.
+;         	K. Decimal number: 0 = 0000, 1 = 000.0,  2 = 00.00, 3 = 0.000, 4 = 00.0000
+;		   If the value is set to N, only the unit (D) is displayed, not the maximum value(H) and minimum value(G)
+;		L. The value of the PLC lower register(class D register)
+; 		M. Word: store wordsƒh
+;
+;          0         1     ,    0         1     ,    0         1         2     ,       0
+;234,1,12345678901234567890,12345678901234567890,123456789012345678901234567890,1234567890123456,1,1,12345678,12345678,1,1234,1234
+;-A-,B,---------C----------,---------D----------,--------------E---------------,-------F--------,G,H,----I---,----J---,K,--L-,--M-
+;
+; 8 axis position data
+;
+0001, ,Turn table          ,Position data       ,Turn Table1 Laser position    ,deg             ,0,0,00000000,00035999,2,2400,2401
+0002, ,Turn table          ,Position data       ,Turn Table2 Laser position    ,deg             ,0,0,00000000,00035999,2,2402,2403
+0003, ,Turn table          ,Position data       ,Turn Table1 Maintenance pos.  ,deg             ,0,0,00000000,00035999,2,2404,2405
+0004, ,Turn table          ,Position data       ,Turn Table2 Maintenance pos.  ,deg             ,0,0,00000000,00035999,2,2406,2407
+0005,@,Turn table          ,Position data       ,                              ,                ,0,0,00000000,00000000,0,2408,2409
+0006,@,Turn table          ,Position data       ,                              ,                ,0,0,00000000,00000000,0,2410,2411
+0007,@,Turn table          ,Position data       ,                              ,                ,0,0,00000000,00000000,0,2412,2413
+0008,@,Turn table          ,Position data       ,                              ,                ,0,0,00000000,00000000,0,2414,2415
+0009,@,Turn table          ,Position data       ,                              ,                ,0,0,00000000,00000000,0,2416,2417
+0010,@,Turn table          ,Position data       ,                              ,                ,0,0,00000000,00000000,0,2418,2419
+0011,@,Turn table          ,Position data       ,                              ,                ,0,0,00000000,00000000,0,2420,2421
+0012,@,Turn table          ,Position data       ,                              ,                ,0,0,00000000,00000000,0,2422,2423
+0013,@,Turn table          ,Position data       ,                              ,                ,0,0,00000000,00000000,0,2424,2425
+0014,@,Turn table          ,Position data       ,                              ,                ,0,0,00000000,00000000,0,2426,2427
+0015,@,Turn table          ,Position data       ,                              ,                ,0,0,00000000,00000000,0,2428,2429
+0016,@,Turn table          ,Position data       ,                              ,                ,0,0,00000000,00000000,0,2430,2431
+0017,@,Turn table          ,Position data       ,                              ,                ,0,0,00000000,00000000,0,2432,2433
+0018,@,Turn table          ,Position data       ,                              ,                ,0,0,00000000,00000000,0,2434,2435
+0019,@,Turn table          ,Position data       ,                              ,                ,0,0,00000000,00000000,0,2436,2437
+0020,@,Turn table          ,Position data       ,                              ,                ,0,0,00000000,00000000,0,2438,2439
+0021,@,Turn table          ,Position data       ,Prohibition of use            ,                ,0,0,00000000,00000000,0,2440,2441
+0022,@,Turn table          ,Position data       ,Prohibition of use            ,                ,0,0,00000000,00000000,0,2442,2443
+0023,@,Turn table          ,Position data       ,Prohibition of use            ,                ,0,0,00000000,00000000,0,2444,2445
+0024,@,Turn table          ,Position data       ,Prohibition of use            ,                ,0,0,00000000,00000000,0,2446,2447
+0025,@,Turn table          ,Position data       ,Prohibition of use            ,                ,0,0,00000000,00000000,0,2448,2449
+;
+; 8 axis speed data
+;
+0026, ,Turn table          ,Speed data          ,Turn Table at laser speed     ,deg/sec         ,0,0,00000001,00018000,2,2450,2451
+0027, ,Turn table          ,Speed data          ,Turn Table at mainte speed    ,deg/sec         ,0,0,00000001,00018000,2,2452,2453
+0028,@,Turn table          ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,2454,2455
+0029,@,Turn table          ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,2456,2457
+0030,@,Turn table          ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,2458,2459
+0031,@,Turn table          ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,2460,2461
+0032,@,Turn table          ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,2462,2463
+0033,@,Turn table          ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,2464,2465
+0034,@,Turn table          ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,2466,2467
+0035,@,Turn table          ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,2468,2469
+0036,@,Turn table          ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,2470,2471
+0037,@,Turn table          ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,2472,2473
+0038,@,Turn table          ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,2474,2475
+0039,@,Turn table          ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,2476,2477
+0040,@,Turn table          ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,2478,2479
+0041,@,Turn table          ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,2480,2481
+0042,@,Turn table          ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,2482,2483
+0043,@,Turn table          ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,2484,2485
+0044,@,Turn table          ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,2486,2487
+0045,@,Turn table          ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,2488,2489
+;
+; 8 axis acceleration and deceleration time
+;
+0046, ,Turn table          ,Acceleration time   ,Acceleration time             ,msec            ,0,0,00000001,00009999,0,2490,2491
+0047, ,Turn table          ,Deceleration time   ,Deceleration time             ,msec            ,0,0,00000001,00009999,0,2492,2493
+0048,@,Turn table          ,                    ,                              ,                ,0,0,00000000,00000000,0,2494,2495
+0049,@,Turn table          ,                    ,                              ,                ,0,0,00000000,00000000,0,2496,2497
+0050,@,Turn table          ,                    ,                              ,                ,0,0,00000000,00000000,0,2498,2499
+;

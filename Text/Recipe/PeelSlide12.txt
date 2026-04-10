@@ -1,0 +1,78 @@
+;------------------------------------------------------------------------------------------
+;
+;   Monitor System
+;
+;	File name : PeelSlide.txt
+;
+;	Convert-Date : 2011/03/22 00:00:00
+;
+;------------------------------------------------------------------------------------------
+;	Item	A. Device number
+;               B. Enabled or unenabled, @ = unenabled
+;               C. Group text: up to 15 half-characters
+;               D. Name text: up to 25 half-characters
+;               E. Unit: up to 15 half-characters
+;         	F. Set value edit attribute: 0 = Can be modified, 1 = cannot be modified
+;          	G. Display attribute: 0 = always displayed, 1 = displayed by pass word input
+;          	H. Minimun value: Minimum valid setting value.
+;          	I. Maximum value: Maximum valid setting value.
+;         	J. Decimal number: 0 = 0000, 1 = 000.0,  2 = 00.00, 3 = 0.000, 4 = 00.0000
+;		   If the value is set to N, only the unit (D) is displayed, not the maximum value(H) and minimum value(G)
+;		K. The value of the PLC lower register(class D register)
+; 		L. Word: store words
+;
+;             0            0            1               0
+;234,1,123456789012345,1234567890123456789012345,123456789012345,1,1,12345678,12345678,1,1234,12
+;-A-,B,-------C-------,------------D------------,-------E-------,F,G,----H---,----I---,J,--K-,-L
+0001, ,PeelSlide      ,XP1:Peel start point     ,mm             ,0,0,00000000,00035200,2,4000,02
+0002, ,PeelSlide      ,XP2:Speed change pos2    ,mm             ,0,0,00000000,00035200,2,4002,02
+0003, ,PeelSlide      ,XP3:Speed change pos3    ,mm             ,0,0,00000000,00035200,2,4004,02
+0004, ,PeelSlide      ,XP4:Speed change pos4    ,mm             ,0,0,00000000,00035200,2,4006,02
+0005, ,PeelSlide      ,XP5:Speed change pos5    ,mm             ,0,0,00000000,00035200,2,4008,02
+0006, ,PeelSlide      ,XP6:Speed change pos6    ,mm             ,0,0,00000000,00035200,2,4010,02
+0007, ,PeelSlide      ,XP7:Speed change pos7    ,mm             ,0,0,00000000,00035200,2,4012,02
+0008, ,PeelSlide      ,XP8:Speed change pos8    ,mm             ,0,0,00000000,00035200,2,4014,02
+0009, ,PeelSlide      ,XP9:Speed change pos9    ,mm             ,0,0,00000000,00035200,2,4016,02
+0010, ,PeelSlide      ,XPA:Speed change pos10   ,mm             ,0,0,00000000,00035200,2,4018,02
+0011, ,PeelSlide      ,XPB:Speed change pos11   ,mm             ,0,0,00000000,00035200,2,4020,02
+0012,@,PeelSlide      ,XPC:                     ,mm             ,0,0,00000000,00035200,2,4022,02
+0013, ,PeelSlide      ,XPD:Peel finish pos      ,mm             ,0,0,00000000,00036700,2,4024,02
+0014,@,PeelSlide      ,XPE:                     ,mm             ,0,0,00000000,00035200,2,4026,02
+0015,@,PeelSlide      ,XPF:                     ,mm             ,0,0,00000000,00035200,2,4028,02
+0016,@,PeelSlide      ,                         ,               ,0,0,00000000,00000000,0,4030,02
+0017,@,PeelSlide      ,                         ,               ,0,0,00000000,00000000,0,4032,02
+0018,@,PeelSlide      ,XPIR:Roller center offset,mm             ,0,0,00000000,00010300,2,4034,02
+0019,@,PeelSlide      ,                         ,               ,0,0,00000000,00000000,0,4036,02
+0020,@,PeelSlide      ,                         ,               ,0,0,00000000,00000000,0,4038,02
+0021,@,PeelSlide      ,Prohibition of use       ,               ,0,0,00000000,00000000,0,4040,02
+0022,@,PeelSlide      ,Prohibition of use       ,               ,0,0,00000000,00000000,0,4042,02
+0023,@,PeelSlide      ,Prohibition of use       ,               ,0,0,00000000,00000000,0,4044,02
+0024,@,PeelSlide      ,Prohibition of use       ,               ,0,0,00000000,00000000,0,4046,02
+0025,@,PeelSlide      ,Prohibition of use       ,               ,0,0,00000000,00000000,0,4048,02
+;
+0026, ,PeelSlide      ,XS1:Forward speed1       ,mm/sec         ,0,0,00000001,00006500,2,4050,02
+0027, ,PeelSlide      ,XS2:Forward speed2       ,mm/sec         ,0,0,00000001,00006500,2,4052,02
+0028, ,PeelSlide      ,XS3:Forward speed3       ,mm/sec         ,0,0,00000001,00006500,2,4054,02
+0029, ,PeelSlide      ,XS4:Forward speed4       ,mm/sec         ,0,0,00000001,00006500,2,4056,02
+0030, ,PeelSlide      ,XS5:Forward speed5       ,mm/sec         ,0,0,00000001,00006500,2,4058,02
+0031, ,PeelSlide      ,XS6:Forward speed6       ,mm/sec         ,0,0,00000001,00006500,2,4060,02
+0032, ,PeelSlide      ,XS7:Forward speed7       ,mm/sec         ,0,0,00000001,00006500,2,4062,02
+0033, ,PeelSlide      ,XS8:Forward speed8       ,mm/sec         ,0,0,00000001,00006500,2,4064,02
+0034, ,PeelSlide      ,XS9:Forward speed9       ,mm/sec         ,0,0,00000001,00006500,2,4066,02
+0035, ,PeelSlide      ,XSA:Forward speed10      ,mm/sec         ,0,0,00000001,00006500,2,4068,02
+0036, ,PeelSlide      ,XSB:Forward speed11      ,mm/sec         ,0,0,00000001,00006500,2,4070,02
+0037,@,PeelSlide      ,XSC:                     ,mm/sec         ,0,0,00000001,00006500,2,4072,02
+0038, ,PeelSlide      ,XSD:Return speed         ,mm/sec         ,0,0,00000001,00006500,2,4074,02
+0039,@,PeelSlide      ,XSE:                     ,mm/sec         ,0,0,00000001,00006500,2,4076,02
+0040,@,PeelSlide      ,XSF:                     ,mm/sec         ,0,0,00000001,00006500,2,4078,02
+0041,@,PeelSlide      ,                         ,               ,0,0,00000000,00000000,0,4080,02
+0042,@,PeelSlide      ,                         ,               ,0,0,00000000,00000000,0,4082,02
+0043,@,PeelSlide      ,XSIR:Irradiation speed   ,mm/sec         ,0,0,00000001,00006500,2,4084,02
+0044,@,PeelSlide      ,                         ,               ,0,0,00000000,00000000,0,4086,02
+0045,@,PeelSlide      ,                         ,               ,0,0,00000000,00000000,0,4088,02
+;
+0046, ,PeelSlide      ,Peeling acceleration time,msec           ,0,0,00000001,00009999,0,4090,02
+0047, ,PeelSlide      ,Peeling deceleration time,msec           ,0,0,00000001,00009999,0,4092,02
+0048, ,PeelSlide      ,Moving acceleration time ,msec           ,0,0,00000000,00009999,0,4094,02
+0049, ,PeelSlide      ,Moving deceleration time ,msec           ,0,0,00000000,00009999,0,4096,02
+0050,@,PeelSlide      ,                         ,               ,0,0,00000000,00000000,0,4098,02

@@ -1,0 +1,87 @@
+;------------------------------------------------------------------------------------------
+;
+;   Monitor System
+;
+;	File name : 18Axis_Teaching_Para.txt
+;
+;	Convert-Date : 2015/09/18 00:00:00
+;
+;------------------------------------------------------------------------------------------
+;	Item	A. Device number
+;               B. Enabled or unenabled, @ = unenabled
+;               C. Group text: up to 20 half-characters
+;               D. Function text: up to 20 half-characters
+;               E. Name text: up to 30 half-characters
+;               F. Unit: up to 15 half-characters
+;         	G. Set value edit attribute: 0 = Can be modified, 1 = cannot be modified
+;          	H. Display attribute: 0 = always displayed, 1 = displayed by pass word input
+;          	I. Minimun value: Minimum valid setting value.
+;          	J. Maximum value: Maximum valid setting value.
+;         	K. Decimal number: 0 = 0000, 1 = 000.0,  2 = 00.00, 3 = 0.000, 4 = 00.0000
+;		   If the value is set to N, only the unit (D) is displayed, not the maximum value(H) and minimum value(G)
+;		L. The value of the PLC lower register(class D register)
+; 		M. Word: store wordsƒh
+;
+;          0         1     ,    0         1     ,    0         1         2     ,       0
+;234,1,12345678901234567890,12345678901234567890,123456789012345678901234567890,1234567890123456,1,1,12345678,12345678,1,1234,1234
+;-A-,B,---------C----------,---------D----------,--------------E---------------,-------F--------,G,H,----I---,----J---,K,--L-,--M-
+;
+; 18 axis position data
+;
+0001, ,FLU1 For-Backward   ,Position data       ,Waiting position              ,mm              ,0,0,00000000,00025000,2,3100,3101
+0002, ,FLU1 For-Backward   ,Position data       ,Cassette entry position       ,mm              ,0,0,00000000,00025000,2,3102,3103
+0003, ,FLU1 For-Backward   ,Position data       ,Frame chuck position          ,mm              ,0,0,00000000,00025000,2,3104,3105
+0004, ,FLU1 For-Backward   ,Position data       ,Drawer position               ,mm              ,0,0,00000000,00025000,2,3106,3107
+0005, ,FLU1 For-Backward   ,Position data       ,Spare position                ,mm              ,0,0,00000000,00025000,2,3108,3109
+0006,@,FLU1 For-Backward   ,Position data       ,                              ,                ,0,0,00000000,00000000,0,3110,3111
+0007,@,FLU1 For-Backward   ,Position data       ,                              ,                ,0,0,00000000,00000000,0,3112,3113
+0008,@,FLU1 For-Backward   ,Position data       ,                              ,                ,0,0,00000000,00000000,0,3114,3115
+0009,@,FLU1 For-Backward   ,Position data       ,                              ,                ,0,0,00000000,00000000,0,3116,3117
+0010,@,FLU1 For-Backward   ,Position data       ,                              ,                ,0,0,00000000,00000000,0,3118,3119
+0011,@,FLU1 For-Backward   ,Position data       ,                              ,                ,0,0,00000000,00000000,0,3120,3121
+0012,@,FLU1 For-Backward   ,Position data       ,                              ,                ,0,0,00000000,00000000,0,3122,3123
+0013,@,FLU1 For-Backward   ,Position data       ,                              ,                ,0,0,00000000,00000000,0,3124,3125
+0014,@,FLU1 For-Backward   ,Position data       ,                              ,                ,0,0,00000000,00000000,0,3126,3127
+0015,@,FLU1 For-Backward   ,Position data       ,                              ,                ,0,0,00000000,00000000,0,3128,3129
+0016,@,FLU1 For-Backward   ,Position data       ,                              ,                ,0,0,00000000,00000000,0,3130,3131
+0017,@,FLU1 For-Backward   ,Position data       ,                              ,                ,0,0,00000000,00000000,0,3132,3133
+0018,@,FLU1 For-Backward   ,Position data       ,                              ,                ,0,0,00000000,00000000,0,3134,3135
+0019,@,FLU1 For-Backward   ,Position data       ,                              ,                ,0,0,00000000,00000000,0,3136,3137
+0020,@,FLU1 For-Backward   ,Position data       ,                              ,                ,0,0,00000000,00000000,0,3138,3139
+0021,@,FLU1 For-Backward   ,Position data       ,Prohibition of use            ,                ,0,0,00000000,00000000,0,3140,3141
+0022,@,FLU1 For-Backward   ,Position data       ,Prohibition of use            ,                ,0,0,00000000,00000000,0,3142,3143
+0023,@,FLU1 For-Backward   ,Position data       ,Prohibition of use            ,                ,0,0,00000000,00000000,0,3144,3145
+0024,@,FLU1 For-Backward   ,Position data       ,Prohibition of use            ,                ,0,0,00000000,00000000,0,3146,3147
+0025,@,FLU1 For-Backward   ,Position data       ,Prohibition of use            ,                ,0,0,00000000,00000000,0,3148,3149
+;
+; 18 axis speed data
+;
+0026, ,FLU1 For-Backward   ,Speed data          ,Waiting pos speed             ,mm/sec          ,0,0,00000001,00000050,0,3150,3151
+0027, ,FLU1 For-Backward   ,Speed data          ,Cassette entry pos speed      ,mm/sec          ,0,0,00000001,00000050,0,3152,3153
+0028, ,FLU1 For-Backward   ,Speed data          ,Frame chuck pos speed         ,mm/sec          ,0,0,00000001,00000050,0,3154,3155
+0029, ,FLU1 For-Backward   ,Speed data          ,Drawer pos speed              ,mm/sec          ,0,0,00000001,00000050,0,3156,3157
+0030,@,FLU1 For-Backward   ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,3158,3159
+0031,@,FLU1 For-Backward   ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,3160,3161
+0032,@,FLU1 For-Backward   ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,3162,3163
+0033,@,FLU1 For-Backward   ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,3164,3165
+0034,@,FLU1 For-Backward   ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,3166,3167
+0035,@,FLU1 For-Backward   ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,3168,3169
+0036,@,FLU1 For-Backward   ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,3170,3171
+0037,@,FLU1 For-Backward   ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,3172,3173
+0038,@,FLU1 For-Backward   ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,3174,3175
+0039,@,FLU1 For-Backward   ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,3176,3177
+0040,@,FLU1 For-Backward   ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,3178,3179
+0041,@,FLU1 For-Backward   ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,3180,3181
+0042,@,FLU1 For-Backward   ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,3182,3183
+0043,@,FLU1 For-Backward   ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,3184,3185
+0044,@,FLU1 For-Backward   ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,3186,3187
+0045,@,FLU1 For-Backward   ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,3188,3189
+;
+; 18 axis acceleration and deceleration time
+;
+0046, ,FLU1 For-Backward   ,Ac/Deceleration time,Ac/Deceleration time          ,msec            ,0,0,00000001,00000500,0,3190,3191
+0047,@,FLU1 For-Backward   ,                    ,                              ,                ,0,0,00000000,00000000,0,3192,3193
+0048,@,FLU1 For-Backward   ,                    ,                              ,                ,0,0,00000000,00000000,0,3194,3195
+0049,@,FLU1 For-Backward   ,                    ,                              ,                ,0,0,00000000,00000000,0,3196,3197
+0050,@,FLU1 For-Backward   ,                    ,                              ,                ,0,0,00000000,00000000,0,3198,3199
+;

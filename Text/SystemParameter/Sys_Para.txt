@@ -1,0 +1,182 @@
+;------------------------------------------------------------------------------------------
+;
+;   Monitor System
+;
+;       File name : Sys_Para.txt
+;
+;	Convert-Date : 2010/03/23 H.Tokieda
+;                      2011/05/27 K.Okutani Check
+;
+;------------------------------------------------------------------------------------------
+;	Item	A. Device number
+;               B. Enabled or unenabled, @ = unenabled
+;               C. Group text: up to 15 half-characters
+;               D. Name text: up to 40 half-characters
+;               E. Unit: up to 15 half-characters
+;         	F. Set value edit attribute: 0 = Can be modified, 1 = cannot be modified
+;          	G. Display attribute: 0 = always displayed, 1 = displayed by pass word input
+;          	H. Minimun value: Minimum valid setting value.
+;          	I. Maximum value: Maximum valid setting value.
+;         	J. Decimal number: 0 = 0000, 1 = 000.0,  2 = 00.00, 3 = 0.000, 4 = 00.0000
+;		   If the value is set to N, only the unit (D) is displayed, not the maximum value(H) and minimum value(G)
+;		K. The value of the PLC lower register(class D register)
+; 		L. Word: store words
+;
+;             0            0         1         2         3             0
+;234,1,123456789012345,1234567890123456789012345678901234567890,123456789012345,1,1,12345678,12345678,1,12345,12
+;-A-,B,-------D-------,--------------------D-------------------,-------E-------,F,G,----H---,----I---,J,--K--,-L
+0001, ,System Data    ,Cycle monitor(Short)                    ,sec            ,0,0,00000000,00009999,1,13000,01
+0002, ,System Data    ,Cycle monitor(Middle)                   ,sec            ,0,0,00000000,00009999,1,13001,01
+0003, ,System Data    ,Cycle monitor(Long)                     ,sec            ,0,0,00000000,00009999,1,13002,01
+0004,@,System Data    ,Laser marker irradiation verify time    ,sec            ,0,0,00000000,00000999,1,13003,01
+0005,@,System Data    ,OHT TP1                                 ,sec            ,0,0,00000000,00009999,1,13004,01
+0006,@,System Data    ,OHT TP2                                 ,sec            ,0,0,00000000,00009999,1,13005,01
+0007,@,System Data    ,OHT TP3                                 ,sec            ,0,0,00000000,00009999,1,13006,01
+0008,@,System Data    ,OHT TP4                                 ,sec            ,0,0,00000000,00009999,1,13007,01
+0009,@,System Data    ,OHT TP5                                 ,sec            ,0,0,00000000,00009999,1,13008,01
+0010,@,System Data    ,OHT TP6                                 ,sec            ,0,0,00000000,00009999,1,13009,01
+0011, ,System Data    ,TT1 wafer Vacuum offset                 ,               ,0,0,00000000,00009999,0,13010,01
+0012, ,System Data    ,TT1 tape Vacuum offset                  ,               ,0,0,00000000,00009999,0,13011,01
+0013, ,System Data    ,TT1 frame Vacuum offset                 ,               ,0,0,00000000,00009999,0,13012,01
+0014, ,System Data    ,TT2 wafer Vacuum offset                 ,               ,0,0,00000000,00009999,0,13013,01
+0015, ,System Data    ,TT2 tape Vacuum offset                  ,               ,0,0,00000000,00009999,0,13014,01
+0016, ,System Data    ,TT2 frame Vacuum offset                 ,               ,0,0,00000000,00009999,0,13015,01
+0017,@,System Data    ,                                        ,               ,0,0,00000000,00000000,0,13016,01
+0018,@,System Data    ,Alignment 1 angle offset                ,deg            ,0,0,00000000,00000900,1,13017,01
+0019, ,System Data    ,Peel torque waiting time                ,min            ,0,0,00000000,00999999,0,13018,01
+0020, ,System Data    ,Waiting peel torque                     ,T              ,0,0,00000000,00016000,0,13019,01
+0021,@,System Data    ,                                        ,               ,0,0,00000000,00009999,1,13020,01
+0022,@,System Data    ,                                        ,               ,0,0,00000000,00009999,1,13021,01
+0023,@,System Data    ,                                        ,               ,0,0,00000000,00000000,0,13022,01
+0024,@,System Data    ,                                        ,               ,0,0,00000000,00000000,0,13023,01
+0025,@,System Data    ,                                        ,               ,0,0,00000000,00000000,0,13024,01
+0026,@,System Data    ,                                        ,               ,0,0,00000000,00000000,0,13025,01
+0027,@,System Data    ,                                        ,               ,0,0,00000000,00000000,1,13026,01
+0028, ,System Data    ,Sensor simultant error delay            ,sec            ,0,0,00000000,00000999,1,13027,01
+0029, ,System Data    ,Sensor error detect delay               ,sec            ,0,0,00000000,00000999,1,13028,01
+0030, ,System Data    ,Suction error detect delay              ,sec            ,0,0,00000000,00000999,1,13029,01
+0031, ,Edge Search    ,Roller top to sensor distance           ,mm             ,0,0,00000000,00009999,2,13030,01
+0032, ,Edge Search    ,Edge search distance                    ,mm             ,0,0,00000000,00009999,2,13031,01
+0033, ,Edge Search    ,Edge search speed                       ,mm/sec         ,0,0,00000001,00009999,2,13032,01
+0034, ,Edge Search    ,Edge search height                      ,mm             ,0,0,00000000,00009999,2,13033,01
+0035, ,Edge Search    ,Moving speed after searching            ,mm/sec         ,0,0,00000001,00009999,2,13034,01
+0036,@,System Data    ,                                        ,               ,0,0,00000000,00000031,0,13035,01
+0037,@,AL measurement ,Measurement value MAX                   ,mm             ,0,0,00000000,00090000,2,13036,01
+0038, ,AL measurement ,Centering Measurement value MAX         ,mm             ,0,0,00000000,00000200,2,13037,01
+0039, ,AL measurement ,Centering Measurement value MIN         ,mm             ,0,0,-0000200,00000000,2,13038,01
+0039,@,System Data    ,                                        ,               ,0,0,00000001,00009999,2,13039,01
+0040,@,Interlock Data ,Peeling head -> Table colision L-Limit  ,mm             ,0,0,00000000,00999999,2,13050,02
+0041,@,Interlock Data ,Demount head -> Table colision H-Limit  ,mm             ,0,0,00000000,00999999,2,13052,02
+0042,@,Interlock Data ,Demount head -> Laser hood colision     ,deg            ,0,0,00000000,00999999,0,13054,02
+0043,@,Interlock Data ,[TR]home position X axis limit          ,mm             ,0,0,00000000,00099999,0,13056,02
+0044,@,Interlock Data ,[TR]home position Y axis limit          ,mm             ,0,0,00000000,00099999,0,13058,02
+0045,@,Interlock Data ,[TR]home position U axis limit          ,de             ,0,0,00000000,00099999,0,13060,02
+0046,@,Interlock Data ,[TR]home position Z axis limit          ,mm             ,0,0,00000000,00099999,0,13062,02
+0047,@,Interlock Data ,Hood -> Turntable interference          ,               ,0,0,00000000,00999999,0,13064,02
+0048,@,Interlock Data ,Hood -> glass collection interference   ,               ,0,0,00000000,00999999,0,13066,02
+0049,@,Interlock Data ,X axis-> turntable interference L. limit,               ,0,0,00000000,00999999,0,13068,02
+0050,@,System Data    ,Peeling Unit Maint. Up pos.             ,               ,0,0,00000000,00999999,2,13070,02
+0051,@,System Data    ,Peeling Unit Maint. Slide pos.          ,               ,0,0,00000000,00999999,2,13072,02
+0052,@,Interlock Data ,Robot disable rotate  lower limit 1     ,               ,0,0,00000000,00999999,0,13074,02
+0053,@,Interlock Data ,Robot disable rotate  upper limit 1     ,               ,0,0,00000000,00999999,0,13076,02
+0054,@,Interlock Data ,Robot  disable rotate lower limit 2     ,               ,0,0,00000000,00999999,0,13078,02
+0055,@,Interlock Data ,Robot disable rotate upper limit 2      ,               ,0,0,00000000,00999999,0,13080,02
+0056,@,Interlock Data ,Robot turning mappingSensor interference,               ,0,0,00000000,00999999,0,13082,02
+0057,@,Interlock Data ,Robot turning inner door interference   ,               ,0,0,00000000,00999999,0,13084,02
+0058,@,Interlock Data ,                                        ,               ,0,0,00000000,00000000,0,13086,02
+0059,@,Interlock Data ,                                        ,               ,0,0,00000000,00000000,0,13088,02
+0060,@,Interlock Data ,                                        ,               ,0,0,00000000,00000000,0,13090,02
+0061,@,Interlock Data ,                                        ,               ,0,0,00000000,00000000,0,13092,02
+0062,@,Interlock Data ,                                        ,               ,0,0,00000000,00000000,0,13094,02
+0063,@,Interlock Data ,                                        ,               ,0,0,00000000,00000000,0,13096,02
+0064,@,Interlock Data ,                                        ,               ,0,0,00000000,00000000,0,13098,02
+0065,@,TBL1 Correction,Slide offset1                           ,mm             ,0,0,00000000,00035000,2,13150,02
+0066,@,TBL1 Correction,Slide offset2                           ,mm             ,0,0,00000000,00035000,2,13152,02
+0067,@,TBL1 Correction,Slide offset3                           ,mm             ,0,0,00000000,00035000,2,13154,02
+0068,@,TBL1 Correction,Slide offset4                           ,mm             ,0,0,00000000,00035000,2,13156,02
+0069,@,TBL1 Correction,Slide offset5                           ,mm             ,0,0,00000000,00035000,2,13158,02
+0070,@,TBL1 Correction,Slide offset6                           ,mm             ,0,0,00000000,00035000,2,13160,02
+0071,@,TBL1 Correction,Slide offset7                           ,mm             ,0,0,00000000,00035000,2,13162,02
+0072,@,TBL1 Correction,Slide offset8                           ,mm             ,0,0,00000000,00035000,2,13164,02
+0073,@,TBL1 Correction,                                        ,               ,0,0,00000000,00000000,0,13166,02
+0073,@,TBL1 Correction,                                        ,               ,0,0,00000000,00000000,0,13168,02
+0075,@,TBL1 Correction,Height offset1                          ,mm             ,0,0,-0000900,00000900,2,13170,02
+0076,@,TBL1 Correction,Height offset2                          ,mm             ,0,0,-0000900,00000900,2,13172,02
+0077,@,TBL1 Correction,Height offset3                          ,mm             ,0,0,-0000900,00000900,2,13174,02
+0078,@,TBL1 Correction,Height offset4                          ,mm             ,0,0,-0000900,00000900,2,13176,02
+0079,@,TBL1 Correction,Height offset5                          ,mm             ,0,0,-0000900,00000900,2,13178,02
+0080,@,TBL1 Correction,Height offset6                          ,mm             ,0,0,-0000900,00000900,2,13180,02
+0081,@,TBL1 Correction,Height offset7                          ,mm             ,0,0,-0000900,00000900,2,13182,02
+0082,@,TBL1 Correction,Height offset8                          ,mm             ,0,0,-0000900,00000900,2,13184,02
+0083,@,TBL1 Correction,                                        ,               ,0,0,00000000,00000000,0,13186,02
+0084,@,TBL1 Correction,                                        ,               ,0,0,00000000,00000000,0,13188,02
+0085,@,TBL2 Correction,Slide offset1                           ,mm             ,0,0,00000000,00035000,2,13190,02
+0086,@,TBL2 Correction,Slide offset2                           ,mm             ,0,0,00000000,00035000,2,13192,02
+0087,@,TBL2 Correction,Slide offset3                           ,mm             ,0,0,00000000,00035000,2,13194,02
+0088,@,TBL2 Correction,Slide offset4                           ,mm             ,0,0,00000000,00035000,2,13196,02
+0089,@,TBL2 Correction,Slide offset5                           ,mm             ,0,0,00000000,00035000,2,13198,02
+0090,@,TBL2 Correction,Slide offset6                           ,mm             ,0,0,00000000,00035000,2,13200,02
+0091,@,TBL2 Correction,Slide offset7                           ,mm             ,0,0,00000000,00035000,2,13202,02
+0092,@,TBL2 Correction,Slide offset8                           ,mm             ,0,0,00000000,00035000,2,13204,02
+0093,@,TBL2 Correction,                                        ,               ,0,0,00000000,00000000,0,13206,02
+0094,@,TBL2 Correction,                                        ,               ,0,0,00000000,00000000,0,13208,02
+0095,@,TBL2 Correction,Height offset1                          ,mm             ,0,0,-0000900,00000900,2,13210,02
+0096,@,TBL2 Correction,Height offset2                          ,mm             ,0,0,-0000900,00000900,2,13212,02
+0097,@,TBL2 Correction,Height offset3                          ,mm             ,0,0,-0000900,00000900,2,13214,02
+0098,@,TBL2 Correction,Height offset4                          ,mm             ,0,0,-0000900,00000900,2,13216,02
+0099,@,TBL2 Correction,Height offset5                          ,mm             ,0,0,-0000900,00000900,2,13218,02
+0100,@,TBL2 Correction,Height offset6                          ,mm             ,0,0,-0000900,00000900,2,13220,02
+0101,@,TBL2 Correction,Height offset7                          ,mm             ,0,0,-0000900,00000900,2,13222,02
+0102,@,TBL2 Correction,Height offset8                          ,mm             ,0,0,-0000900,00000900,2,13224,02
+0103,@,TBL2 Correction,                                        ,               ,0,0,00000000,00000000,0,13226,02
+0104,@,TBL2 Correction,                                        ,               ,0,0,00000000,00000000,0,13228,02
+0105,@,GULP Parameter ,Mapping Start Delay Time(T01)           ,               ,0,0,00000000,00009999,1,22950,01
+0106,@,GULP Parameter ,Robot vacuum delay Time(T02)            ,               ,0,0,00000000,00009999,1,22951,01
+0107,@,GULP Parameter ,Robot vacuum off delay Time(T03)        ,               ,0,0,00000000,00009999,1,22952,01
+0108,@,GULP Parameter ,                                        ,               ,0,0,00000000,00000000,0,22953,01
+0109,@,GULP Parameter ,                                        ,               ,0,0,00000000,00000000,0,22954,01
+0110,@,GULP Parameter ,                                        ,               ,0,0,00000000,00000000,0,22955,01
+0111,@,GULP Parameter ,                                        ,               ,0,0,00000000,00000000,0,22956,01
+0112,@,GULP Parameter ,                                        ,               ,0,0,00000000,00000000,0,22957,01
+0113,@,GULP Parameter ,                                        ,               ,0,0,00000000,00000000,0,22958,01
+0114,@,GULP Parameter ,                                        ,               ,0,0,00000000,00000000,0,22959,01
+0115,@,GULP Parameter ,                                        ,               ,0,0,00000000,00000999,1,22960,01
+0116,@,GULP Parameter ,                                        ,               ,0,0,00000000,00009999,1,22961,01
+0117,@,GULP Parameter ,                                        ,               ,0,0,00000000,00030000,1,22962,01
+0118,@,GULP Parameter ,                                        ,               ,0,0,00000000,00000000,0,22963,01
+0119,@,GULP Parameter ,                                        ,               ,0,0,00000000,00000000,0,22964,01
+0120,@,GULP Parameter ,                                        ,               ,0,0,00000000,00000000,0,22965,01
+0121,@,GULP Parameter ,                                        ,               ,0,0,00000000,00000000,0,22966,01
+0122,@,GULP Parameter ,                                        ,               ,0,0,00000000,00000000,0,22967,01
+0123,@,GULP Parameter ,                                        ,               ,0,0,00000000,00000000,0,22968,01
+0124,@,GULP Parameter ,                                        ,               ,0,0,00000000,00000000,0,22969,01
+0125,@,GULP Parameter ,Cycle timer(Short)                      ,               ,0,0,00000000,00000999,1,22970,01
+0126, ,GULP Parameter ,Cycle timer(Middle)                     ,sec            ,0,0,00000000,00009999,1,22971,01
+0127,@,GULP Parameter ,Cycle timer(Long)                       ,               ,0,0,00000000,00030000,1,22972,01
+0128,@,GULP Parameter ,                                        ,               ,0,0,00000000,00000000,0,22973,01
+0129,@,GULP Parameter ,                                        ,               ,0,0,00000000,00000000,0,22974,01
+0130,@,GULP Parameter ,                                        ,               ,0,0,00000000,00000000,0,22975,01
+0131,@,GULP Parameter ,                                        ,               ,0,0,00000000,00000000,0,22976,01
+0132,@,GULP Parameter ,                                        ,               ,0,0,00000000,00000000,0,22977,01
+0133,@,GULP Parameter ,                                        ,               ,0,0,00000000,00000000,0,22978,01
+0134,@,GULP Parameter ,                                        ,               ,0,0,00000000,00000000,0,22979,01
+0135,@,GULP Parameter ,                                        ,               ,0,0,00000000,00000000,0,22980,01
+0136,@,GULP Parameter ,                                        ,               ,0,0,00000000,00000000,0,22981,01
+0137,@,GULP Parameter ,                                        ,               ,0,0,00000000,00000000,0,22982,01
+0138,@,GULP Parameter ,                                        ,               ,0,0,00000000,00000000,0,22983,01
+0139,@,GULP Parameter ,                                        ,               ,0,0,00000000,00000000,0,22984,01
+0140,@,GULP Parameter ,                                        ,               ,0,0,00000000,00000000,0,22985,01
+0141,@,GULP Parameter ,                                        ,               ,0,0,00000000,00000000,0,22986,01
+0142,@,GULP Parameter ,                                        ,               ,0,0,00000000,00000000,0,22987,01
+0143,@,GULP Parameter ,                                        ,               ,0,0,00000000,00000000,0,22988,01
+0144,@,GULP Parameter ,                                        ,               ,0,0,00000000,00000000,0,22989,01
+0145,@,GULP Parameter ,                                        ,               ,0,0,00000000,00000000,0,22990,01
+0146,@,GULP Parameter ,                                        ,               ,0,0,00000000,00000000,0,22991,01
+0147,@,GULP Parameter ,                                        ,               ,0,0,00000000,00000000,0,22992,01
+0148,@,GULP Parameter ,                                        ,               ,0,0,00000000,00000000,0,22993,01
+0149,@,GULP Parameter ,                                        ,               ,0,0,00000000,00000000,0,22994,01
+0150,@,GULP Parameter ,                                        ,               ,0,0,00000000,00000000,0,22995,01
+0151,@,GULP Parameter ,                                        ,               ,0,0,00000000,00000000,0,22996,01
+0152,@,GULP Parameter ,                                        ,               ,0,0,00000000,00000000,0,22997,01
+0153,@,GULP Parameter ,                                        ,               ,0,0,00000000,00000000,0,22998,01
+0154,@,GULP Parameter ,                                        ,               ,0,0,00000000,00000000,0,22999,01

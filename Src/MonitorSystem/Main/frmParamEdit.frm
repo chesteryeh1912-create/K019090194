@@ -1,0 +1,4620 @@
+VERSION 5.00
+Object = "{D76D7130-4A96-11D3-BD95-D296DC2DD072}#1.0#0"; "Vsflex7D.ocx"
+Object = "{0BA686C6-F7D3-101A-993E-0000C0EF6F5E}#1.0#0"; "THREED32.OCX"
+Object = "{831FDD16-0C5C-11D2-A9FC-0000F8754DA1}#2.0#0"; "mscomctl.ocx"
+Begin VB.Form frmParamEdit 
+   BorderStyle     =   1  '≥ÊΩu©T©w
+   Caption         =   "Parameter Edit"
+   ClientHeight    =   9135
+   ClientLeft      =   150
+   ClientTop       =   795
+   ClientWidth     =   14835
+   ControlBox      =   0   'False
+   BeginProperty Font 
+      Name            =   "Courier New"
+      Size            =   12
+      Charset         =   0
+      Weight          =   400
+      Underline       =   0   'False
+      Italic          =   0   'False
+      Strikethrough   =   0   'False
+   EndProperty
+   LinkTopic       =   "Form1"
+   LockControls    =   -1  'True
+   MaxButton       =   0   'False
+   MinButton       =   0   'False
+   ScaleHeight     =   9135
+   ScaleWidth      =   14835
+   StartUpPosition =   3  '®t≤Œπw≥]≠»
+   Tag             =   "ParamEditForm"
+   Begin VB.PictureBox picSetvalue 
+      Height          =   375
+      Left            =   120
+      ScaleHeight     =   315
+      ScaleWidth      =   315
+      TabIndex        =   14
+      Top             =   600
+      Visible         =   0   'False
+      Width           =   375
+   End
+   Begin VB.Timer timDataRefresh 
+      Left            =   600
+      Top             =   90
+   End
+   Begin Threed.SSPanel pnlGridFrame 
+      Height          =   8175
+      Left            =   0
+      TabIndex        =   0
+      Top             =   960
+      Width           =   14835
+      _Version        =   65536
+      _ExtentX        =   26167
+      _ExtentY        =   14420
+      _StockProps     =   15
+      BackColor       =   12648384
+      BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         Name            =   "Times New Roman"
+         Size            =   14.25
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      BevelWidth      =   2
+      BorderWidth     =   1
+      BevelInner      =   1
+      RoundedCorners  =   0   'False
+      FloodShowPct    =   -1  'True
+      Begin VB.CommandButton cmdTip0 
+         Caption         =   "Å»"
+         BeginProperty Font 
+            Name            =   "MS PGothic"
+            Size            =   12
+            Charset         =   128
+            Weight          =   400
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         Height          =   555
+         Index           =   0
+         Left            =   3015
+         Style           =   1  'πœ§˘•~∆[
+         TabIndex        =   28
+         Top             =   660
+         Width           =   555
+      End
+      Begin VB.CommandButton cmdTip1 
+         Caption         =   "Å…"
+         BeginProperty Font 
+            Name            =   "MS PGothic"
+            Size            =   12
+            Charset         =   128
+            Weight          =   400
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         Height          =   555
+         Index           =   0
+         Left            =   3015
+         Style           =   1  'πœ§˘•~∆[
+         TabIndex        =   27
+         Top             =   3450
+         Width           =   555
+      End
+      Begin VB.CommandButton cmdPage1 
+         Caption         =   "Å…"
+         BeginProperty Font 
+            Name            =   "MS PGothic"
+            Size            =   12
+            Charset         =   128
+            Weight          =   400
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         Height          =   555
+         Index           =   0
+         Left            =   3015
+         Style           =   1  'πœ§˘•~∆[
+         TabIndex        =   26
+         Top             =   2895
+         Width           =   555
+      End
+      Begin VB.CommandButton cmdPage0 
+         Caption         =   "Å»"
+         BeginProperty Font 
+            Name            =   "MS PGothic"
+            Size            =   12
+            Charset         =   128
+            Weight          =   400
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         Height          =   555
+         Index           =   0
+         Left            =   3015
+         Style           =   1  'πœ§˘•~∆[
+         TabIndex        =   25
+         Top             =   1215
+         Width           =   555
+      End
+      Begin Threed.SSPanel InchPanel 
+         Height          =   495
+         Index           =   1
+         Left            =   1800
+         TabIndex        =   19
+         Top             =   120
+         Width           =   1455
+         _Version        =   65536
+         _ExtentX        =   2566
+         _ExtentY        =   873
+         _StockProps     =   15
+         Caption         =   "SSPanel2"
+         BackColor       =   12632256
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "Courier New"
+            Size            =   12
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   -1  'True
+            Strikethrough   =   0   'False
+         EndProperty
+         BevelOuter      =   1
+         BevelInner      =   2
+      End
+      Begin Threed.SSPanel InchPanel 
+         Height          =   495
+         Index           =   0
+         Left            =   120
+         TabIndex        =   18
+         Top             =   120
+         Width           =   1455
+         _Version        =   65536
+         _ExtentX        =   2566
+         _ExtentY        =   873
+         _StockProps     =   15
+         Caption         =   "SSPanel1"
+         BackColor       =   12632256
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "Courier New"
+            Size            =   12
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   -1  'True
+            Strikethrough   =   0   'False
+         EndProperty
+         BevelInner      =   2
+      End
+      Begin VB.CommandButton cmdScroll1 
+         Caption         =   "Å…"
+         BeginProperty Font 
+            Name            =   "MS PGothic"
+            Size            =   12
+            Charset         =   128
+            Weight          =   400
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         Height          =   555
+         Index           =   0
+         Left            =   3015
+         Style           =   1  'πœ§˘•~∆[
+         TabIndex        =   5
+         Top             =   2340
+         Width           =   555
+      End
+      Begin VB.CommandButton cmdScroll0 
+         Caption         =   "Å»"
+         BeginProperty Font 
+            Name            =   "MS PGothic"
+            Size            =   12
+            Charset         =   128
+            Weight          =   400
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         Height          =   555
+         Index           =   0
+         Left            =   3015
+         Style           =   1  'πœ§˘•~∆[
+         TabIndex        =   4
+         Top             =   1785
+         Width           =   555
+      End
+      Begin VB.VScrollBar ListScroll 
+         Height          =   1095
+         Index           =   0
+         LargeChange     =   15
+         Left            =   1710
+         TabIndex        =   6
+         TabStop         =   0   'False
+         Top             =   1485
+         Visible         =   0   'False
+         Width           =   555
+      End
+      Begin Threed.SSPanel pnlTitle 
+         Height          =   7815
+         Left            =   3600
+         TabIndex        =   1
+         Top             =   120
+         Width           =   11130
+         _Version        =   65536
+         _ExtentX        =   19632
+         _ExtentY        =   13785
+         _StockProps     =   15
+         ForeColor       =   32768
+         BackColor       =   12648384
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "Courier New"
+            Size            =   15.75
+            Charset         =   0
+            Weight          =   700
+            Underline       =   -1  'True
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         BevelWidth      =   2
+         BorderWidth     =   1
+         BevelInner      =   1
+         RoundedCorners  =   0   'False
+         FloodShowPct    =   -1  'True
+         Font3D          =   2
+         Alignment       =   6
+         Begin VB.CommandButton cmdTip0 
+            Caption         =   "Å»"
+            BeginProperty Font 
+               Name            =   "MS PGothic"
+               Size            =   12
+               Charset         =   128
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            Height          =   555
+            Index           =   1
+            Left            =   10380
+            Style           =   1  'πœ§˘•~∆[
+            TabIndex        =   24
+            Top             =   600
+            Width           =   555
+         End
+         Begin VB.CommandButton cmdTip1 
+            Caption         =   "Å…"
+            BeginProperty Font 
+               Name            =   "MS PGothic"
+               Size            =   12
+               Charset         =   128
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            Height          =   555
+            Index           =   1
+            Left            =   10380
+            Style           =   1  'πœ§˘•~∆[
+            TabIndex        =   23
+            Top             =   3375
+            Width           =   555
+         End
+         Begin VB.CommandButton cmdPage1 
+            Caption         =   "Å…"
+            BeginProperty Font 
+               Name            =   "MS PGothic"
+               Size            =   12
+               Charset         =   128
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            Height          =   555
+            Index           =   1
+            Left            =   10380
+            Style           =   1  'πœ§˘•~∆[
+            TabIndex        =   22
+            Top             =   2820
+            Width           =   555
+         End
+         Begin VB.CommandButton cmdPage0 
+            Caption         =   "Å»"
+            BeginProperty Font 
+               Name            =   "MS PGothic"
+               Size            =   12
+               Charset         =   128
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            Height          =   555
+            Index           =   1
+            Left            =   10380
+            Style           =   1  'πœ§˘•~∆[
+            TabIndex        =   21
+            Top             =   1155
+            Width           =   555
+         End
+         Begin VB.ComboBox CmbParamTop 
+            BeginProperty Font 
+               Name            =   "Arial"
+               Size            =   15.75
+               Charset         =   0
+               Weight          =   700
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            Height          =   435
+            Left            =   3900
+            Style           =   2  '≥ÊØ¬§U©‘¶°
+            TabIndex        =   17
+            Top             =   120
+            Width           =   3615
+         End
+         Begin VB.TextBox txtParamID 
+            BackColor       =   &H00FFFFFF&
+            BeginProperty Font 
+               Name            =   "MS PGothic"
+               Size            =   15.75
+               Charset         =   128
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            Height          =   420
+            IMEMode         =   2  '√ˆ≥¨
+            Left            =   5880
+            MaxLength       =   20
+            TabIndex        =   9
+            Top             =   120
+            Visible         =   0   'False
+            Width           =   4095
+         End
+         Begin VB.CommandButton cmdScroll1 
+            Caption         =   "Å…"
+            BeginProperty Font 
+               Name            =   "MS PGothic"
+               Size            =   12
+               Charset         =   128
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            Height          =   555
+            Index           =   1
+            Left            =   10380
+            Style           =   1  'πœ§˘•~∆[
+            TabIndex        =   12
+            Top             =   2265
+            Width           =   555
+         End
+         Begin VB.CommandButton cmdScroll0 
+            Caption         =   "Å»"
+            BeginProperty Font 
+               Name            =   "MS PGothic"
+               Size            =   12
+               Charset         =   128
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            Height          =   555
+            Index           =   1
+            Left            =   10380
+            Style           =   1  'πœ§˘•~∆[
+            TabIndex        =   11
+            Top             =   1710
+            Width           =   555
+         End
+         Begin VB.VScrollBar ListScroll 
+            Height          =   975
+            Index           =   1
+            LargeChange     =   15
+            Left            =   9495
+            TabIndex        =   13
+            TabStop         =   0   'False
+            Top             =   1290
+            Visible         =   0   'False
+            Width           =   555
+         End
+         Begin VB.ComboBox CmbParamType 
+            BeginProperty Font 
+               Name            =   "Arial"
+               Size            =   15.75
+               Charset         =   0
+               Weight          =   700
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            Height          =   435
+            ItemData        =   "frmParamEdit.frx":0000
+            Left            =   135
+            List            =   "frmParamEdit.frx":000D
+            Style           =   2  '≥ÊØ¬§U©‘¶°
+            TabIndex        =   7
+            Top             =   120
+            Width           =   3735
+         End
+         Begin VSFlex7DAOCtl.VSFlexGrid gridParamOffLine 
+            Height          =   7065
+            Index           =   1
+            Left            =   120
+            TabIndex        =   10
+            Top             =   600
+            Width           =   10260
+            _cx             =   18098
+            _cy             =   12462
+            _ConvInfo       =   1
+            Appearance      =   1
+            BorderStyle     =   1
+            Enabled         =   -1  'True
+            BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+               Name            =   "MS PGothic"
+               Size            =   12
+               Charset         =   128
+               Weight          =   700
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            MousePointer    =   0
+            BackColor       =   12648447
+            ForeColor       =   -2147483640
+            BackColorFixed  =   -2147483633
+            ForeColorFixed  =   -2147483630
+            BackColorSel    =   65280
+            ForeColorSel    =   0
+            BackColorBkg    =   -2147483636
+            BackColorAlternate=   8454143
+            GridColor       =   -2147483633
+            GridColorFixed  =   -2147483632
+            TreeColor       =   -2147483632
+            FloodColor      =   192
+            SheetBorder     =   -2147483642
+            FocusRect       =   1
+            HighLight       =   1
+            AllowSelection  =   -1  'True
+            AllowBigSelection=   -1  'True
+            AllowUserResizing=   0
+            SelectionMode   =   1
+            GridLines       =   1
+            GridLinesFixed  =   2
+            GridLineWidth   =   1
+            Rows            =   51
+            Cols            =   6
+            FixedRows       =   1
+            FixedCols       =   1
+            RowHeightMin    =   0
+            RowHeightMax    =   0
+            ColWidthMin     =   0
+            ColWidthMax     =   0
+            ExtendLastCol   =   0   'False
+            FormatString    =   $"frmParamEdit.frx":0043
+            ScrollTrack     =   0   'False
+            ScrollBars      =   3
+            ScrollTips      =   0   'False
+            MergeCells      =   0
+            MergeCompare    =   0
+            AutoResize      =   -1  'True
+            AutoSizeMode    =   0
+            AutoSearch      =   0
+            AutoSearchDelay =   2
+            MultiTotals     =   -1  'True
+            SubtotalPosition=   1
+            OutlineBar      =   0
+            OutlineCol      =   0
+            Ellipsis        =   0
+            ExplorerBar     =   0
+            PicturesOver    =   0   'False
+            FillStyle       =   0
+            RightToLeft     =   0   'False
+            PictureType     =   0
+            TabBehavior     =   0
+            OwnerDraw       =   0
+            Editable        =   0
+            ShowComboButton =   -1  'True
+            WordWrap        =   0   'False
+            TextStyle       =   0
+            TextStyleFixed  =   0
+            OleDragMode     =   0
+            OleDropMode     =   0
+            DataMode        =   0
+            VirtualData     =   -1  'True
+            ComboSearch     =   3
+            AutoSizeMouse   =   -1  'True
+            FrozenRows      =   0
+            FrozenCols      =   0
+            AllowUserFreezing=   0
+            BackColorFrozen =   0
+            ForeColorFrozen =   0
+            WallPaperAlignment=   9
+            Begin VB.TextBox txtEdit 
+               BackColor       =   &H0080FF80&
+               BeginProperty Font 
+                  Name            =   "MS PGothic"
+                  Size            =   9
+                  Charset         =   128
+                  Weight          =   400
+                  Underline       =   0   'False
+                  Italic          =   0   'False
+                  Strikethrough   =   0   'False
+               EndProperty
+               Height          =   375
+               IMEMode         =   2  '√ˆ≥¨
+               Index           =   1
+               Left            =   0
+               TabIndex        =   16
+               Top             =   240
+               Visible         =   0   'False
+               Width           =   735
+            End
+         End
+         Begin VB.Label lblDate 
+            Alignment       =   1  'æa•kπÔªÙ
+            Appearance      =   0  '•≠≠±
+            AutoSize        =   -1  'True
+            BackColor       =   &H80000005&
+            BackStyle       =   0  '≥z©˙
+            Caption         =   "Label1"
+            BeginProperty Font 
+               Name            =   "Arial"
+               Size            =   9.75
+               Charset         =   0
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            ForeColor       =   &H80000008&
+            Height          =   240
+            Left            =   10350
+            TabIndex        =   20
+            Top             =   120
+            Width           =   570
+         End
+         Begin VB.Label lblParamID 
+            BorderStyle     =   1  '≥ÊΩu©T©w
+            Caption         =   "ParameterID"
+            BeginProperty Font 
+               Name            =   "MS PGothic"
+               Size            =   15.75
+               Charset         =   128
+               Weight          =   700
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            Height          =   420
+            Left            =   3900
+            TabIndex        =   8
+            Top             =   120
+            Width           =   1935
+         End
+      End
+      Begin VSFlex7DAOCtl.VSFlexGrid gridParamOffLine 
+         Height          =   7275
+         Index           =   0
+         Left            =   120
+         TabIndex        =   3
+         Top             =   660
+         Width           =   2910
+         _cx             =   5133
+         _cy             =   12832
+         _ConvInfo       =   1
+         Appearance      =   1
+         BorderStyle     =   1
+         Enabled         =   -1  'True
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "MS PGothic"
+            Size            =   12
+            Charset         =   128
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         MousePointer    =   0
+         BackColor       =   12648447
+         ForeColor       =   -2147483640
+         BackColorFixed  =   -2147483633
+         ForeColorFixed  =   -2147483630
+         BackColorSel    =   65280
+         ForeColorSel    =   0
+         BackColorBkg    =   -2147483636
+         BackColorAlternate=   8454143
+         GridColor       =   -2147483633
+         GridColorFixed  =   -2147483632
+         TreeColor       =   -2147483632
+         FloodColor      =   192
+         SheetBorder     =   -2147483642
+         FocusRect       =   1
+         HighLight       =   1
+         AllowSelection  =   -1  'True
+         AllowBigSelection=   -1  'True
+         AllowUserResizing=   0
+         SelectionMode   =   1
+         GridLines       =   1
+         GridLinesFixed  =   2
+         GridLineWidth   =   1
+         Rows            =   101
+         Cols            =   2
+         FixedRows       =   1
+         FixedCols       =   1
+         RowHeightMin    =   0
+         RowHeightMax    =   0
+         ColWidthMin     =   0
+         ColWidthMax     =   0
+         ExtendLastCol   =   0   'False
+         FormatString    =   $"frmParamEdit.frx":00F5
+         ScrollTrack     =   0   'False
+         ScrollBars      =   3
+         ScrollTips      =   0   'False
+         MergeCells      =   0
+         MergeCompare    =   0
+         AutoResize      =   -1  'True
+         AutoSizeMode    =   0
+         AutoSearch      =   0
+         AutoSearchDelay =   2
+         MultiTotals     =   -1  'True
+         SubtotalPosition=   1
+         OutlineBar      =   0
+         OutlineCol      =   0
+         Ellipsis        =   0
+         ExplorerBar     =   0
+         PicturesOver    =   0   'False
+         FillStyle       =   0
+         RightToLeft     =   0   'False
+         PictureType     =   0
+         TabBehavior     =   0
+         OwnerDraw       =   0
+         Editable        =   0
+         ShowComboButton =   -1  'True
+         WordWrap        =   0   'False
+         TextStyle       =   0
+         TextStyleFixed  =   0
+         OleDragMode     =   0
+         OleDropMode     =   0
+         DataMode        =   0
+         VirtualData     =   -1  'True
+         ComboSearch     =   3
+         AutoSizeMouse   =   -1  'True
+         FrozenRows      =   0
+         FrozenCols      =   0
+         AllowUserFreezing=   0
+         BackColorFrozen =   0
+         ForeColorFrozen =   0
+         WallPaperAlignment=   9
+         Begin VB.TextBox txtEdit 
+            BackColor       =   &H0080FF80&
+            BeginProperty Font 
+               Name            =   "MS PGothic"
+               Size            =   9
+               Charset         =   128
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            Height          =   375
+            IMEMode         =   2  '√ˆ≥¨
+            Index           =   0
+            Left            =   0
+            TabIndex        =   15
+            Top             =   240
+            Visible         =   0   'False
+            Width           =   735
+         End
+      End
+   End
+   Begin MSComctlLib.ImageList ilsMenu 
+      Left            =   0
+      Top             =   0
+      _ExtentX        =   1005
+      _ExtentY        =   1005
+      BackColor       =   -2147483643
+      MaskColor       =   12632256
+      _Version        =   393216
+   End
+   Begin MSComctlLib.Toolbar tlbMenu 
+      Align           =   1  'πÔªÙ™Ì≥Ê§W§Ë
+      Height          =   630
+      Left            =   0
+      TabIndex        =   2
+      Top             =   0
+      Width           =   14835
+      _ExtentX        =   26167
+      _ExtentY        =   1111
+      ButtonWidth     =   609
+      ButtonHeight    =   953
+      Appearance      =   1
+      _Version        =   393216
+      Begin VB.Timer timSetvalue 
+         Interval        =   100
+         Left            =   1080
+         Top             =   60
+      End
+   End
+   Begin VB.Menu mnuEdit 
+      Caption         =   "MENU(&M)"
+      Begin VB.Menu mnuEditMenu 
+         Caption         =   "SV-Edit"
+         Index           =   0
+         Shortcut        =   ^U
+      End
+      Begin VB.Menu mnuEditMenu 
+         Caption         =   "Write"
+         Enabled         =   0   'False
+         Index           =   2
+         Shortcut        =   ^S
+      End
+      Begin VB.Menu mnuEditMenu 
+         Caption         =   "UnHidden"
+         Index           =   3
+         Shortcut        =   ^H
+      End
+      Begin VB.Menu mnuEditMenu 
+         Caption         =   "-"
+         Index           =   4
+      End
+      Begin VB.Menu mnuEditMenu 
+         Caption         =   "E&xit"
+         Index           =   5
+         Shortcut        =   ^X
+      End
+   End
+   Begin VB.Menu mnuOutput 
+      Caption         =   "OUTPUT(&O)"
+      Begin VB.Menu mnuOutputMenu 
+         Caption         =   "Disk"
+         Index           =   0
+         Shortcut        =   ^D
+      End
+      Begin VB.Menu mnuOutputMenu 
+         Caption         =   "Printer"
+         Index           =   1
+         Shortcut        =   ^P
+      End
+      Begin VB.Menu mnuOutputMenu 
+         Caption         =   "All area"
+         Index           =   2
+         Shortcut        =   ^A
+         Visible         =   0   'False
+      End
+      Begin VB.Menu mnuOutputMenu 
+         Caption         =   "PagePrint"
+         Checked         =   -1  'True
+         Index           =   3
+         Shortcut        =   ^K
+         Visible         =   0   'False
+      End
+      Begin VB.Menu mnuOutputMenu 
+         Caption         =   "ColorPrint"
+         Checked         =   -1  'True
+         Index           =   4
+         Shortcut        =   ^T
+      End
+   End
+   Begin VB.Menu mnuInput 
+      Caption         =   "INPUT(&I)"
+      Begin VB.Menu mnuInputMenu 
+         Caption         =   "Disk"
+         Index           =   0
+         Shortcut        =   ^I
+      End
+   End
+   Begin VB.Menu mnuCancel 
+      Caption         =   "CANCEL(&C)"
+      Begin VB.Menu mnuCancelMenu 
+         Caption         =   "Authorization Cancel"
+         Index           =   0
+         Shortcut        =   ^C
+      End
+   End
+End
+Attribute VB_Name = "frmParamEdit"
+Attribute VB_GlobalNameSpace = False
+Attribute VB_Creatable = False
+Attribute VB_PredeclaredId = True
+Attribute VB_Exposed = False
+'============================================================================
+'
+'       ÉEÉFÉnÅ[îçó£ëïíu
+'
+'           [ frmParamEdit ]
+'
+'           ÉpÉâÉÅÅ[É^âÊñ ÉtÉHÅ[ÉÄ
+'
+'----------------------------------------------------------------------------
+'
+'                           First-Revision  2008/12/01
+'                           Rev 01          2009/02/10 By H.Tokieda ï°êî⁄ºÀﬂëŒâû
+'
+' ===========================================================================
+'
+' +--------------------------------------------------------------------+
+' |                                                                    |
+' | Ç±ÇÃÉ\ÉtÉgÉEÉFÉAÇÃíòçÏå†ÇÕÅAÉZÉtÉ@ÉeÉNÉmÉçÉWÅ[äîéÆâÔé–Ç…Ç†ÇËÇ‹Ç∑ÅB |
+' | ÉZÉtÉ@ÉeÉNÉmÉçÉWÅ[äîéÆâÔé–ÇÃèëñ Ç…ÇÊÇÈãñë¯ÇéÛÇØÇÈÇ±Ç∆Ç»Ç≠ÅA       |
+' | ï°é ÅEì]ç⁄ÅEì]ópÇ∑ÇÈÇ±Ç∆ÅAï°êªÇ∑ÇÈéñÅAãyÇ—îzïzÇ∑ÇÈéñÇÕã÷é~ÇµÇ‹Ç∑ÅB |
+' | Ç±ÇÃÉ\ÉtÉgÉEÉFÉAÇ…ìãç⁄Ç≥ÇÍÇΩã@î\ÅEèÓïÒÇÃégópÇ…ÇÊÇÈëÊéOé“ÇÃ         |
+' | ì¡ãñå†ÅEé¿ópêVàƒå†ÅEà”è†å†ÅEíòçÏå†ÇÃêNäQÇ…Ç¬Ç¢ÇƒÅA                 |
+' | ïæé–ÇÕÇªÇÃê”îCÇïâÇ¢Ç‹ÇπÇÒÅB                                       |
+' | Ç±ÇÃÉ\ÉtÉgÉEÉFÉAÇ…ìãç⁄Ç≥ÇÍÇΩã@î\ÅEì‡óeÇÕÅAì¡Ç…óùóRÇíËÇﬂÇÈéñÇ‚ ÅA  |
+' | ó\çêÇ∑ÇÈéñÇ»Ç≠è´óàïœçXÇ∑ÇÈèÍçáÇ™Ç†ÇËÇ‹Ç∑ÅB                         |
+' |                                                                    |
+' +--------------------------------------------------------------------+
+'
+Option Explicit
+'================================================================
+'   íËêîêÈåæ
+'================================================================
+' ÉçÉOFunctionñº
+Private Const FUNCTION_NAME_E           As String = "ParameterEdit"                ' ëÄçÏÉçÉOÉtÉ@ÉìÉNÉVÉáÉìñº English
+Private Const FUNCTION_NAME_J           As String = "ParameterEdit"     ''  "ÉpÉâÉÅÅ[É^ï“èW"                ' ëÄçÏÉçÉOÉtÉ@ÉìÉNÉVÉáÉìñº Japanese
+'   GridÉ^ÉCÉgÉãê›íË
+Private Const GRID_TITLE0_E             As String = "No.|ParameterID"
+Private Const GRID_TITLE0_J             As String = "No.|ParameterID"     ''   "î‘çÜ|ÉpÉâÉÅÅ[É^ID"
+
+Private Const GRID_TITLE1_J              As String = "ê›íËílAD|NO|ÉeÉLÉXÉg|ã@î\|ê‡ñæ|îÕàÕ|^ê›íËíl|MIN|MAX|S_AT|DIGI|HEXA|SHOW|ITEM|FILE|POS|^SETV"
+Private Const GRID_TITLE1_E              As String = "SET_ADR|NO|TEXT|FUNCTION|CONTENTS|RANGE|^SET|MIN|MAX|S_AT|DIGI|HEXA|SHOW|ITEM|FILE|POS|^SETV"
+
+Private Const DEFP_INTERVAL                 As Integer = 5000
+Private Const DEFP_GRID_FONT_SIZE           As Integer = 9
+'
+Private Const DEFP_COLOR_LITEPINK           As Long = &HCCCCFF
+Private Const DEFP_COLOR_BLACK              As Long = &H0&
+'
+Private Const FRM_TEXTLINEMAX% = 100                        ' ÉeÉLÉXÉgÉtÉ@ÉCÉãç≈ëÂçsêî
+Private Const FRM_PARMLINEMAX% = 15
+'
+' ÉpÉXÉèÅ[Éhä÷åWÇÃèàóù
+Private Const DEFP_MY_PWFUNCNO              As Integer = 261    ' ï“èW
+'
+Private Const DEFP_DISP_DATETIME            As Boolean = False  ' Date/Time True:ï\é¶/Fasle:îÒï\é¶
+
+Private Const GRID_VALINPUTLEN          As Integer = 7                          ' 7åÖ ì¸óÕâ¬î\åÖêî
+Private Const GRID_SETVALCOL            As Integer = 6                          ' ê›íËíl
+Private strOriginal                         As String 'billy 0215
+'================================================================
+'   enumêÈåæ
+'================================================================
+Private Enum enumTeachingGridCol    ' ∏ﬁÿØƒﬁóÒ à íueNum
+    etg_lngSetAdr = 0               ' ê›íËílPLCÉAÉhÉåÉX
+    etg_intNum                      ' NO
+    etg_strName                     ' NameText
+    etg_strFunction                 ' FunctionText
+    etg_strOther                    ' OtherText
+    etg_strUnit                     ' UnitText
+    etg_strSetVal                   ' ê›íËíl
+    etg_strMinVal                   ' MINíl
+    etg_strMaxVal                   ' MAXíl
+    etg_EditAtt                     ' SETílï“èWëÆê´
+    etg_intDigit                    ' è¨êîì_à»â∫åÖêî
+    etg_HexFlag                     ' BCD/HEXëÆê´
+    etg_ShowAtt                     ' ï\é¶ëÆê´
+    etg_intItemNo                   ' ItemNo
+    etg_FileNo                      ' Ãß≤Ÿî‘çÜ
+    etg_Pos                         ' ŒﬂºﬁºÆ›î‘çÜ
+    etg_BackSetVal                  ' ó†ê›íËíl
+    etg_EndPos                      '
+End Enum
+'   GridçÄñ⁄í∑ê›íË
+Private Const GRID_SETPC_LEN        As Integer = 8
+Private Const GRID_NO_LEN           As Integer = 4
+Private Const GRID_NAMETEXT_LEN     As Integer = 16
+Private Const GRID_FUNCTIONTEXT_LEN As Integer = 15
+Private Const GRID_OTHERTEXT_LEN    As Integer = 40
+Private Const GRID_UNITTEXT_LEN     As Integer = 20
+
+Private Const GRID_SET_LEN          As Integer = 8
+Private Const GRID_MIN_LEN          As Integer = 8
+Private Const GRID_MAX_LEN          As Integer = 8
+Private Const GRID_SETATT_LEN       As Integer = 4
+Private Const GRID_DIGIT_LEN        As Integer = 4
+Private Const GRID_HEX_LEN          As Integer = 4
+Private Const GRID_SHOWATT_LEN      As Integer = 4
+Private Const GRID_ITEMNO_LEN       As Integer = 4
+Private Const GRID_VALUE_LEN        As Integer = 10
+
+Private Enum enumCommandNo                              ' ÉRÉ}ÉìÉhÉ{É^Éì
+    eSeparator1 = 1
+    eExit
+    eSeparator2
+    eEdit
+    eSave
+    eCancel
+    eSeparator3
+    eSend
+    eCopy
+    ePaste
+    eDel
+    eSeparator4
+    eCSV
+    eLoad
+    eSeparator5
+    eRemove
+End Enum
+
+Private Enum enumGridCol
+    eGridNo = 0
+    eGridParamID
+    eGridEquipment
+End Enum
+
+Private Enum enumDlgFuncNum ' ämîF¿ﬁ≤±€∏ﬁÇÃã@î\óÒãìíl
+    edfn_Void = 0           ' ñ≥å¯íl
+    edfn_Save               ' Saveã@î\
+    edfn_Delete             ' Deleteã@î\
+End Enum
+
+'================================================================
+'   ç\ë¢ëÃêÈåæ
+'================================================================
+
+'================================================================
+'   ïœêîêÈåæ
+'================================================================
+Private m_hPassIn                   As Integer
+Private m_intAuthState              As Integer          ' îFèÿèÛë‘Åi0:Ç‹Çæ 1:îFèÿíÜ 2:îFèÿçœÇ›)
+Private WithEvents m_frmPassIn      As frmPasswordInput ' ÉpÉXÉèÅ[Éhì¸óÕÉtÉHÅ[ÉÄÇ÷ÇÃéQè∆
+Attribute m_frmPassIn.VB_VarHelpID = -1
+
+Private m_blnNoScroll       As Boolean
+Private m_blnEditMode       As Boolean                  ' Edit Mode :True = Edit Mode
+Private blnFormActivateFlag As Boolean                  ' ÉtÉHÅ[ÉÄóLå¯èÛë‘ (True : ÉtÉHÅ[ÉÄóLå¯ False : ÉtÉHÅ[ÉÄñ≥å¯)
+Private m_lngCopyParam      As Long                     ' ∫Àﬂ∞óp⁄ºÀﬂî‘çÜ(å^ïœçX)
+Private m_lngCurParType     As Long                     '  ﬂ◊“∞¿éÌï 
+Private m_lngCurParRowPos   As Long                     '  ﬂ◊“∞¿çsî‘çÜ
+Private m_typParamData      As ParamDataType
+
+Private WithEvents m_frmCSVSelect       As frmCSVSelect
+Attribute m_frmCSVSelect.VB_VarHelpID = -1
+Private m_intCSV_Flag                   As Integer
+
+' KeyBoardä÷åW
+Private m_lngKeyBoard_Row       As Long
+Private m_lngKeyBoard_TopRow    As Long
+Private m_clsEditItem           As New StringListClass
+Private m_blnCopy               As Boolean
+' Ins. 2015/10/08 by Y.Tanabe ***>
+Private m_blnInput              As Boolean
+' <***
+
+Private WithEvents m_frmMsgDialog   As frmMsgDialog     ' ämîF¿ﬁ≤±€∏ﬁ
+Attribute m_frmMsgDialog.VB_VarHelpID = -1
+Private m_enmFuncNum                As enumDlgFuncNum   ' ämîF¿ﬁ≤±€∏ﬁÇÃã@î\î‘çÜ
+'-----------------------------------------------------------------------
+
+' ---------------------------------------------------------------------------
+' ä÷êîñºÅFCmbParamTop_Click
+' ã@  î\ÅFCmbParamTop∏ÿØ∏éû≤Õﬁ›ƒ(äYìñ ﬂ◊“∞¿ÇÃï\é¶)
+' à¯  êîÅFñ≥Çµ
+' ---------------------------------------------------------------------------
+Private Sub CmbParamTop_Click()
+
+    Dim intSel              As Integer
+    Dim strLog              As String
+    '
+    Call Err.Clear
+    On Error GoTo ErrExit
+    
+    strLog$ = "CmbParameterTop_Click"
+    intSel% = CmbParamTop.ListIndex
+    
+'rep. 2014/07/14 K.Kimura èCê≥ --->
+'    m_typParamData = g_typParamData(gridParamOffLine(0).Row&)
+    ' Rep. 2015/10/08 by Y.Tanabe ***>
+    'If m_blnCopy = False Then
+    If (Not m_blnCopy) And (Not m_blnInput) And (Not m_blnEditMode) Then
+    ' <***
+        m_typParamData = g_typParamData(gridParamOffLine(0).Row&)
+    End If
+'<--- rep. 2014/07/14 K.Kimura èCê≥
+
+    
+    If CmbParamType.ListIndex% = 0 Then
+        ' ÉeÉBÅ[É`ÉìÉOÉpÉâÉÅÅ[É^ï\é¶
+        If intSel% <= g_typParamListIndex.typTeachingIndex.intFileMaxCount% Then
+            '
+            With gridParamOffLine(1)
+                .ColHidden(enumTeachingGridCol.etg_lngSetAdr) = True
+                .ColHidden(enumTeachingGridCol.etg_strName) = False
+                .ColHidden(enumTeachingGridCol.etg_strFunction) = True
+                .ColHidden(enumTeachingGridCol.etg_strMinVal) = True
+                .ColHidden(enumTeachingGridCol.etg_strMaxVal) = True
+                .ColHidden(enumTeachingGridCol.etg_EditAtt) = True
+                .ColHidden(enumTeachingGridCol.etg_intDigit) = True
+                .ColHidden(enumTeachingGridCol.etg_HexFlag) = True
+                .ColHidden(enumTeachingGridCol.etg_ShowAtt) = True
+                .ColHidden(enumTeachingGridCol.etg_intItemNo) = True
+                .ColHidden(enumTeachingGridCol.etg_FileNo) = True
+                .ColHidden(enumTeachingGridCol.etg_Pos) = True
+                .ColHidden(enumTeachingGridCol.etg_BackSetVal) = True
+            End With
+            '
+            Call TeachingDisp(gridParamOffLine(1), intSel%)
+            
+            Call frmParamEdit.ParameterDataRefresh
+        
+        End If
+    ElseIf CmbParamType.ListIndex% = 1 Then
+        ' ÉÇÅ[ÉhÉpÉâÉÅÅ[É^ï\é¶
+        If intSel% <= g_typParamListIndex.typParameterIndex.intFileMaxCount% Then
+            With gridParamOffLine(1)
+                .ColHidden(enumTeachingGridCol.etg_lngSetAdr) = True
+                .ColHidden(enumTeachingGridCol.etg_strName) = False
+                .ColHidden(enumTeachingGridCol.etg_strFunction) = True
+                .ColHidden(enumTeachingGridCol.etg_strMinVal) = True
+                .ColHidden(enumTeachingGridCol.etg_strMaxVal) = True
+                .ColHidden(enumTeachingGridCol.etg_EditAtt) = True
+                .ColHidden(enumTeachingGridCol.etg_intDigit) = True
+                .ColHidden(enumTeachingGridCol.etg_HexFlag) = True
+                .ColHidden(enumTeachingGridCol.etg_ShowAtt) = True
+                .ColHidden(enumTeachingGridCol.etg_intItemNo) = True
+                .ColHidden(enumTeachingGridCol.etg_FileNo) = True
+                .ColHidden(enumTeachingGridCol.etg_Pos) = True
+                .ColHidden(enumTeachingGridCol.etg_BackSetVal) = True
+            End With
+            '
+            Call ParameterDisp(gridParamOffLine(1), intSel%)
+            
+            Call frmParamEdit.ParameterDataRefresh
+
+        End If
+    Else
+        ' É^ÉCÉ}Å[ï\é¶
+        If intSel% <= g_typParamListIndex.typTimerIndex.intFileMaxCount% Then
+            With gridParamOffLine(1)
+                .ColHidden(enumTeachingGridCol.etg_lngSetAdr) = True
+                .ColHidden(enumTeachingGridCol.etg_strName) = True
+                .ColHidden(enumTeachingGridCol.etg_strFunction) = True
+                .ColHidden(enumTeachingGridCol.etg_strMinVal) = True
+                .ColHidden(enumTeachingGridCol.etg_strMaxVal) = True
+                .ColHidden(enumTeachingGridCol.etg_EditAtt) = True
+                .ColHidden(enumTeachingGridCol.etg_intDigit) = True
+                .ColHidden(enumTeachingGridCol.etg_HexFlag) = True
+                .ColHidden(enumTeachingGridCol.etg_ShowAtt) = True
+                .ColHidden(enumTeachingGridCol.etg_intItemNo) = True
+                .ColHidden(enumTeachingGridCol.etg_FileNo) = True
+                .ColHidden(enumTeachingGridCol.etg_Pos) = True
+                .ColHidden(enumTeachingGridCol.etg_BackSetVal) = True
+            End With
+            '
+            Call TimerDisp(gridParamOffLine(1), intSel%)
+            
+            Call frmParamEdit.ParameterDataRefresh
+            
+        End If
+    End If
+    '
+    Call subChangeScrollbar(1)
+
+ExitSub:
+    On Error GoTo 0
+Exit Sub
+ErrExit:
+    Call zsubErrLog(strLog$, Err.Number&, Err.Source$, Err.Description$)
+    GoTo ExitSub
+End Sub
+
+' ---------------------------------------------------------------------------
+' ä÷êîñºÅFCmbParamType_Click
+' ã@  î\ÅFCmbParamType∏ÿØ∏éû≤Õﬁ›ƒ( ﬂ◊“∞¿IDÇÃ√ﬁ∞¿àÍéÆÇéÊìæÇ∑ÇÈ)
+' à¯  êîÅFñ≥Çµ
+' ---------------------------------------------------------------------------
+Private Sub CmbParamType_Click()
+    
+    Dim intSel      As Integer
+    Dim lngSetRows  As Long
+    Dim strLog      As String
+    
+    Call Err.Clear
+    On Error GoTo ErrExit
+    
+    strLog$ = "CmbParameterType_Click"
+    intSel% = CmbParamType.ListIndex
+    
+    ' Ins. 2015/10/08 by Y.Tanabe ***>
+    If m_blnInput Then
+        Call subSetGridEditData(m_lngCurParType, CmbParamType.ListIndex)
+    End If
+    ' <***
+    
+    ' ÉRÉìÉ{ÉAÉCÉeÉÄÉZÉbÉg
+    Call fncGetTextFileData(intSel%)
+    
+    CmbParamTop.ListIndex = 0
+    
+ExitSub:
+
+    On Error GoTo 0
+Exit Sub
+SetGridRows:
+    gridParamOffLine(0).Rows& = lngSetRows&
+Return
+ErrExit:
+    Call zsubErrLog(strLog$, Err.Number&, Err.Source$, Err.Description$)
+    GoTo ExitSub
+End Sub
+
+Private Sub Form_Activate()
+    
+    ' ïœêîêÈåæ
+    '
+    If Not blnFormActivateFlag Then
+        '
+        ' ÉtÉHÅ[ÉÄÇàÍî‘éËëOÇ…èoÇ∑
+        Call TopSetWindow(Me)
+
+        blnFormActivateFlag = True                                          ' ÉtÉHÅ[ÉÄÉAÉNÉeÉBÉuÉtÉâÉOOn
+
+    End If
+
+End Sub
+
+' ---------------------------------------------------------------------------
+' ä÷êîñºÅFForm_Load
+' ã@  î\ÅFFormì«çûéû≤Õﬁ›ƒ(èâä˙ê›íË)
+' à¯  êîÅFñ≥Çµ
+' statusÅFçÏã∆íÜ
+' ---------------------------------------------------------------------------
+Private Sub Form_Load()
+
+    Dim intCounter          As Integer
+    Dim lngAns              As Long
+    Dim lngParNum           As Long
+    Dim lngHandle           As Long
+    Dim lngListCount        As Long
+    Dim strLog              As String
+    Dim strModel            As String
+    
+    Call Err.Clear
+    On Error GoTo ErrExit
+    '
+    strLog$ = "Form_Load"
+    
+    Set m_frmCSVSelect = New frmCSVSelect
+    Set m_frmMsgDialog = New frmMsgDialog
+
+    'èÛë‘ÇÃÉäÉZÉbÉg
+    m_blnEditMode = False
+    m_blnCopy = False
+    ' Ins. 2015/10/08 by Y.Tanabe ***>
+    m_blnInput = False
+    m_lngCurParType = -1
+    ' <***
+
+    ' Ã´∞—ÇÃèâä˙âª
+    lngAns& = zfunInitForm&
+    '
+    ' ÉRÉìÉ{ÉAÉCÉeÉÄÉZÉbÉg
+    ' ALL NAMEÉRÉìÉ{É{ÉbÉNÉXêÊì™ï\é¶èàóù
+    Me.CmbParamTop.Clear
+    Me.CmbParamTop.AddItem "ALL NAME"
+    
+    For intCounter% = 1 To g_typParamListIndex.typTeachingIndex.intFileMaxCount%
+        If (Len(Trim$(g_typParamListIndex.typTeachingIndex.strFileNames$(intCounter%))) > 0) And (Trim$(g_typParamListIndex.typTeachingIndex.strAreaType$(intCounter%)) <> "") Then
+            Me.CmbParamTop.AddItem Left$(Trim$(g_typParamListIndex.typTeachingIndex.strAreaType$(intCounter%)) & Space$(20), 20)
+        End If
+    Next intCounter%
+    '
+    Me.CmbParamTop.ListIndex% = 0
+    ' Ins. 2015/09/07 by Y.Tanabe ***> Ω∏€∞Ÿ ﬁ∞Çï\é¶ÇµÇ»Ç¢ÇÊÇ§Ç…ïœçX
+    lngHandle& = Me.CmbParamTop.hWnd
+    lngListCount& = Me.CmbParamTop.ListCount
+    If lngListCount& > 0 Then
+        Call SetComboListDispRows(lngHandle&, lngListCount&)
+    End If
+    ' <***
+    
+    '
+    Me.CmbParamType.Clear
+    Me.CmbParamType.AddItem "TeachingParameter"
+    Me.CmbParamType.AddItem "ModeParameter"
+    Me.CmbParamType.AddItem "TimerParameter"
+    Me.CmbParamType.ListIndex% = 0
+    
+    strModel$ = g_typSystemParam.typEquipment.strEquipmentModel$
+    Select Case strModel$
+        Case "8101"
+            Me.InchPanel(0).Caption = "6 Inch"
+            Me.InchPanel(1).Caption = "8 Inch"
+        Case "12102"
+            ' Ins. 2015/10/01 by Y.Tanabe ***>
+            If g_typSystemParam.typRecipe.intRecipeTypeCount = 1 Then
+                Me.InchPanel(0).Caption = "12 Inch"
+                Me.InchPanel(1).Visible = False
+                Me.InchPanel(0).Left = 550
+                Me.InchPanel(0).Width = 2200
+            Else
+            ' <***
+                Me.InchPanel(0).Caption = "8 Inch"
+                Me.InchPanel(1).Caption = "12 Inch"
+            ' Ins. 2015/10/01 by Y.Tanabe ***>
+            End If
+            ' <***
+        Case Else
+            Me.InchPanel(0).Caption = "6 Inch"
+            Me.InchPanel(1).Caption = "8 Inch"
+    End Select
+        
+    Me.InchPanel(0).BackColor = RGB(128, 255, 255)
+    Me.InchPanel(1).BackColor = RGB(128, 255, 0)
+    
+    If g_intParamNo% = 0 Then
+        g_intParamNo% = 1
+    End If
+    
+    lngParNum& = g_intParamNo%
+    gridParamOffLine(0).Row& = lngParNum&
+    gridParamOffLine(0).TopRow& = lngParNum&
+    m_typParamData = g_typParamData(lngParNum&)
+    '
+    ' ÉpÉâÉÅÅ[É^IDï\é¶
+    '
+    Call ParameterIDDisp(gridParamOffLine(0))
+    Call TeachingDisp(gridParamOffLine(1), 0)
+    Call frmParamEdit.ParameterDataRefresh
+    Call P_ScrollbarModule.subInitPos(gridParamOffLine(0), _
+                                      cmdScroll0(0), cmdScroll1(0), _
+                                      cmdPage0(0), cmdPage1(0), _
+                                      cmdTip0(0), cmdTip1(0), _
+                                      0, -10 _
+                                     )
+    Call subChangeScrollbar(0)
+    Call P_ScrollbarModule.subInitPos(gridParamOffLine(1), _
+                                      cmdScroll0(1), cmdScroll1(1), _
+                                      cmdPage0(1), cmdPage1(1), _
+                                      cmdTip0(1), cmdTip1(1), _
+                                      0, -10 _
+                                     )
+    Call subChangeScrollbar(1)
+
+    Call CenterMovetoForm(Me)
+
+    timDataRefresh.Interval = DEFP_INTERVAL%
+    timDataRefresh.Enabled = True
+
+    ' îFèÿÇ‹Çæ
+    m_intAuthState = AUTH_NONE
+
+ExitSub:
+    On Error GoTo 0
+Exit Sub
+ErrExit:
+    Call zsubErrLog(strLog$, Err.Number&, Err.Source$, Err.Description$)
+    Call Err.Clear
+    Resume Next
+
+End Sub
+'-----------------------------------------------------------------------
+
+' ---------------------------------------------------------------------------
+' ä÷êîñºÅFzfunInitForm
+' ã@  î\ÅFÃ´∞—∫›ƒ€∞ŸÇèâä˙âªÇµÇ‹Ç∑
+' à¯  êîÅFñ≥Çµ
+' ñﬂÇËílÅFLong : ê¨å˜éû:0, é∏îséû:n
+' statusÅFçÏã∆íÜ
+' ---------------------------------------------------------------------------
+Private Function zfunInitForm() As Long
+    
+    Dim lngRet      As Long
+    
+    lngRet& = -1
+    '
+    Me.Caption$ = FUNCTION_NAME_E$
+    Me.lblParamID.Caption = "ParameterID"
+    Call zsubSetToolBar
+    
+    ' ÉO?ÉbÉhÉXÉ^ÉC?ê›íË
+    Call subIniGridStyle(0, gridParamOffLine(0))
+    Call subIniGridStyle(1, gridParamOffLine(1))
+    
+    ' ÉcÅ[?ÉoÅ[ÇÃÉ{É^??ÇË?Çƒ
+    If SYS_TOUCH_PANEL_ENABLED Then
+        Call subChangeVisibleMenu(False)
+    End If
+    
+    lngRet& = 0
+
+End Function
+
+' ---------------------------------------------------------------------------
+' ä÷êîñºÅFzsubSetToolBar
+' ã@  î\ÅF¬∞Ÿ ﬁ∞Çèâä˙âªÇµÇ‹Ç∑
+' à¯  êîÅFñ≥Çµ
+' statusÅF¡™Ø∏çœ
+' ---------------------------------------------------------------------------
+Private Sub zsubSetToolBar()
+    
+    Dim lngArrayIndex()     As Long
+    Dim strArrayTag()       As String
+
+    ReDim lngArrayIndex&(15)
+    ReDim strArrayTag$(15)
+
+    lngArrayIndex&(0) = eTBR_Separator
+    lngArrayIndex&(1) = eTBR_ExitSub
+    lngArrayIndex&(2) = eTBR_Separator
+    lngArrayIndex&(3) = eTBR_Edit
+    lngArrayIndex&(4) = eTBR_Save
+    lngArrayIndex&(5) = eTBR_Cancel
+    lngArrayIndex&(6) = eTBR_Separator
+    lngArrayIndex&(7) = eTBR_Send
+    lngArrayIndex&(8) = eTBR_Copy
+    lngArrayIndex&(9) = eTBR_Paste
+    lngArrayIndex&(10) = eTBR_Del
+    lngArrayIndex&(11) = eTBR_Separator
+    lngArrayIndex&(12) = eTBR_CSV
+    lngArrayIndex&(13) = eTBR_Load
+    lngArrayIndex&(14) = eTBR_Separator
+    lngArrayIndex&(15) = eTBR_Remove
+
+    ' ÉcÅ[ÉãÉoÅ[èâä˙âª
+    Call subToolbarSet(Me.ilsMenu, Me.tlbMenu, lngArrayIndex&, strArrayTag$)
+    Call subEnableChange(0)
+    
+End Sub
+
+
+' ---------------------------------------------------------------------------
+' ä÷êîñºÅFsubChangeVisibleMenu
+' ã@  î\ÅFÉÅÉjÉÖÅ[ÇÃï\é¶êÿë÷
+' à¯  êîÅFñ≥Çµ
+' statusÅF¡™Ø∏çœ
+' ---------------------------------------------------------------------------
+Private Sub subChangeVisibleMenu(ByVal blnVisible As Boolean)
+
+    ' ÉÅÉjÉÖÅ[ÉoÅ[ÇÃï\é¶ê›íË
+    mnuEdit.Visible = blnVisible
+    mnuOutput.Visible = blnVisible
+    mnuInput.Visible = blnVisible
+    mnuCancel.Visible = blnVisible
+
+    ' ÉtÉHÅ[ÉÄÇÃçÇÇ≥ê›íË
+    If Not blnVisible Then
+        Me.Height! = Me.Height! - 285
+    Else
+        Me.Height! = Me.Height! + 285
+    End If
+
+End Sub
+' ------------------------------------------------------------------------
+
+' ---------------------------------------------------------------------------
+' ä÷êîñºÅFForm_QueryUnload
+' ã@  î\ÅFFormèIóπëO≤Õﬁ›ƒ(èIóπèàóù)
+' à¯  êîÅFñ≥Çµ
+' ---------------------------------------------------------------------------
+Private Sub Form_QueryUnload(Cancel As Integer, UnloadMode As Integer)
+
+    timDataRefresh.Enabled = False
+    Set m_frmCSVSelect = Nothing
+    Set m_frmMsgDialog = Nothing
+
+End Sub
+'-----------------------------------------------------------------------
+
+' ---------------------------------------------------------------------------
+' ä÷êîñºÅFParameterIDDisp
+' ã@  î\ÅFÉpÉâÉÅÅ[É^IDï\é¶
+' à¯  êîÅFVSFlexGrid : ëŒè€∏ﬁÿØƒﬁ
+' ---------------------------------------------------------------------------
+Private Sub ParameterIDDisp(ByRef gridRecipe As VSFlexGrid)
+
+    Dim intIp1      As Integer
+    Dim intMax      As Integer
+    Dim lngBackClr  As Long
+    Dim strLog      As String
+    Dim strLogDesc  As String
+    '
+    Call Err.Clear
+    On Error GoTo ErrExit
+    '
+    strLog$ = "ParameterIDDisp"
+    intMax% = DEFP_PARAM_MAX
+    
+    For intIp1% = 1 To intMax%
+        ' ÉpÉâÉÅÅ[É^ñºÇ∏ﬁÿØƒﬁÇ…æØƒ
+        gridRecipe.Cell(flexcpText&, intIp1%, 1) = g_typParamData(intIp1%).strParamID$
+        If g_typParamData(intIp1%).intModeFrag% = 1 Then
+            lngBackClr& = RGB(128, 255, 255)
+        ElseIf g_typParamData(intIp1%).intModeFrag% = 2 Then
+            lngBackClr& = RGB(128, 255, 0)
+        Else
+            lngBackClr& = gridRecipe.GridColor&
+        End If
+        If gridRecipe.Cell(flexcpBackColor&, intIp1%, 0) <> lngBackClr& Then
+            ' îwåiêFÇÃïœçXÇ™ïKóv
+            gridRecipe.Cell(flexcpBackColor&, intIp1%, 0) = lngBackClr&
+        End If
+    Next intIp1%
+        
+ExitSub:
+    On Error GoTo 0
+Exit Sub
+ErrExit:
+    Call zsubErrLog(strLog$, Err.Number&, Err.Source$, Err.Description$)
+GoTo ExitSub
+'
+End Sub
+'----------------------------------------------------------------------------
+
+' ---------------------------------------------------------------------------
+' ä÷êîñºÅFfncGetTextFileData
+' ã@  î\ÅFINIÃß≤ŸÇ©ÇÁÉeÉLÉXÉgÉfÅ[É^Çì«Ç›çûÇﬁ
+' à¯  êîÅFÇ»Çµ
+' Å@  Å@ÅFInteger    : åãâ 
+' ---------------------------------------------------------------------------
+Private Function fncGetTextFileData(intItem As Integer) As Integer
+    '
+    ' ïœêîêÈåæ
+    Dim intCounter          As Integer
+
+    ' ALL NAMEÉRÉìÉ{É{ÉbÉNÉXêÊì™ï\é¶èàóù
+    Me.CmbParamTop.Clear
+    Me.CmbParamTop.AddItem "ALL NAME"
+    If intItem% = 0 Then
+        ' ÉeÉBÅ[É`ÉìÉO
+        For intCounter% = 1 To g_typParamListIndex.typTeachingIndex.intFileMaxCount%
+            If (Len(Trim$(g_typParamListIndex.typTeachingIndex.strFileNames$(intCounter%))) > 0) And (Trim$(g_typParamListIndex.typTeachingIndex.strAreaType$(intCounter%)) <> "") Then
+                Me.CmbParamTop.AddItem Left$(Trim$(g_typParamListIndex.typTeachingIndex.strAreaType$(intCounter%)) & Space$(20), 20)
+            End If
+        Next intCounter%
+    ElseIf intItem% = 1 Then
+        ' ÉpÉâÉÅÅ[É^
+        For intCounter% = 1 To g_typParamListIndex.typParameterIndex.intFileMaxCount%
+            If (Len(Trim$(g_typParamListIndex.typParameterIndex.strFileNames$(intCounter%))) > 0) And (Trim$(g_typParamListIndex.typParameterIndex.strAreaType$(intCounter%)) <> "") Then
+                Me.CmbParamTop.AddItem Left$(Trim$(g_typParamListIndex.typParameterIndex.strAreaType$(intCounter%)) & Space$(20), 20)
+            End If
+        Next intCounter%
+    Else
+        ' É^ÉCÉ}Å[
+        
+    End If
+
+End Function
+' ------------------------------------------------------------------------
+
+' ---------------------------------------------------------------------------
+' ä÷êîñºÅFTeachingDisp
+' ã@  î\ÅFÉeÉBÅ[É`ÉìÉOï\é¶
+' à¯  êîÅFVSFlexGrid : ëŒè€∏ﬁÿØƒﬁ
+' Å@  Å@ÅFInteger    : Ãß≤Ÿî‘çÜ
+' ---------------------------------------------------------------------------
+Private Sub TeachingDisp(ByRef gridParameter As VSFlexGrid, ByVal intFileNo As Integer)
+
+    Dim intIp1          As Integer
+    Dim intCount        As Integer
+    Dim intMin          As Integer
+    Dim intMax          As Integer
+    Dim intCount1       As Integer
+    Dim lngCount        As Long
+    Dim lngParamNum     As Long
+    Dim strDate         As String
+    Dim strTime         As String
+    Dim strValue        As String
+    Dim strLog          As String
+    Dim strParamNo      As String
+    Dim pLine           As New StringListClass
+    
+    Call Err.Clear
+    On Error GoTo ErrExit
+    '
+    strLog$ = "Teaching"
+
+    intCount% = 0
+    gridParameter.Rows = intCount% + 1
+    '
+    ' ç≈ëÂ,ç≈è¨ílÇéÊìæ
+    Call pLine.Clear
+    
+    If intFileNo% = 0 Then
+        intMin% = 1
+        intMax% = g_typParamListIndex.typTeachingIndex.intFileMaxCount%
+    Else
+        intMin% = intFileNo%
+        intMax% = intFileNo%
+    End If
+    '
+    strParamNo$ = Right$(String$(3, "0") & CStr(gridParamOffLine(0).Row&), 3)
+    lngParamNum& = CLng(strParamNo$)
+    '
+    For intCount1% = intMin% To intMax%
+        For intIp1% = 1 To FRM_TEXTLINEMAX%
+            If g_typParamListText.typTeachingText(intCount1%, intIp1%).strNo$ = "" Then
+                Exit For
+            End If
+            If g_typParamListText.typTeachingText(intCount1%, intIp1%).strAt$ <> "@" Then
+                With g_typParamListText.typTeachingText(intCount1%, intIp1%)
+                    intCount% = intCount% + 1
+                    ' ∏ﬁÿØƒﬁçsÇÃèÄîı
+                    gridParameter.Rows = intCount% + 1
+                    ' çsÇÃê›íË
+                    gridParameter.Cell(flexcpAlignment&, intCount%, enumTeachingGridCol.etg_intNum) = flexAlignRightCenter
+                    gridParameter.Cell(flexcpAlignment&, intCount%, enumTeachingGridCol.etg_strName) = flexAlignLeftCenter
+                    lngCount& = .intSetUAddr% - .intSetLAddr%
+                    gridParameter.Cell(flexcpAlignment&, intCount%, enumTeachingGridCol.etg_strFunction) = flexAlignLeftCenter
+                    gridParameter.Cell(flexcpAlignment&, intCount%, enumTeachingGridCol.etg_strOther) = flexAlignLeftCenter
+                    ' ílÇÃæØƒ
+                    gridParameter.TextMatrix(intCount%, enumTeachingGridCol.etg_intNum) = .strNo$
+                        gridParameter.Cell(flexcpText&, intCount%, enumTeachingGridCol.etg_strName) = .strNameTextE$
+                        gridParameter.Cell(flexcpText&, intCount%, enumTeachingGridCol.etg_strFunction) = .strFunctionTextE$
+                        gridParameter.Cell(flexcpText&, intCount%, enumTeachingGridCol.etg_strOther) = .strOtherTextE$
+                    
+                    gridParameter.Cell(flexcpText&, intCount%, enumTeachingGridCol.etg_strUnit) = .strRange$
+    
+                    ' çÄñ⁄í«â¡
+                    strValue$ = m_typParamData.strTeachingData(intCount1%, intIp1%)
+                    gridParameter.Cell(flexcpText&, intCount%, enumTeachingGridCol.etg_strSetVal) = strValue$
+                    gridParameter.Cell(flexcpText&, intCount%, enumTeachingGridCol.etg_FileNo) = intCount1%
+                    gridParameter.Cell(flexcpText&, intCount%, enumTeachingGridCol.etg_Pos) = intIp1%
+                    ' çsÇÃçÇÇ≥í≤êÆ
+                    gridParameter.RowHeight&(intCount%) = gridParameter.RowHeight&(intCount%) * 2
+                End With
+            End If
+        Next intIp1%
+    Next intCount1%
+        
+    ' êÊì™à íuÇÃé©ìÆëIë
+    gridParameter.Row& = 1
+
+ExitSub:
+    On Error GoTo 0
+Exit Sub
+ErrExit:
+    Call zsubErrLog(strLog$, Err.Number&, Err.Source$, Err.Description$)
+    GoTo ExitSub
+End Sub
+'----------------------------------------------------------------------------
+
+' ---------------------------------------------------------------------------
+' ä÷êîñºÅFParameterDisp
+' ã@  î\ÅFÉpÉâÉÅÅ[É^ï\é¶
+' à¯  êîÅFVSFlexGrid : ëŒè€∏ﬁÿØƒﬁ
+' Å@  Å@ÅFInteger    : Ãß≤Ÿî‘çÜ
+' ---------------------------------------------------------------------------
+Private Sub ParameterDisp(ByRef gridParameter As VSFlexGrid, _
+                          ByVal intFileNo As Integer)
+
+    Dim intIp1          As Integer
+    Dim intCount        As Integer
+    Dim intMin          As Integer
+    Dim intMax          As Integer
+    Dim intCount1       As Integer
+    Dim lngCount        As Long
+    Dim lngParamNum     As Long
+    Dim strValue        As String
+    Dim strLog          As String
+    Dim strParamNo      As String
+    Dim pLine           As New StringListClass
+        
+    Call Err.Clear
+    On Error GoTo ErrExit
+    '
+    strLog$ = "ParameterDisp"
+
+    intCount% = 0
+    gridParameter.Rows = intCount% + 1
+    '
+    ' ç≈ëÂ,ç≈è¨ílÇéÊìæ
+    Call pLine.Clear
+    
+    If intFileNo% = 0 Then
+        intMin% = 1
+        intMax% = g_typParamListIndex.typParameterIndex.intFileMaxCount%
+    Else
+        intMin% = intFileNo%
+        intMax% = intFileNo%
+    End If
+
+    '
+    strParamNo$ = Right$(String$(3, "0") & CStr(gridParamOffLine(0).Row&), 3)
+    lngParamNum& = CLng(strParamNo$)
+
+    '
+    For intCount1% = intMin% To intMax%
+        For intIp1% = 1 To FRM_TEXTLINEMAX%
+
+            If g_typParamListText.typParameterText(intCount1%, intIp1%).strNo$ = "" Then
+                Exit For
+            End If
+
+            If g_typParamListText.typParameterText(intCount1%, intIp1%).strAt$ <> "@" Then
+
+                With g_typParamListText.typParameterText(intCount1%, intIp1%)
+                    intCount% = intCount% + 1
+                    ' ∏ﬁÿØƒﬁçsÇÃ?îı
+                    gridParameter.Rows = intCount% + 1
+                    ' çsÇÃê›íË
+                    gridParameter.Cell(flexcpAlignment&, intCount%, enumTeachingGridCol.etg_intNum) = flexAlignRightCenter
+                    gridParameter.Cell(flexcpAlignment&, intCount%, enumTeachingGridCol.etg_strName) = flexAlignLeftCenter
+                    lngCount& = .intSetUAddr% - .intSetLAddr%
+                    gridParameter.Cell(flexcpAlignment&, intCount%, enumTeachingGridCol.etg_strFunction) = flexAlignLeftCenter
+                    gridParameter.Cell(flexcpAlignment&, intCount%, enumTeachingGridCol.etg_strOther) = flexAlignLeftCenter
+                    ' ílÇÃæØ?
+                    gridParameter.TextMatrix(intCount%, enumTeachingGridCol.etg_intNum) = .strNo$
+                    gridParameter.Cell(flexcpText&, intCount%, enumTeachingGridCol.etg_strName) = .strNameTextE$
+                    gridParameter.Cell(flexcpText&, intCount%, enumTeachingGridCol.etg_strOther) = .strOtherTextE$
+                    
+                    gridParameter.Cell(flexcpText&, intCount%, enumTeachingGridCol.etg_strUnit) = .strRange$
+    
+                    ' ?ñ⁄í«â¡(ê›íËílÇÃì«èoÇµ)
+                    strValue$ = m_typParamData.strModeData(intCount1%, intIp1%)
+                    gridParameter.Cell(flexcpText&, intCount%, enumTeachingGridCol.etg_strSetVal) = strValue$
+                    gridParameter.Cell(flexcpText&, intCount%, enumTeachingGridCol.etg_FileNo) = intCount1%
+                    gridParameter.Cell(flexcpText&, intCount%, enumTeachingGridCol.etg_Pos) = intIp1%
+                    ' çsÇÃ?Ç≥í≤êÆ
+                    gridParameter.RowHeight&(intCount%) = gridParameter.RowHeight&(intCount%) * 2
+                End With
+
+            End If
+
+        Next intIp1%
+    Next intCount1%
+
+    '
+    ' êÊì™à íuÇÃé©ìÆëIë
+    gridParameter.Row& = 1
+        
+ExitSub:
+    On Error GoTo 0
+    Exit Sub
+ErrExit:
+    Call zsubErrLog(strLog$, Err.Number&, Err.Source$, Err.Description$)
+    GoTo ExitSub
+End Sub
+'----------------------------------------------------------------------------
+
+' ---------------------------------------------------------------------------
+' ä÷êîñºÅFTimerDisp
+' ã@  î\ÅFÉ^ÉCÉ}Å[ï\é¶
+' à¯  êîÅFVSFlexGrid : ëŒè€∏ﬁÿØƒﬁ
+' Å@  Å@ÅFInteger    : Ãß≤Ÿî‘çÜ
+' ---------------------------------------------------------------------------
+Private Sub TimerDisp(ByRef gridParameter As VSFlexGrid, _
+                      ByVal intFileNo As Integer)
+
+    Dim intIp1      As Integer
+    Dim intCount    As Integer
+    Dim intMin      As Integer
+    Dim intMax      As Integer
+    Dim intCount1   As Integer
+    Dim lngCount    As Long
+    Dim lngParamNum As Long
+    Dim strValue    As String
+    Dim strLog      As String
+    Dim strParamNo  As String
+    Dim strDate     As String
+    Dim strTime     As String
+    Dim pLine       As New StringListClass
+    
+    Call Err.Clear
+    On Error GoTo ErrExit
+    '
+    strLog$ = "TimerDisp"
+
+    intCount% = 0
+    gridParameter.Rows = intCount% + 1
+    '
+    ' ç≈ëÂ,ç≈è¨ílÇéÊìæ
+    Call pLine.Clear
+    
+    If intFileNo% = 0 Then
+        intMin% = 1
+        intMax% = g_typParamListIndex.typTimerIndex.intFileMaxCount%
+    Else
+        intMin% = intFileNo%
+        intMax% = intFileNo%
+    End If
+
+    '
+    strParamNo$ = Right$(String$(3, "0") & CStr(gridParamOffLine(0).Row&), 3)
+    lngParamNum& = CLng(strParamNo$)
+
+    '
+    For intCount1% = intMin% To intMax%
+        For intIp1% = 1 To FRM_TEXTLINEMAX%
+
+            If g_typParamListText.typTimerText(intCount1%, intIp1%).strNo$ = "" Then
+                Exit For
+            End If
+
+            If g_typParamListText.typTimerText(intCount1%, intIp1%).strAt$ <> "@" Then
+
+                With g_typParamListText.typTimerText(intCount1%, intIp1%)
+                    intCount% = intCount% + 1
+                    ' ∏ﬁÿØƒﬁçsÇÃ?îı
+                    gridParameter.Rows = intCount% + 1
+                    ' çsÇÃê›íË
+                    gridParameter.Cell(flexcpAlignment&, intCount%, enumTeachingGridCol.etg_intNum) = flexAlignRightCenter
+                    gridParameter.Cell(flexcpAlignment&, intCount%, enumTeachingGridCol.etg_strName) = flexAlignLeftCenter
+                    lngCount& = .intSetLAddr%
+                    gridParameter.Cell(flexcpAlignment&, intCount%, enumTeachingGridCol.etg_strFunction) = flexAlignLeftCenter
+                    gridParameter.Cell(flexcpAlignment&, intCount%, enumTeachingGridCol.etg_strOther) = flexAlignLeftCenter
+                    ' ílÇÃæØ?
+                    gridParameter.TextMatrix(intCount%, enumTeachingGridCol.etg_intNum) = .strNo$
+                    gridParameter.Cell(flexcpText&, intCount%, enumTeachingGridCol.etg_strOther) = .strOtherTextE$
+                    gridParameter.Cell(flexcpText&, intCount%, enumTeachingGridCol.etg_strUnit) = .strRange$
+    
+                    ' ?ñ⁄í«â¡(ê›íËílÇÃì«èoÇµ)
+                    strValue$ = m_typParamData.strTimerData(intCount1%, intIp1%)
+                    gridParameter.Cell(flexcpText&, intCount%, enumTeachingGridCol.etg_strSetVal) = strValue$
+                    gridParameter.Cell(flexcpText&, intCount%, enumTeachingGridCol.etg_FileNo) = intCount1%
+                    gridParameter.Cell(flexcpText&, intCount%, enumTeachingGridCol.etg_Pos) = intIp1%
+                    ' çsÇÃ?Ç≥í≤êÆ
+                    gridParameter.RowHeight&(intCount%) = gridParameter.RowHeight&(intCount%) * 2
+                End With
+
+            End If
+
+        Next intIp1%
+    Next intCount1%
+    
+    ' êÊì™à íuÇÃé©ìÆëIë
+    gridParameter.Row& = 1
+
+ExitSub:
+    On Error GoTo 0
+    Exit Sub
+ErrExit:
+    Call zsubErrLog(strLog$, Err.Number&, Err.Source$, Err.Description$)
+    GoTo ExitSub
+End Sub
+'----------------------------------------------------------------------------
+
+' ---------------------------------------------------------------------------
+' ä÷êîñºÅFgridParamOffLine_MouseMove
+' ã@  î\ÅF∏ﬁÿØƒﬁ œ≥Ωà⁄ìÆéûÇÃ≤Õﬁ›ƒ
+' à¯  êîÅFInteger : ∏ﬁÿØƒﬁ≤›√ﬁØ∏Ω
+' Å@  Å@ÅFInteger : Œﬁ¿›
+' Å@  Å@ÅFInteger : ºÃƒ
+' Å@  Å@ÅFSingle  : œ≥ΩXé≤à íu
+' Å@  Å@ÅFSingle  : œ≥ΩYé≤à íu
+' statusÅFêVãKçÏê¨
+' ---------------------------------------------------------------------------
+Private Sub gridParamOffLine_MouseMove(Index As Integer, Button As Integer, _
+                                       Shift As Integer, X As Single, Y As Single)
+    
+    Dim lngRowPos       As Long
+    Dim lngColPos       As Long
+    Dim strCellText     As String
+'
+    Static lngOldRowPos As Long
+    Static lngOldColPos As Long
+    
+    With gridParamOffLine(Index%)
+        If Index% = 1 Then
+            ' É}ÉEÉXÇÃà íuÇï€ë∂ÇµÇ‹Ç∑ÅB
+            lngRowPos& = .MouseRow&
+            lngColPos& = .MouseCol&
+            ' ÉcÅ[ÉãÉ`ÉbÉvÇï\é¶ÇµÇ‹Ç∑ÅB
+            If lngColPos& <> lngOldColPos& Or _
+               lngRowPos& <> lngOldRowPos& Then
+                lngOldRowPos& = lngRowPos&
+                lngOldColPos& = lngColPos&
+                If 0 < lngOldRowPos& And 0 < lngOldColPos& Then
+                    strCellText$ = Trim$(.Cell(flexcpText, lngOldRowPos&, lngOldColPos&))
+                    If .ColWidth(lngOldColPos&) < picSetvalue.TextWidth!(String$(Len(strCellText$), "#")) Then
+                        ' óÒÇ…é˚Ç‹Ç¡ÇƒÇ¢Ç»Ç¢éûÇæÇØ¡ØÃﬂï\é¶
+                        .ToolTipText$ = strCellText$
+                    Else
+                        .ToolTipText$ = ""
+                    End If
+                End If
+            End If
+        End If
+    End With
+
+End Sub
+
+' ÉZÉbÉgÉoÉäÉÖÅ[É^ÉCÉ}Å[
+Private Sub timSetvalue_Timer()
+    '
+    'ñ¢égópÅH
+    '
+End Sub
+' ------------------------------------------------------------------------
+
+' ---------------------------------------------------------------------------
+' ä÷êîñºÅFtlbMenu_ButtonClick
+' ã@  î\ÅF¬∞Ÿ ﬁ∞∏ÿØ∏éû≤Õﬁ›ƒ
+' à¯  êîÅFButton : ëŒè€Œﬁ¿›
+' statusÅF¡™Ø∏çœ
+' ---------------------------------------------------------------------------
+Private Sub tlbMenu_ButtonClick(ByVal Button As MSComctlLib.Button)
+
+    Dim intLevel    As Integer
+    Dim pErr        As RecipeErrInfo
+
+    Select Case Button.Index
+        Case eEdit                                  ' Edit
+            ' ï“èWèàóù
+            Call subEditFunction
+        Case eSave                                  ' Save
+            ' ÉZÅ[Éuèàóù
+            Call zsubDispDialog(enumDlgFuncNum.edfn_Save)
+
+        Case eCancel                                ' Cancel
+            ' ÉLÉÉÉìÉZÉãèàóù
+            Call subCancelFunction
+
+        Case eSend                                  ' Send
+            ' ëóêMèàóù
+            Call subParamSendFunction(gridParamOffLine(0).Row&, pErr)
+            If pErr.strErrMessage$ <> "" Then
+                Call frmMsgBox.ShowMessageBox("Send Failure", pErr.strErrMessage$, 5000)
+            End If
+
+        Case eCopy                                  ' Copy
+            ' ÉpÉâÉÅÅ[É^ÉRÉsÅ[
+            Call subParameterTableCopy
+
+        Case ePaste                                 ' Paste
+            ' ÉpÉâÉÅÅ[É^ÉyÅ[ÉXÉg
+            Call subParameterTablePaste
+
+        Case eDel                                   ' Delete
+            ' ïœêîì‡ÉNÉäÉA
+            Call zsubDispDialog(enumDlgFuncNum.edfn_Delete)
+
+        Case eCSV                                   ' CSV
+            ' ÉpÉâÉÅÅ[É^èoóÕ
+            Call subParamTableCSV
+
+        Case eLoad                                  ' Load
+            ' ÉpÉâÉÅÅ[É^ì«çûÇ›
+            Call subParamTableLoad
+
+        Case eRemove
+            ' ÉnÅ[ÉhÉEÉFÉAéÊÇËäOÇµ
+            Call subParameterTableRemove
+
+        Case eExit                                  ' Exit
+            ' èIóπ
+            
+            g_typWriteReq.intSetParameterReq% = 0           ''' for test
+            Unload Me
+    End Select
+
+End Sub
+'-----------------------------------------------------------------------
+
+' ---------------------------------------------------------------------------
+' ä÷êîñºÅFsubParameterTableRemove
+' ã@  î\ÅFÉnÅ[ÉhÉEÉFÉAéÊäOÇµÇÃÉ_ÉCÉAÉçÉOï\é¶
+' à¯  êîÅFÇ»Çµ
+' statusÅF¡™Ø∏çœ
+' ---------------------------------------------------------------------------
+Private Sub subParameterTableRemove()
+    '
+    Call Shell("Rundll32.exe shell32.dll,Control_RunDLL hotplug.dll")
+    '
+    Call TopSetWindow(Me, HWND_BOTTOM&)
+    blnFormActivateFlag = False
+    '
+End Sub
+
+' ---------------------------------------------------------------------------
+' ä÷êîñºÅFsubSetPassword
+' ã@  î\ÅFÉpÉXÉèÅ[Éhì¸óÕ
+' à¯  êîÅFñ≥Çµ
+' statusÅF¡™Ø∏çœ
+' ---------------------------------------------------------------------------
+Private Sub subSetPassword()
+    Dim intResult       As Integer
+    Dim intLevel        As Integer
+
+    If m_intAuthState = AUTH_NONE Then
+        Me.Enabled = False
+
+        ' PassInÇÃêVÇµÇ¢ÉnÉìÉhÉãÇéÊìæÇ∑ÇÈÅB
+        m_hPassIn = GetNewPassInHandle()
+        ' PassInÉtÉHÅ[ÉÄÇ÷ÇÃéQè∆ÇéÊìæÇ∑ÇÈÅB
+        Set m_frmPassIn = GetPassInFormInstance(m_hPassIn)
+        ' îFèÿÉåÉxÉãÇÃéÊìæ
+        intLevel% = GetFunctionPasswordLevel(DEFP_MY_PWFUNCNO%)
+        ' ÉpÉXÉèÅ[Éhì¸óÕÉ`ÉFÉbÉNÇçsÇ§
+        intResult% = password.PasswordCheck(m_hPassIn%, intLevel%)
+        If intResult% = 0 Then
+            m_intAuthState = AUTH_NOW    ' îFèÿíÜÇ…
+        Else
+            Me.Enabled = True
+            Call password.ReleasePassInHandle(m_hPassIn%)
+            Set m_frmPassIn = Nothing
+            m_intAuthState = AUTH_FINISHED    'îFèÿçœÇ›Ç…
+        End If
+    End If
+
+End Sub
+'-----------------------------------------------------------------------
+
+' ---------------------------------------------------------------------------
+' ä÷êîñºÅFsubEditFunction
+' ã@  î\ÅFï“èWèàóù
+' à¯  êîÅFñ≥Çµ
+' statusÅFóvèCê≥
+' ---------------------------------------------------------------------------
+Private Sub subEditFunction()
+    Dim strMessage      As String
+    Dim intLp           As Integer
+    Dim intMax          As Integer
+    
+    'é©ìÆíÜÇÕï“èWÇ≈Ç´Ç»Ç¢
+    'ÉGÉìÉWÉjÉAà»â∫ÇÕÉÅÉìÉeÉiÉìÉXÉLÅ[Ç™OFFÇ≈ÇµÇ©ï“èWÇ≈Ç´Ç»Ç¢
+    'ÉÅÅ[ÉJÅAÉGÉìÉWÉjÉAÇÕÉÅÉìÉeÉiÉìÉXONÇ≈Ç‡ï“èWâ¬î\
+    If GetCurrentLoginUserNo() < 3 And fncGetEqMode = 2 Or fncGetEqMode% = 1 Then
+            strMessage$ = "Under execution, it isn't possible to change."
+        Call frmMsgBox.ShowMessageBox("Edit Failure", strMessage$, 5000)
+        '
+        Exit Sub
+    End If
+
+    With gridParamOffLine(0)
+        txtParamID.Text = .TextMatrix(.Row&, 1)    ' RecipeID
+    End With
+    
+    With gridParamOffLine(1)
+        .Col = GRID_SETVALCOL
+    End With
+    
+    m_blnEditMode = True
+    Call m_clsEditItem.Clear
+    Call subChangeEditMode(m_blnEditMode)
+    Call subEnableChange(1)
+    
+End Sub
+'-----------------------------------------------------------------------
+
+' ---------------------------------------------------------------------------
+' ä÷êîñºÅFsubSaveFunction
+' ã@  î\ÅFÉZÅ[Éuèàóù
+' à¯  êîÅFñ≥Çµ
+' ---------------------------------------------------------------------------
+Private Sub subSaveFunction()
+    
+    Dim intRet          As Integer
+    Dim Lp1             As Integer
+    Dim Lp2             As Integer
+    Dim lngParamNum     As Long
+    Dim lngAns          As Long
+    Dim strLog          As String
+    Dim strMessage      As String
+    Dim strParamNo      As String
+    Dim pList           As New StringListClass
+    Dim pLine           As New StringListClass
+    Dim pErr            As RecipeErrInfo
+    '
+    Call Err.Clear
+    On Error GoTo ErrExit
+    '
+    strLog$ = "subSaveFunction"
+    
+    ' ÉZÅ[ÉuÉ`ÉFÉbÉNèàóù
+    If fncSaveCheck() = False Then
+        Exit Sub
+    End If
+    ' ÉpÉâÉÅÅ[É^ÉfÅ[É^É`ÉFÉbÉN
+'rep. 2014/07/14 K.Kimura èCê≥ --->
+'    If Not fncParameterDataCheck(CmbParamType.ListIndex%, m_typParamData, gridParamOffLine(0).Row&, CmbParamTop.ListCount%, pErr, GRID_VALINPUTLEN%) Then
+'        gridParamOffLine(1).TopRow& = pErr.lngErrRowPos&
+'        gridParamOffLine(1).Row& = pErr.lngErrRowPos&
+        ' ÉGÉâÅ[ÉÅÉbÉZÅ[ÉWï\é¶
+'        Call frmMsgBox.ShowMessageBox("Save Failure", pErr.strErrMessage$, 5000)
+'        Exit Sub
+'    End If
+    For Lp1 = 0 To CmbParamType.ListCount - 1
+        If Not fncParameterDataCheck(Lp1, m_typParamData, gridParamOffLine(0).Row&, CmbParamTop.ListCount%, pErr, GRID_VALINPUTLEN%) Then
+            ' ïsìKèÍèäÇ÷à⁄ìÆ
+            m_blnCopy = True
+            CmbParamType.ListIndex = Lp1
+            CmbParamTop.ListIndex = 0   ' ALL
+            gridParamOffLine(1).TopRow& = pErr.lngErrRowPos&
+            gridParamOffLine(1).Row& = pErr.lngErrRowPos&
+            ' ÉGÉâÅ[ÉÅÉbÉZÅ[ÉWï\é¶
+            Call frmMsgBox.ShowMessageBox("Save Failure", pErr.strErrMessage$, 5000)
+            Exit Sub
+        End If
+    Next Lp1
+'<--- rep. 2014/07/14 K.Kimura èCê≥
+    
+    strParamNo$ = Right$(String$(3, "0") & CStr(gridParamOffLine(0).Row&), 3)
+    lngParamNum& = CLng(strParamNo$)
+    
+        strMessage$ = "For input value abnormality, I cannot save it."
+    Select Case CmbParamType.ListIndex%
+        Case 0  ' ÉeÉBÅ[É`ÉìÉO
+            For Lp2% = 1 To gridParamOffLine(1).Rows - 1
+                If gridParamOffLine(1).TextMatrix$(Lp2%, etg_strSetVal) = String$(GRID_VALINPUTLEN%, "-") Then
+                    Call frmMsgBox.ShowMessageBox("Save Failure", strMessage$, 0, Me)
+                    Exit Sub
+                End If
+            Next Lp2%
+        
+        Case 1  ' ÉpÉâÉÅÅ[É^
+            For Lp2% = 1 To gridParamOffLine(1).Rows - 1
+                If gridParamOffLine(1).TextMatrix$(Lp2%, etg_strSetVal) = String$(GRID_VALINPUTLEN%, "-") Then
+                    Call frmMsgBox.ShowMessageBox("Save Failure", strMessage$, 0, Me)
+                    Exit Sub
+                End If
+            Next Lp2%
+            
+        Case 2  ' É^ÉCÉ}Å[
+            For Lp2% = 1 To gridParamOffLine(1).Rows - 1
+                If gridParamOffLine(1).TextMatrix$(Lp2%, etg_strSetVal) = String$(GRID_VALINPUTLEN%, "-") Then
+                    Call frmMsgBox.ShowMessageBox("Save Failure", strMessage$, 0, Me)
+                    Exit Sub
+                End If
+            Next Lp2%
+    End Select
+
+    With gridParamOffLine(0)
+        .TextMatrix(.Row&, 1) = txtParamID.Text    ' ParameterID
+    End With
+    m_typParamData.strParamID$ = txtParamID.Text
+    
+    If IsHostSupport() Then
+    
+        ' ïœçXÇ≥ÇÍÇΩ±≤√—ÇÃECIDé˚èWÇçsÇ§
+        lngAns& = Get_ChangedEcidList(m_clsEditItem, pList, m_blnCopy)
+        If lngAns& <> 0 Then
+            Call zsubLog(strLog$, ".Get_ChangedEcidList: Ans:[" & lngAns& & "], Flag:[ & m_blnCopy & ]", True)
+        
+        Else
+            ' ÉIÉyÉåÅ[É^ëÄçÏÉCÉxÉìÉgïÒçê
+            Call SetHostEvent_OperatorCmd(E_OperatorCmd.ParameterEdit)
+        
+            ' ëïíuíËêîïœçXïÒçê(ïœçXÇµÇΩÉpÉâÉÅÅ[É^ÇÃêîÇæÇØïÒçêÇ∑ÇÈ)
+            Call g_clsEventCtrl.HostEvent_EqConstChange(pList)
+        End If
+    
+    End If
+    
+    g_typParamData(lngParamNum&) = m_typParamData
+    '
+    Call ParameterIDDisp(gridParamOffLine(0))
+    
+    Call subChangeScrollbar(0)
+    Call subChangeScrollbar(1)
+    
+    ' ÉpÉâÉÅÅ[É^ÉfÅ[É^èëçû
+    ' Rep. 2015/10/08 by Y.Tanabe ***>
+    'Call ParameterDataFileWrite(lngParamNum&, m_lngCurParType)
+    Call ParameterDataFileWrite(lngParamNum&)
+    ' <***
+    strParamNo$ = Right$(String$(3, "0") & CStr(lngParamNum&), 3)
+    
+    If g_intParamNo% = strParamNo$ Then
+        Call subParamSendFunction(gridParamOffLine(0).Row&, pErr)
+        If pErr.strErrMessage$ <> "" Then
+            Call frmMsgBox.ShowMessageBox("Send Failure", pErr.strErrMessage$, 5000)
+        End If
+    End If
+    intRet% = fncWriteOpLog("Parameter Save", _
+                          "Parameter Save", _
+                          "Edit parameter No/parameter ID: " & strParamNo$ & "/" & txtParamID.Text$, _
+                          "Edit parameter No/parameter ID: " & strParamNo$ & "/" & txtParamID.Text$, _
+                          "0", GetCurrentLoginUserName$, intNowBilingalFlag%)
+
+
+    Me.Enabled = True
+    m_blnEditMode = False
+    m_blnCopy = False
+    ' Ins. 2015/10/08 by Y.Tanabe ***>
+    m_blnInput = False
+    m_lngCurParType = -1
+    ' <***
+    
+    Call subChangeEditMode(m_blnEditMode)
+    Call subEnableChange(0)
+    Exit Sub
+ErrExit:
+    Call zsubErrLog(strLog$, Err.Number&, Err.Source$, Err.Description$)
+
+End Sub
+'-----------------------------------------------------------------------
+
+' ---------------------------------------------------------------------------
+' ä÷êîñºÅFsubCancelFunction
+' ã@  î\ÅFÉLÉÉÉìÉZÉãèàóù
+' à¯  êîÅFñ≥Çµ
+' ---------------------------------------------------------------------------
+Private Sub subCancelFunction()
+    
+    Dim intParTop       As Integer
+    Dim lngRowPos       As Long
+    Dim strLog          As String
+    '
+    Call Err.Clear
+    On Error GoTo ErrExit
+    '
+    strLog$ = "subCancelFunction"
+    lngRowPos& = gridParamOffLine(0).Row&
+    '
+    intParTop% = Me.CmbParamType.ListIndex%
+    m_typParamData = g_typParamData(lngRowPos&)
+    If intParTop% = 0 Then
+        Call TeachingDisp(gridParamOffLine(1), 0)
+        Call frmParamEdit.ParameterDataRefresh
+        Me.CmbParamTop.ListIndex% = 0
+    
+    ElseIf intParTop% = 1 Then
+        Call ParameterDisp(gridParamOffLine(1), 0)
+        Call frmParamEdit.ParameterDataRefresh
+        Me.CmbParamTop.ListIndex% = 0
+    
+    Else
+        Call TimerDisp(gridParamOffLine(1), 0)
+        Call frmParamEdit.ParameterDataRefresh
+    
+    End If
+    '
+    Me.Enabled = True
+    m_blnCopy = False
+    m_blnEditMode = False
+    ' Ins. 2015/10/08 by Y.Tanabe ***>
+    m_blnInput = False
+    m_lngCurParType = -1
+    ' <***
+    Call subChangeEditMode(m_blnEditMode)
+    Call subEnableChange(0)
+    Exit Sub
+ErrExit:
+    Call zsubErrLog(strLog$, Err.Number&, Err.Source$, Err.Description$)
+    
+End Sub
+'-----------------------------------------------------------------------
+
+' ---------------------------------------------------------------------------
+' ä÷êîñºÅFsubParameterTableCopy
+' ã@  î\ÅFParameterÇÃCopy
+' à¯  êîÅFñ≥Çµ
+' ---------------------------------------------------------------------------
+Private Sub subParameterTableCopy()
+    
+    Dim lngParNum       As Long
+    Dim strLog          As String
+    Dim strParamNo      As String
+    Dim strMessage      As String
+    Dim intLp           As Integer
+    Dim intMax          As Integer
+    '
+    Call Err.Clear
+    On Error GoTo ErrExit
+    '
+    strLog$ = "subParameterTableCopy"
+
+    intMax% = g_typSystemParam.typWaferMax.intPortCount%
+    For intLp% = 1 To intMax%
+        ' íÖçHíÜéÊìæ
+        If fncGetProStart(intLp%) = True Then
+                strMessage$ = "Under processing, it isn't possible to copy."
+            Call frmMsgBox.ShowMessageBox("Copy Failure", strMessage$, 5000)
+            Exit Sub
+        End If
+    Next intLp%
+    '
+    strParamNo$ = Right$(String$(3, "0") & CStr(gridParamOffLine(0).Row&), 3)
+    lngParNum& = CLng(strParamNo$)
+    If Trim$(g_typParamData(lngParNum&).strParamID$) = "" Then
+            strMessage$ = "A ParameterID isn't set."
+        Call frmMsgBox.ShowMessageBox("Copy Failure", strMessage$, 5000)
+        Exit Sub
+    End If
+    
+    m_lngCopyParam& = lngParNum&
+    m_blnCopy = True
+    With gridParamOffLine(0)
+        txtParamID.Text = .TextMatrix(.Row&, 1)    ' RecipeID
+    End With
+    Call subEnableChange(2)
+    
+    Exit Sub
+ErrExit:
+    Call zsubErrLog(strLog$, Err.Number&, Err.Source$, Err.Description$)
+    
+End Sub
+'-----------------------------------------------------------------------
+
+' ---------------------------------------------------------------------------
+' ä÷êîñºÅFsubParameterTablePaste
+' ã@  î\ÅFParameterÇÃPaste
+' à¯  êîÅFñ≥Çµ
+' ---------------------------------------------------------------------------
+Private Sub subParameterTablePaste()
+    
+    Dim strMessage      As String
+    Dim strLog          As String
+    Dim intLp           As Integer
+    Dim intMax          As Integer
+    '
+    Call Err.Clear
+    On Error GoTo ErrExit
+    '
+    strLog$ = "subParameterTablePaste"
+    '
+    intMax% = g_typSystemParam.typWaferMax.intPortCount%
+    For intLp% = 1 To intMax%
+        ' íÖçHíÜéÊìæ
+        If fncGetProStart(intLp%) = True Then
+                strMessage$ = "Under processing, it isn't possible to paste."
+            Call frmMsgBox.ShowMessageBox("Paste Failure", strMessage$, 5000)
+            Exit Sub
+        End If
+    Next intLp%
+    '
+    m_typParamData = g_typParamData(m_lngCopyParam&)
+    ' ÉpÉâÉÅÅ[É^ï\é¶
+    Call TeachingDisp(gridParamOffLine(1), 0)
+    ' ï“èWèàóù(CopyÇçsÇ§Ç∆RecipeID/ïiñºÇ™èdï°Ç∑ÇÈÇÃÇ≈ï“èWèàóùÇ…à⁄çsÇ∑ÇÈ)
+    txtParamID.Text = m_typParamData.strParamID$ ' RecipeID
+    m_blnEditMode = True
+    Call subChangeEditMode(m_blnEditMode)
+    Call subEnableChange(1)
+    ' Ins. 2015/10/09 by Y.Tanabe ***>
+    Call ParameterIDDisp(gridParamOffLine(0))
+    CmbParamType.ListIndex = 0
+    CmbParamTop.ListIndex = 0
+    ' <***
+    Exit Sub
+ErrExit:
+    Call zsubErrLog(strLog$, Err.Number&, Err.Source$, Err.Description$)
+    
+End Sub
+'-----------------------------------------------------------------------
+
+' ---------------------------------------------------------------------------
+' ä÷êîñºÅFsubParameterTableDelete
+' ã@  î\ÅFParameterÇÃçÌèú
+' à¯  êîÅFñ≥Çµ
+' ---------------------------------------------------------------------------
+Private Sub subParameterTableDelete()
+
+    Dim intLp           As Integer
+    Dim lngRowPos       As Long     ' ⁄ºÀﬂçsî‘çÜ(å^ïœçX)
+    Dim lngParamNum     As Long
+    Dim lngAns          As Long
+    Dim strLog          As String
+    Dim strParamNo      As String
+    Dim strMessage      As String
+    Dim pLine           As New StringListClass
+    Dim pList           As New StringListClass
+    '
+    Call Err.Clear
+    On Error GoTo ErrExit
+    
+    strLog$ = "subParameterTableDelete"
+    lngRowPos& = Me.gridParamOffLine(0).Row&
+    '
+    strParamNo$ = Right$(String$(3, "0") & CStr(gridParamOffLine(0).Row&), 3)
+    lngParamNum& = CLng(strParamNo$)
+    '
+    ' ÉåÉVÉsÉfÅ[É^çÌèú
+    Call ParameterDataFileDelete(lngParamNum&)
+    m_typParamData = g_typParamData(lngParamNum&)
+    gridParamOffLine(0).TextMatrix(lngRowPos&, 1) = ""
+        
+    Call ParameterIDDisp(gridParamOffLine(0))
+    
+    ' ÉåÉVÉsï\é¶
+    Call TeachingDisp(gridParamOffLine(1), 0)
+    CmbParamType.ListIndex = 0
+    CmbParamTop.ListIndex = 0
+    
+    Exit Sub
+    '
+ErrExit:
+    Call zsubErrLog(strLog$, Err.Number&, Err.Source$, Err.Description$)
+    
+End Sub
+'-----------------------------------------------------------------------
+
+' ---------------------------------------------------------------------------
+' ä÷êîñºÅFsubRecipeTableCSV
+' ã@  î\ÅFRecipeÇÃCSVèoóÕ
+' à¯  êîÅFñ≥Çµ
+' ---------------------------------------------------------------------------
+Private Sub subParamTableCSV()
+    Dim strMessage      As String
+
+    ' RecipeIDóLå¯
+    If gridParamOffLine(0).TextMatrix(gridParamOffLine(0).Row&, 1) = "" Then
+            strMessage$ = "There is not data."
+        Call frmMsgBox.ShowMessageBox("CSV Output Failure", strMessage$, 5000)
+        Exit Sub
+    End If
+
+        m_frmCSVSelect.Title$ = "CSV Output"
+    
+    m_intCSV_Flag% = 1
+    Load m_frmCSVSelect
+    Call TopSetWindow(m_frmCSVSelect)
+    '
+    Me.Enabled = False
+    m_frmCSVSelect.Show , Me
+
+End Sub
+'-----------------------------------------------------------------------
+
+' ---------------------------------------------------------------------------
+' ä÷êîñºÅFsubRecipeTableLoad
+' ã@  î\ÅFRecipeÇÃLoad
+' à¯  êîÅFñ≥Çµ
+' ---------------------------------------------------------------------------
+Private Sub subParamTableLoad()
+    Dim strMessage      As String
+    Dim intLp           As Integer
+    Dim intMax          As Integer
+    
+    intMax% = g_typSystemParam.typWaferMax.intPortCount%
+    For intLp% = 1 To intMax%
+        ' íÖçHíÜéÊìæ
+        If fncGetProStart(intLp%) = True Then
+                strMessage$ = "During beginning, it isn't possible to load."
+            Call frmMsgBox.ShowMessageBox("CSV Input Failure", strMessage$, 5000)
+            Exit Sub
+        End If
+    Next intLp%
+
+        m_frmCSVSelect.Title$ = "CSV Input"
+    
+    m_intCSV_Flag% = 2
+    Load m_frmCSVSelect
+    Call TopSetWindow(m_frmCSVSelect)
+    '
+    Me.Enabled = False
+    m_frmCSVSelect.Show , Me
+
+End Sub
+'-----------------------------------------------------------------------
+
+' ---------------------------------------------------------------------------
+' ä÷êîñºÅFfncSaveCheck
+' ã@  î\ÅFÉZÅ[ÉuÉ`ÉFÉbÉNèàóù
+' à¯  êîÅFñ≥Çµ
+' ñﬂÇËílÅFBoolean : ê¨å˜éû:True, é∏îséû:False
+' ---------------------------------------------------------------------------
+Private Function fncSaveCheck() As Boolean
+    Dim intIp1          As Integer
+    Dim intIp2          As Integer
+    Dim intIp3          As Integer
+    Dim intCnt          As Integer
+    Dim intParaMax      As Integer
+    Dim intParaLp       As Integer
+    Dim strMessage      As String
+    Dim blnRet          As Boolean
+    Dim lngRcpLp        As Long     ' ⁄ºÀﬂî‘çÜópŸ∞Ãﬂ∂≥›¿
+    Dim lngRcpMax       As Long     ' ⁄ºÀﬂî‘çÜç≈ëÂíl
+    Dim lngAns          As Long
+    Dim lngRowPos       As Long     ' çsî‘çÜ
+    Dim lngRcpNum       As Long     ' ⁄ºÀﬂî‘çÜ
+    Dim strLog          As String
+    Dim strLogDesc      As String
+    Dim strRecipeNo     As String
+    '
+    Call Err.Clear
+    On Error GoTo ErrExit
+    '
+    strLog$ = "fncSaveCheck"
+    intParaMax% = DEFP_PARAM_MAX%
+    blnRet = False
+    '
+    If Trim$(txtParamID.Text) = "" Then
+        ' RecipeIDñ≥Çµ
+            strMessage$ = "Parameter ID isn't typed."
+        
+        Me.Enabled = True
+        txtParamID.SetFocus
+        ' ÉGÉâÅ[ÉÅÉbÉZÅ[ÉWï\é¶
+        Call frmMsgBox.ShowMessageBox("Save Failure", strMessage$, 5000)
+        strLogDesc$ = strMessage$
+        GoTo ExitFunc
+    End If
+    '
+    strRecipeNo$ = Right$(String$(3, "0") & CStr(gridParamOffLine(0).Row&), 3)
+    lngRcpNum& = CLng(strRecipeNo$)
+    For intParaLp% = 1 To intParaMax%
+        If CInt(lngRcpNum&) <> intParaLp% Then ' é©êgÇÃî‘çÜà»äOÇ∆î‰ärÇ∑ÇÈ
+            If UCase(Trim$(g_typParamData(intParaLp%).strParamID$)) = UCase(Trim$(txtParamID.Text)) Then
+                ' ParameterIDèdï°
+                    strMessage$ = "The ParameterID overlaps."
+                Me.Enabled = True
+                txtParamID.SetFocus
+                ' ÉGÉâÅ[ÉÅÉbÉZÅ[ÉWï\é¶
+                Call frmMsgBox.ShowMessageBox("Save Failure", strMessage$, 5000)
+                strLogDesc$ = strMessage$
+                GoTo ExitFunc
+            End If
+        End If
+    Next intParaLp%
+    blnRet = True
+ExitFunc:
+    If Not blnRet Then
+        Call zsubLog(strLog$, strLogDesc$, True)
+    End If
+    On Error GoTo 0
+    fncSaveCheck = blnRet
+Exit Function
+ErrExit:
+    Call zsubErrLog(strLog$, Err.Number&, Err.Source$, Err.Description$)
+    
+End Function
+'-----------------------------------------------------------------------
+
+' ---------------------------------------------------------------------------
+' ä÷êîñºÅFm_frmCSVSelect_cmdExec
+' ã@  î\ÅFCSVì¸óÕ/èoóÕ
+' à¯  êîÅFñ≥Çµ
+' ñﬂÇËílÅFBoolean : ê¨å˜éû:True, é∏îséû:False
+' ---------------------------------------------------------------------------
+Private Sub m_frmCSVSelect_cmdExec(ByVal intExec As Integer, ByVal strFile As String)
+    
+    Dim strParamNo      As String
+    Dim intRet          As Integer
+    Dim intLp           As Integer
+    Dim strMessage      As String
+    Dim lngParamNum     As Long
+    Dim lngRowPos       As Long
+    Dim strLog          As String
+    Dim pErr            As RecipeErrInfo
+    '
+    strLog$ = "m_frmCSVSelect_cmdExec"
+    Call Err.Clear
+    '
+    On Error GoTo m_frmCSVSelect_cmdExec_Err
+    '
+    If intExec% = 1 Then
+    ' CSVì¸óÕ/èoóÕ é¿çs
+        '
+        lngRowPos& = gridParamOffLine(0).Row&
+        If m_intCSV_Flag% = 1 Then
+            ' CSVèoóÕ
+            If Len(Trim$(Dir$(strFile$))) > 0 Then
+                Kill strFile$
+            End If
+            ' ÉpÉâÉÅÅ[É^ÉfÅ[É^èëçû
+            If ParameterDataCSVWrite(gridParamOffLine(0).Row&, strFile$) = False Then
+                    strMessage$ = "The file writing malfunction"
+                Call frmMsgBox.ShowMessageBox("File Failure", strMessage$, 5000)
+                Me.Enabled = True
+                Exit Sub
+            End If
+            strParamNo$ = Right$(String$(3, "0") & CStr(lngParamNum&), 3)
+            intRet% = fncWriteOpLog("Parameter Output", _
+                                  "ÉpÉâÉÅÅ[É^èoóÕ", _
+                                  "A parameter was Output.(" & strFile$ & "/" & strParamNo$ & "/" & m_typParamData.strParamID$ & ")", _
+                                  "A parameter was Output.(" & strFile$ & "/" & strParamNo$ & "/" & m_typParamData.strParamID$ & ")", _
+                                  "0", GetCurrentLoginUserName$, intNowBilingalFlag%)
+
+
+
+
+        Else
+        
+        
+            ' CSVì¸óÕ
+            ' ÉpÉâÉÅÅ[É^ÉfÅ[É^ì«çû
+            If ParameterDataCSVRead(strFile$) = False Then
+                    strMessage$ = "The file reading malfunction"
+                Call frmMsgBox.ShowMessageBox("File Failure", strMessage$, 5000)
+                Me.Enabled = True
+                Exit Sub
+            End If
+            
+            Call TeachingDisp(gridParamOffLine(1), CmbParamTop.ListIndex)
+            Me.Enabled = True
+            ' ï“èWèàóù(RecipeID/ïiñºÇ™èdï°Ç∑ÇÈâ¬î\ê´Ç™Ç†ÇÈà◊ÅAï“èWèàóùÇ…à⁄çsÇ∑ÇÈ)
+            txtParamID.Text = m_typParamData.strParamID$ ' RecipeID
+            m_blnEditMode = True
+            Call subChangeEditMode(m_blnEditMode)
+            Call subEnableChange(1)
+
+            ' ÉZÅ[ÉuÉ`ÉFÉbÉNèàóù
+            If fncSaveCheck() = False Then
+                Exit Sub
+            End If
+            ' ÉpÉâÉÅÅ[É^ÉfÅ[É^É`ÉFÉbÉN
+'rep. 2014/07/14 K.Kimura èCê≥ --->
+'            If Not fncParameterDataCheck(CmbParamType.ListIndex%, m_typParamData, gridParamOffLine(0).Row&, CmbParamTop.ListCount%, pErr, GRID_VALINPUTLEN%) Then
+'                CmbParamTop.ListIndex% = pErr.intTopIndex%
+'                gridParamOffLine(1).Row& = pErr.lngErrRowPos&
+'                gridParamOffLine(1).TopRow& = pErr.lngErrRowPos&
+                ' ÉGÉâÅ[ÉÅÉbÉZÅ[ÉWï\é¶
+'                Call frmMsgBox.ShowMessageBox("Save Failure", pErr.strErrMessage$, 5000)
+'                Exit Sub
+'            End If
+            For intLp = 0 To CmbParamType.ListCount - 1
+                If Not fncParameterDataCheck(intLp, m_typParamData, gridParamOffLine(0).Row&, CmbParamTop.ListCount%, pErr, GRID_VALINPUTLEN%) Then
+                    ' ïsìKèÍèäÇ÷à⁄ìÆ
+                    CmbParamType.ListIndex = intLp
+                    CmbParamTop.ListIndex = 0       ' ALL
+                    gridParamOffLine(1).Row& = pErr.lngErrRowPos&
+                    gridParamOffLine(1).TopRow& = pErr.lngErrRowPos&
+                    ' ÉGÉâÅ[ÉÅÉbÉZÅ[ÉWï\é¶
+                    Call frmMsgBox.ShowMessageBox("Save Failure", pErr.strErrMessage$, 5000)
+                    Exit Sub
+                End If
+            Next intLp
+'<--- rep. 2014/07/14 K.Kimura èC
+
+            ' OKÇ≈Ç†ÇÍÇŒÅAÉZÅ[Éuèàóù
+            With gridParamOffLine(0)
+                .TextMatrix(lngRowPos&, 1) = m_typParamData.strParamID$
+            End With
+            g_typParamData(lngRowPos&) = m_typParamData
+            strParamNo$ = Right$(String$(3, "0") & CStr(lngRowPos&), 3)
+            intRet% = fncWriteOpLog("Parameter Input", _
+                                  "ÉpÉâÉÅÅ[É^ì¸óÕ", _
+                                  "A parameter was Input.(" & strFile$ & "/" & strParamNo$ & "/" & m_typParamData.strParamID$ & ")", _
+                                  "A parameter was Input.(" & strFile$ & "/" & strParamNo$ & "/" & m_typParamData.strParamID$ & ")", _
+                                  "0", GetCurrentLoginUserName$, intNowBilingalFlag%)
+                                  
+                                  
+            ' ÉpÉâÉÅÅ[É^ÉfÅ[É^èëçû
+            ' Rep. 2015/10/08 by Y.Tanabe ***>
+            'Call ParameterDataFileWrite(lngParamNum&, 0)
+            Call ParameterDataFileWrite(lngParamNum&)
+            ' <***
+            
+            m_blnEditMode = False
+            ' Ins. 2015/10/09 by Y.Tanabe **>
+            m_blnInput = False
+            m_lngCurParType = -1
+            ' <***
+            Call subChangeEditMode(m_blnEditMode)
+            Call subEnableChange(0)
+            ' Ins. 2015/10/09 by Y.Tanabe ***>
+            Call ParameterIDDisp(gridParamOffLine(0))
+            CmbParamType.ListIndex = 0
+            CmbParamTop.ListIndex = 0
+            ' <***
+        End If
+    End If
+    '
+m_frmCSVSelect_cmdExec_Exit:
+    '
+    Me.Enabled = True
+    '
+Exit Sub
+'
+m_frmCSVSelect_cmdExec_Err:
+    '
+    On Error Resume Next
+    '
+    Resume m_frmCSVSelect_cmdExec_Exit
+    '
+End Sub
+'------------------------------------------------------------------------------
+
+' ---------------------------------------------------------------------------
+' ä÷êîñºÅFParameterDataCSVRead
+' ã@  î\ÅFÉpÉâÉÅÅ[É^ÉfÅ[É^ì«çû
+' à¯  êîÅFString  : Ãß≤Ÿñº
+' ñﬂÇËílÅFBoolean : åãâ  : ê¨å˜éû:True, é∏îséû:False
+' ---------------------------------------------------------------------------
+Private Function ParameterDataCSVRead(ByVal strFileName As String) As Boolean
+
+    Dim blnFileOpen         As Boolean
+    Dim blnAns              As Boolean
+    Dim blnRet              As Boolean
+    Dim intIp2              As Integer
+    Dim intIp3              As Integer
+    Dim intFreeFile         As Integer              ' ÉtÉ@ÉCÉãî‘çÜäiî[óp
+    Dim intPeriodLoc        As Integer              ' è¨êîì_ê›íËèÍèäãLâØóp
+    Dim strTemp             As String
+    Dim lngValue            As Long
+    Dim lngBoundNum         As Long
+    Dim strValue            As String               ' ï\é¶ílÉèÅ[ÉN
+    Dim strWriteData()      As String               ' èëçûDataãLâØóp
+    Dim strLog              As String
+    Dim strLogDesc          As String
+    Dim typParamData        As ParamDataType
+    Dim pOpal               As New OpalClass
+    '
+    Call Err.Clear
+    '
+    strLog$ = "ParameterDataCSVRead"
+    blnRet = False
+
+    blnFileOpen = False
+    On Error GoTo ParameterDataCSVRead_Err
+
+    ParameterDataCSVRead = True
+    Call ParamDataInit(typParamData)
+    ' ÉeÉLÉXÉgÉtÉ@ÉCÉãÉIÅ[ÉvÉì
+    If Len(Trim$(Dir$(strFileName$, 0))) > 0 Then
+        intFreeFile% = FreeFile()
+        Open strFileName$ For Input As #intFreeFile
+
+        ' É^ÉCÉgÉãì¸óÕ
+        If EOF(intFreeFile%) <> True Then
+            Line Input #intFreeFile, strTemp$
+            If strTemp$ = "ParameterData" Then
+                ' ParameterIDì«çû
+                Line Input #intFreeFile, strTemp$
+                strWriteData$ = Split(strTemp$, ",")
+                typParamData.strParamID$ = strWriteData$(1)
+
+                ' RecipeDataì«çû
+                Do While (EOF(intFreeFile%) <> True)
+                    Line Input #intFreeFile, strTemp$
+                    strWriteData$ = Split(strTemp$, ",")
+
+                    If pOpal.CheckArray(strWriteData$) Then
+                        lngBoundNum& = UBound(strWriteData$)
+                    Else
+                        ' ±⁄≤NG
+                        strLogDesc$ = "pOpal.CheckArray: LineData:[" & strTemp$ & "]"
+                    End If
+                    If DegitCheck(strWriteData$(0)) = 1 Then
+                        intIp2% = pOpal.CIntDef(strWriteData$(0))
+                        If intIp2% < 1 Or g_typParamListIndex.typTeachingIndex.intFileMaxCount% < intIp2% Then
+                            ' intIp2:îÕàÕ¥◊∞
+                            strLogDesc$ = "pOpal.CIntDef Ip2:[" & intIp2% & "]"
+                            GoTo ExitFunc
+                        End If
+                        blnAns = False
+                        For intIp3% = 1 To FRM_TEXTLINEMAX%
+                            With g_typParamListText.typTeachingText(intIp2%, intIp3%)
+                                ' ñ¢égópÉâÉCÉì/'@'îªíË
+                                If Len(Trim$(.strNo$)) > 0 And .strAt$ <> "@" Then
+                                    If strWriteData$(1) = .strNo$ Then
+                                        If strWriteData$(2) = .strNameTextE Or strWriteData$(2) = .strNameTextJ Then
+                                            If strWriteData$(3) = .strOtherTextE Or strWriteData$(3) = .strOtherTextE Then
+                                                ' èëçûÉfÅ[É^ÉZÉbÉg
+                                                strValue$ = Trim$(strWriteData$(5))
+                                                If (.intSetUAddr% = 1) Or (.intSetUAddr% = 2) Then
+                                                    intPeriodLoc% = InStr(strValue$, ".")                               ' è¨êîì_à íuéÊìæ
+                                                    If intPeriodLoc% <> 0 Then
+                                                        strValue$ = Left$(strValue$, intPeriodLoc% - 1) & Mid$(strValue$, intPeriodLoc% + 1)
+                                                    End If
+                                                    If strValue$ = "" Then
+                                                        strValue$ = "0"
+                                                    End If
+                                                    If DegitCheck(strValue$) = 1 Then
+                                                        lngValue& = CLng(strValue$)
+                                                    Else
+                                                        lngValue& = 0
+                                                    End If
+                                                    If .intDigit% = 0 Then
+                                                        strValue$ = CStr(lngValue&)
+                                                    Else
+                                                        strValue$ = Trim$(CStr(lngValue& \ (10 ^ .intDigit%))) & "." _
+                                                            & Right$(String$(.intDigit%, "0") & Trim$(CStr(lngValue& Mod (10 ^ .intDigit%))), .intDigit%)
+                                                    End If
+                                                Else
+                                                    strValue$ = Trim$(strValue$)
+                                                    If Len(strValue$) > (.intSetUAddr% * 4) Then
+                                                        strValue$ = Left$(strValue$, .intSetUAddr% * 4)
+                                                    End If
+                                                End If
+                                                typParamData.strTeachingData(intIp2%, intIp3%) = strValue$
+                                                blnAns = True
+                                            End If
+                                        End If
+                                    End If
+                                End If
+                            End With
+                            If blnAns = True Then Exit For
+                        Next intIp3%
+
+                        If Not blnAns Then      ' ÉfÅ[É^Ç™Ç‹Çæå©Ç¬Ç©Ç¡ÇƒÇ»Ç¢éûÇÃÇ›åüçıÇ∑ÇÈ
+                            If intIp2% < 1 Or g_typParamListIndex.typParameterIndex.intFileMaxCount% < intIp2% Then
+                                ' intIp2:îÕàÕ¥◊∞
+                                strLogDesc$ = "pOpal.CIntDef Ip2:[" & intIp2% & "]"
+                                GoTo ExitFunc
+                            End If
+                            
+                            For intIp3% = 1 To FRM_TEXTLINEMAX%
+                                With g_typParamListText.typParameterText(intIp2%, intIp3%)
+                                    ' ñ¢égópÉâÉCÉì/'@'îªíË
+                                    If Len(Trim$(.strNo$)) > 0 And .strAt$ <> "@" Then
+                                        If strWriteData$(1) = .strNo$ Then
+                                            If strWriteData$(2) = .strNameTextE Or strWriteData$(2) = .strNameTextJ Then
+                                                If strWriteData$(3) = .strOtherTextE Or strWriteData$(3) = .strOtherTextE Then
+                                                    ' èëçûÉfÅ[É^ÉZÉbÉg
+                                                    strValue$ = Trim$(strWriteData$(5))
+                                                    If (.intSetUAddr% = 1) Or (.intSetUAddr% = 2) Then
+                                                        intPeriodLoc% = InStr(strValue$, ".")                               ' è¨êîì_à íuéÊìæ
+                                                        If intPeriodLoc% <> 0 Then
+                                                            strValue$ = Left$(strValue$, intPeriodLoc% - 1) & Mid$(strValue$, intPeriodLoc% + 1)
+                                                        End If
+                                                        If strValue$ = "" Then
+                                                            strValue$ = "0"
+                                                        End If
+                                                        If DegitCheck(strValue$) = 1 Then
+                                                            lngValue& = CLng(strValue$)
+                                                        Else
+                                                            lngValue& = 0
+                                                        End If
+                                                        If .intDigit% = 0 Then
+                                                            strValue$ = CStr(lngValue&)
+                                                        Else
+                                                            strValue$ = Trim$(CStr(lngValue& \ (10 ^ .intDigit%))) & "." _
+                                                                & Right$(String$(.intDigit%, "0") & Trim$(CStr(lngValue& Mod (10 ^ .intDigit%))), .intDigit%)
+                                                        End If
+                                                    Else
+                                                        strValue$ = Trim$(strValue$)
+                                                        If Len(strValue$) > (.intSetUAddr% * 4) Then
+                                                            strValue$ = Left$(strValue$, .intSetUAddr% * 4)
+                                                        End If
+                                                    End If
+                                                    typParamData.strModeData(intIp2%, intIp3%) = strValue$
+                                                    blnAns = True
+                                                    
+
+                                                    If intIp2% = 1 And intIp3% = 8 Then
+                                                        ' Ins. 2015/10/09 by Y.Tanabe ***>
+                                                        If g_typSystemParam.typRecipe.intRecipeTypeCount > 1 Then
+                                                        ' <***
+                                                            If CInt(strValue$) = 0 Then
+                                                                typParamData.intModeFrag% = 1
+                                                            ElseIf CInt(strValue$) = 1 Then
+                                                                typParamData.intModeFrag% = 2
+                                                            Else
+                                                                typParamData.intModeFrag% = 0
+                                                            End If
+                                                        ' Ins. 2015/10/09 by Y.Tanabe ***>
+                                                        Else
+                                                            typParamData.intModeFrag% = 1
+                                                        End If
+                                                        ' <***
+                                                    End If
+
+                                                End If
+                                            End If
+                                        End If
+                                    End If
+                                End With
+                                If blnAns = True Then Exit For
+                            Next intIp3%
+                        End If
+
+                        If Not blnAns Then      ' ÉfÅ[É^Ç™Ç‹Çæå©Ç¬Ç©Ç¡ÇƒÇ»Ç¢éûÇÃÇ›åüçıÇ∑ÇÈ
+                            If intIp2% < 1 Or g_typParamListIndex.typTimerIndex.intFileMaxCount% < intIp2% Then
+                                ' intIp2:îÕàÕ¥◊∞
+                                strLogDesc$ = "pOpal.CIntDef Ip2:[" & intIp2% & "]"
+                                GoTo ExitFunc
+                            End If
+                            
+                            For intIp3% = 1 To FRM_TEXTLINEMAX%
+                                With g_typParamListText.typTimerText(intIp2%, intIp3%)
+                                    ' ñ¢égópÉâÉCÉì/'@'îªíË
+                                    If Len(Trim$(.strNo$)) > 0 And .strAt$ <> "@" Then
+                                        If strWriteData$(1) = .strNo$ Then
+                                            If strWriteData$(2) = .strOtherTextE Or strWriteData$(2) = .strOtherTextJ Then
+                                                ' èëçûÉfÅ[É^ÉZÉbÉg
+                                                strValue$ = Trim$(strWriteData$(4))
+                                                If (.intSetLAddr% = 1) Or (.intSetLAddr% = 2) Then
+                                                    intPeriodLoc% = InStr(strValue$, ".")                               ' è¨êîì_à íuéÊìæ
+                                                    If intPeriodLoc% <> 0 Then
+                                                        strValue$ = Left$(strValue$, intPeriodLoc% - 1) & Mid$(strValue$, intPeriodLoc% + 1)
+                                                    End If
+                                                    If strValue$ = "" Then
+                                                        strValue$ = "0"
+                                                    End If
+                                                    If DegitCheck(strValue$) = 1 Then
+                                                        lngValue& = CLng(strValue$)
+                                                    Else
+                                                        lngValue& = 0
+                                                    End If
+                                                    If .intDigit% = 0 Then
+                                                        strValue$ = CStr(lngValue&)
+                                                    Else
+                                                        strValue$ = Trim$(CStr(lngValue& \ (10 ^ .intDigit%))) & "." _
+                                                            & Right$(String$(.intDigit%, "0") & Trim$(CStr(lngValue& Mod (10 ^ .intDigit%))), .intDigit%)
+                                                    End If
+                                                Else
+                                                    strValue$ = Trim$(strValue$)
+                                                    If Len(strValue$) > (CLng(.intSetLAddr%) * 4) Then
+                                                        strValue$ = Left$(strValue$, CLng(.intSetLAddr%) * 4)
+                                                    End If
+                                                End If
+                                                typParamData.strTimerData(intIp2%, intIp3%) = strValue$
+                                                blnAns = True
+                                            End If
+                                        End If
+                                    End If
+                                End With
+                                If blnAns = True Then Exit For
+                            Next intIp3%
+                        End If
+                    End If
+                Loop
+                If strWriteData$(0) = "UpdateDay" Then
+                    ' ç≈èIçXêVì˙ì«çû
+                    typParamData.strParamEntDate$ = strWriteData$(1)
+                End If
+            Else
+                ParameterDataCSVRead = False
+            End If
+        Else
+            ParameterDataCSVRead = False
+        End If
+        Close #intFreeFile
+    Else
+        ParameterDataCSVRead = False
+    End If
+
+    m_typParamData = typParamData
+
+    blnRet = True
+
+ExitFunc:
+    If Not blnRet Then
+        Call zsubLog(strLog$, strLogDesc$, True)
+    End If
+    On Error GoTo 0
+    ParameterDataCSVRead = blnRet
+Exit Function
+ParameterDataCSVRead_Err:
+    If blnFileOpen = True Then
+        Close #intFreeFile
+    End If
+    ParameterDataCSVRead = False
+GoTo ExitFunc
+End Function
+'----------------------------------------------------------------------------
+
+' ---------------------------------------------------------------------------
+' ä÷êîñºÅFParameterDataCSVWrite
+' ã@  î\ÅFÉpÉâÉÅÅ[É^ÉfÅ[É^èëçû
+' à¯  êîÅFInteger : ⁄ºÀﬂî‘çÜ
+' Å@  Å@ÅFString  : Ãß≤Ÿñº
+' ñﬂÇËílÅFBoolean : åãâ  , ê¨å˜éû:True,é∏îséû:False
+' ---------------------------------------------------------------------------
+Public Function ParameterDataCSVWrite(ByVal intParamNo As Integer, _
+                                      ByVal strFileName As String) As Boolean
+
+    Dim blnRet              As Boolean
+    Dim blnFileOpen         As Boolean
+    Dim intIp1              As Integer
+    Dim intIp2              As Integer
+    Dim intIp3              As Integer
+    Dim intFreeFile         As Integer              ' ÉtÉ@ÉC?î‘?äiî[óp
+    Dim lngMax              As Long
+    Dim strTemp             As String
+    Dim strLog              As String
+    Dim strLogDesc          As String
+    Dim typParamData        As ParamDataType
+
+    blnFileOpen = False
+    On Error GoTo ParameterDataCSVWrite_Err
+
+    blnRet = False
+    strLog$ = "ParameterDataCSVWrite"
+    '
+    lngMax& = DEFP_PARAM_MAX
+
+    If (intParamNo% < 1) Or (lngMax& < intParamNo%) Then
+        strLogDesc$ = "Out of range, ParamNo:[" & intParamNo% & "]"
+        ParameterDataCSVWrite = blnRet
+        GoTo ExitFunc
+    End If
+
+    '
+    intIp1% = intParamNo%
+    typParamData = g_typParamData(intIp1%)
+
+    ' ÉeÉLÉXÉgÉtÉ@ÉC?ÉIÅ[Év?
+    intFreeFile% = FreeFile()
+    Open strFileName$ For Output As #intFreeFile
+    blnFileOpen = True
+
+    ' É^ÉCÉg?èoóÕ
+    If LOF(intFreeFile%) = 0 Then
+        Print #intFreeFile, "ParameterData"
+    End If
+
+    ' ParameterIDï€ë∂
+    Print #intFreeFile, "ParameterID" & "," & typParamData.strParamID$
+
+    ' TeachingDataï€ë∂
+    For intIp2% = 1 To g_typParamListIndex.typTeachingIndex.intFileMaxCount%
+        For intIp3% = 1 To FRM_TEXTLINEMAX%
+
+            With g_typParamListText.typTeachingText(intIp2%, intIp3%)
+
+                If Len(Trim$(.strNo$)) > 0 And .strAt$ <> "@" Then
+                    Print #intFreeFile, Format$(intIp2%, "00") & "," & .strNo$ & "," & .strNameTextE$ & "," & .strOtherTextE$ & "," & .strUnit$ & "," & g_typParamData(intParamNo).strTeachingData(intIp2%, intIp3%)
+                End If
+
+            End With
+
+        Next intIp3%
+    Next intIp2%
+
+    '
+    ' ParameterDataï€ë∂
+    For intIp2% = 1 To g_typParamListIndex.typParameterIndex.intFileMaxCount%
+        For intIp3% = 1 To FRM_TEXTLINEMAX%
+
+            With g_typParamListText.typParameterText(intIp2%, intIp3%)
+
+                If Len(Trim$(.strNo$)) > 0 And .strAt$ <> "@" Then
+                    Print #intFreeFile, Format$(intIp2%, "00") & "," & .strNo$ & "," & .strNameTextE$ & "," & .strOtherTextE$ & "," & .strUnit$ & "," & g_typParamData(intParamNo).strModeData(intIp2%, intIp3%)
+                End If
+
+            End With
+
+        Next intIp3%
+    Next intIp2%
+
+    ' TimerDataï€ë∂
+    For intIp2% = 1 To g_typParamListIndex.typTimerIndex.intFileMaxCount%
+        For intIp3% = 1 To FRM_TEXTLINEMAX%
+
+            With g_typParamListText.typTimerText(intIp2%, intIp3%)
+
+                If Len(Trim$(.strNo$)) > 0 And .strAt$ <> "@" Then
+                    Print #intFreeFile, Format$(intIp2%, "00") & "," & .strNo$ & "," & .strOtherTextE$ & "," & .strUnit$ & "," & g_typParamData(intParamNo).strTimerData(intIp2%, intIp3%)
+                End If
+
+            End With
+
+        Next intIp3%
+    Next intIp2%
+
+    '
+    ' ç≈èIçXêVì˙ï€ë∂
+    strTemp$ = typParamData.strParamEntDate$
+
+    Print #intFreeFile, "UpdateDay" & "," & strTemp$
+    Close #intFreeFile
+
+    blnRet = True
+    '
+ExitFunc:
+    On Error GoTo 0
+
+    If Not blnRet Then
+        Call zsubLog(strLog$, "ParmNum:[" & intParamNo% & "], FileName[" & strFileName$ & "]", True)
+    End If
+
+    ParameterDataCSVWrite = blnRet
+    Exit Function
+
+ParameterDataCSVWrite_Err:
+
+    If blnFileOpen = True Then
+        Close #intFreeFile
+    End If
+
+    ParameterDataCSVWrite = False
+    GoTo ExitFunc
+End Function
+'----------------------------------------------------------------------------
+
+' ---------------------------------------------------------------------------
+' ä÷êîñºÅFsubEnableChange
+' ã@  î\ÅFEnableChange(èàóùì‡óeÇ…ÇÊÇËÉRÉìÉgÉçÅ[Éãï\é¶èÛë‘ÇïœçXÇ∑ÇÈ)
+' à¯  êîÅFInteger : ”∞ƒﬁî‘çÜ
+' ---------------------------------------------------------------------------
+Private Sub subEnableChange(intMode As Integer)
+    
+    Dim blnResult               As Boolean
+    Dim blnEnabled              As Boolean
+
+    Select Case intMode%
+    Case 0
+        ' í èÌèÛë‘
+        blnEnabled = True
+        gridParamOffLine(0).Enabled = True         ' RecipeID Gridégópâ¬
+        gridParamOffLine(1).Enabled = True         ' RecipeData Gridégópâ¬
+        
+'del. 2014/07/14 K.Kimura çÌèú --->
+'        If 1 < g_typSystemParam.typRecipe.intRecipeTypeCount% Then
+'            CmbParamType.Enabled = True            ' RecipeTypeëIë∫›Œﬁégópâ¬
+'        End If
+'<--- del. 2014/07/14 K.Kimura çÌèú
+        Call zsubSetEnParamID(False)
+        Call zsubSetEnParamTop(True)
+        
+        ' åªç›AccountÇ…å†å¿Ç™óLÇÈÇ©ÇîFèÿÇ∑ÇÈ
+        blnResult = CheckExecuteEnabled(DEFP_MY_PWFUNCNO%)
+
+        If blnResult Then
+            Call subButtonEnable(tlbMenu, eExit, eEdit, eSend, eCopy, eDel, eCSV, eLoad, eRemove)
+        Else
+            Call subButtonEnable(tlbMenu, eExit, eCSV, eRemove)
+        End If
+        If gridParamOffLine(0).Visible And gridParamOffLine(0).Enabled Then gridParamOffLine(0).SetFocus
+
+    Case 1
+        ' ï“èWèÛë‘
+        gridParamOffLine(0).Enabled = False        ' RecipeID Gridégópïsâ¬
+        gridParamOffLine(1).Enabled = True         ' RecipeData Gridégópâ¬
+        Call zsubSetEnParamID(True)
+        Call zsubSetEnParamTop(False)
+        
+'del. 2014/07/14 K.Kimura çÌèú --->
+'        If 1 < g_typSystemParam.typRecipe.intRecipeTypeCount% Then
+'            CmbParamType.Enabled = False           ' RecipeTypeëIë∫›Œﬁégópïsâ¬
+'        End If
+'<--- del. 2014/07/14 K.Kimura çÌèú
+        Call subButtonEnable(tlbMenu, eSave, eCancel, eRemove)
+        If txtParamID.Visible And txtParamID.Enabled Then txtParamID.SetFocus
+
+    Case 2
+        ' CopyèÛë‘
+        gridParamOffLine(0).Enabled = True         ' RecipeID Gridégópâ¬
+        gridParamOffLine(1).Enabled = False        ' RecipeData Gridégópïsâ¬
+        lblParamID.Visible = True                  ' RecipeIDì¸óÕâ¬
+        txtParamID.Visible = True                  ' RecipeIDì¸óÕâ¬
+        txtParamID.Enabled = False                 ' RecipeIDì¸óÕïsâ¬
+        
+        Call zsubSetEnParamTop(False)
+        
+'del. 2014/07/14 K.Kimura çÌèú --->
+'        If 1 < g_typSystemParam.typRecipe.intRecipeTypeCount% Then
+'            CmbParamType.Enabled = False           ' RecipeTypeëIë∫›Œﬁégópïsâ¬
+'        End If
+'<--- del. 2014/07/14 K.Kimura çÌèú
+
+        Call subButtonEnable(tlbMenu, eCancel, ePaste, eRemove)
+        If txtParamID.Visible And txtParamID.Enabled Then txtParamID.SetFocus
+
+    End Select
+    ' ÉXÉNÉçÅ[ÉãÉoÅ[Ç‡ÉOÉäÉbÉhÇ…òAìÆÇ≥ÇπÇÈ
+    If gridParamOffLine(0).Enabled = True Then
+        Call P_ScrollbarModule.subChangeEnabled( _
+                                gridParamOffLine(0).Rows, ListScroll(0).LargeChange, _
+                                cmdScroll0(0), cmdScroll1(0), _
+                                cmdPage0(0), cmdPage1(0), _
+                                cmdTip0(0), cmdTip1(0) _
+                                           )
+    Else
+        Call subScrollDisEnable(0)
+    End If
+    If gridParamOffLine(1).Enabled = True Then
+        Call P_ScrollbarModule.subChangeEnabled( _
+                                gridParamOffLine(1).Rows, ListScroll(1).LargeChange, _
+                                cmdScroll0(1), cmdScroll1(1), _
+                                cmdPage0(1), cmdPage1(1), _
+                                cmdTip0(1), cmdTip1(1) _
+                                           )
+    Else
+        Call subScrollDisEnable(1)
+    End If    ' ÉtÉHÅ[ÉÄÇ™ÉçÅ[ÉhÇ≥ÇÍÇƒÇ¢ÇÈÇ©í≤Ç◊ÇÈ
+    If IsLoadForm(dlgKeyBoard) = True Then Unload dlgKeyBoard
+
+End Sub
+' ------------------------------------------------------------------------
+
+Private Sub zsubSetEnParamID(ByVal blnEnabled As Boolean)
+    
+    lblParamID.Visible = blnEnabled
+    txtParamID.Visible = blnEnabled
+    txtParamID.Enabled = blnEnabled
+    
+End Sub
+
+
+Private Sub zsubSetEnParamTop(ByVal blnEnabled As Boolean)
+    
+    ' Del. 2015/10/08 by Y.Tanabe ***>
+    'CmbParamType.Enabled = blnEnabled
+    ' <***
+    CmbParamTop.Visible = blnEnabled
+    CmbParamTop.Enabled = blnEnabled
+    
+End Sub
+
+
+' ---------------------------------------------------------------------------
+' ä÷êîñºÅFsubChangeEditMode
+' ã@  î\ÅFEditModeêÿä∑èàóù
+' à¯  êîÅFñ≥Çµ
+' ---------------------------------------------------------------------------
+Private Sub subChangeEditMode(ByVal blnEdit As Boolean)
+        
+    gridParamOffLine(1).Editable = blnEdit
+
+End Sub
+' ------------------------------------------------------------------------
+
+' ---------------------------------------------------------------------------
+' ä÷êîñºÅFsubIniGridStyle
+' ã@  î\ÅFÉOÉäÉbÉhÉXÉ^ÉCÉãê›íË
+' à¯  êîÅFInteger    : ≤›√ﬁØ∏Ωî‘çÜ
+' Å@  Å@ÅFVSFlexGrid : ëŒè€∏ﬁÿØƒﬁ
+' ---------------------------------------------------------------------------
+Private Sub subIniGridStyle(ByVal intTab As Integer, _
+                            ByVal gridRecipe As VSFlexGrid)
+
+    Dim intLp1          As Integer
+    Dim intLp2          As Integer
+
+    Dim intEqNo         As Integer
+    Dim intEqNoMin      As Integer
+    Dim intEqNoMax      As Integer
+    Dim intCount        As Integer
+    Dim intMin          As Integer
+    Dim intMax          As Integer
+    Dim intLineNo       As Integer
+    Dim intCountUp      As Integer
+    Dim intNo()         As Integer
+    Dim intEqCount      As Integer
+    Dim strDummy()      As String
+    Dim strLog          As String
+    '    Dim strLogDesc      As String
+    '
+    Call Err.Clear
+    On Error GoTo ErrExit
+    '
+    strLog$ = "subIniGridStyle"
+    picSetvalue.FontSize! = DEFP_GRID_FONT_SIZE%
+    
+    With gridRecipe
+
+        .Editable = flexEDNone
+        .ScrollBars = flexScrollBarNone 'ÉXÉN?Å[?ÉoÅ[Ç»Çµ
+        .AllowUserResizing = flexResizeColumns
+        .ExtendLastCol = False
+        .AllowSelection = False
+        .SelectionMode = flexSelectionByRow
+        .BackColorSel = DEFP_COLOR_LITEPINK&
+        .ForeColorSel = DEFP_COLOR_BLACK&
+        .FontSize = DEFP_GRID_FONT_SIZE%
+        .FontBold = False
+        .HighLight = flexHighlightAlways
+        .FixedCols = 1
+        .FixedRows = 1
+        .AutoResize = False
+
+        '
+        Select Case intTab
+
+            Case 0
+                .FormatString$ = GRID_TITLE0_E$                   ' âpåÍÉ^ÉCÉg?
+                .ColWidth&(0) = picSetvalue.TextWidth!(String$(4 + 2, "O"))
+                .ColWidth&(1) = picSetvalue.TextWidth!(String$(19 + 2, "O"))
+
+                intMax% = DEFP_PARAM_MAX%
+                .Rows& = intMax% + 1
+                intLp1% = 1
+
+                For intLp1% = 1 To intMax%
+                    .Cell(flexcpAlignment&, intLp1%, 0) = flexAlignRightCenter&
+                    .Cell(flexcpAlignment&, intLp1%, 1) = flexAlignLeftCenter&
+                    .Cell(flexcpText&, intLp1%, 0) = Right$(String$(3, "0") & CStr(intLp1%), 3)
+                    .RowHeight&(intLp1%) = .RowHeight&(intLp1%) * 2
+                Next intLp1%
+
+            Case 1
+                .FormatString$ = GRID_TITLE1_E$                   ' âpåÍÉ^ÉCÉg?
+                .Cols = enumTeachingGridCol.etg_EndPos
+                .ColWidth&(enumTeachingGridCol.etg_lngSetAdr) = picSetvalue.TextWidth!(String$(GRID_SETPC_LEN% + 1, "#"))
+                .ColWidth&(enumTeachingGridCol.etg_intNum) = picSetvalue.TextWidth!(String$(GRID_NO_LEN% + 1, "#"))
+                .ColWidth&(enumTeachingGridCol.etg_strName) = picSetvalue.TextWidth!(String$(GRID_NAMETEXT_LEN% + 1, "#"))
+                .ColWidth&(enumTeachingGridCol.etg_strFunction) = picSetvalue.TextWidth!(String$(GRID_FUNCTIONTEXT_LEN% + 1, "#"))
+                .ColWidth&(enumTeachingGridCol.etg_strOther) = picSetvalue.TextWidth!(String$(GRID_OTHERTEXT_LEN% + 1, "#"))
+                .ColWidth&(enumTeachingGridCol.etg_strUnit) = picSetvalue.TextWidth!(String$(GRID_UNITTEXT_LEN% + 1, "#"))
+                .ColWidth&(enumTeachingGridCol.etg_strSetVal) = picSetvalue.TextWidth!(String$(GRID_SET_LEN% + 1, "#"))
+                .ColWidth&(enumTeachingGridCol.etg_strMinVal) = picSetvalue.TextWidth!(String$(GRID_MIN_LEN% + 1, "#"))
+                .ColWidth&(enumTeachingGridCol.etg_strMaxVal) = picSetvalue.TextWidth!(String$(GRID_MAX_LEN% + 1, "#"))
+                .ColWidth&(enumTeachingGridCol.etg_EditAtt) = picSetvalue.TextWidth!(String$(GRID_SETATT_LEN% + 1, "#"))
+                .ColWidth&(enumTeachingGridCol.etg_intDigit) = picSetvalue.TextWidth!(String$(GRID_DIGIT_LEN% + 1, "#"))
+                .ColWidth&(enumTeachingGridCol.etg_HexFlag) = picSetvalue.TextWidth!(String$(GRID_HEX_LEN% + 1, "#"))
+                .ColWidth&(enumTeachingGridCol.etg_ShowAtt) = picSetvalue.TextWidth!(String$(GRID_SHOWATT_LEN% + 1, "#"))
+                .ColWidth&(enumTeachingGridCol.etg_intItemNo) = picSetvalue.TextWidth!(String$(GRID_ITEMNO_LEN% + 1, "#"))
+                .ColWidth&(enumTeachingGridCol.etg_BackSetVal) = picSetvalue.TextWidth!(String$(GRID_VALUE_LEN% + 1, "#"))
+                '
+                ' îÒï\é¶óÒê›íË
+                Call subColumnHidden(0)
+            
+                ' É^ÉCÉg?çsê›íË
+                .ColWidth&(enumTeachingGridCol.etg_intNum) = picSetvalue.TextWidth!(String$(5 + 1, "#"))
+                .ColHidden(enumTeachingGridCol.etg_intNum) = False
+                .ColWidth&(enumTeachingGridCol.etg_strName) = picSetvalue.TextWidth!(String$(19 + 1, "#"))
+                .ColHidden(enumTeachingGridCol.etg_strName) = False
+                .ColWidth&(enumTeachingGridCol.etg_strFunction) = picSetvalue.TextWidth!(String$(15 + 1, "#"))
+                .ColHidden(enumTeachingGridCol.etg_strFunction) = True
+                ' Rep. 2015/10/01 by Y.Tanabe ***> ï∂?Ç™êÿÇÍÇƒÇ¢ÇÈÇÃÇ≈ÅAçLÇ∞ÇÈ
+                '.ColWidth&(enumTeachingGridCol.etg_strOther) = picSetvalue.TextWidth!(String$(36 + 1, "#"))
+                .ColWidth&(enumTeachingGridCol.etg_strOther) = picSetvalue.TextWidth!(String$(42 + 1, "#"))
+                ' <***
+                .ColHidden(enumTeachingGridCol.etg_strOther) = False
+                ' Rep. 2015/10/01 by Y.Tanabe ***>
+                '.ColWidth&(enumTeachingGridCol.etg_strUnit) = picSetvalue.TextWidth!(String$(22 + 1, "#"))
+                .ColWidth&(enumTeachingGridCol.etg_strUnit) = picSetvalue.TextWidth!(String$(16 + 1, "#"))
+                ' <***
+                .ColHidden(enumTeachingGridCol.etg_strUnit) = False
+                .ColWidth&(enumTeachingGridCol.etg_strSetVal) = picSetvalue.TextWidth!(String$(10 + 1, "#"))
+                .ColHidden(enumTeachingGridCol.etg_strSetVal) = False
+
+            Case Else
+        End Select
+
+    End With
+    
+    On Error GoTo 0
+    Exit Sub
+ErrExit:
+    Call zsubErrLog(strLog$, Err.Number&, Err.Source$, Err.Description$)
+End Sub
+'-----------------------------------------------------------------------
+
+' îÒï\é¶ÉJÉâÉÄêßå‰(ägí£ï\é¶ON/OFF)
+'   0:Hidden 1:Appear
+Private Sub subColumnHidden(intFlag As Integer)
+    '
+    With gridParamOffLine(1)
+        '
+        Select Case intFlag%
+        Case 0
+            '
+            .ColHidden(enumTeachingGridCol.etg_lngSetAdr) = True
+            .ColHidden(enumTeachingGridCol.etg_strMinVal) = True
+            .ColHidden(enumTeachingGridCol.etg_strMaxVal) = True
+            .ColHidden(enumTeachingGridCol.etg_EditAtt) = True
+            .ColHidden(enumTeachingGridCol.etg_intDigit) = True
+            .ColHidden(enumTeachingGridCol.etg_HexFlag) = True
+            .ColHidden(enumTeachingGridCol.etg_ShowAtt) = True
+            .ColHidden(enumTeachingGridCol.etg_intItemNo) = True
+            .ColHidden(enumTeachingGridCol.etg_BackSetVal) = True
+            '
+        Case 1
+            '
+            .ColHidden(enumTeachingGridCol.etg_lngSetAdr) = False
+            .ColHidden(enumTeachingGridCol.etg_strMinVal) = False
+            .ColHidden(enumTeachingGridCol.etg_strMaxVal) = False
+            .ColHidden(enumTeachingGridCol.etg_EditAtt) = False
+            .ColHidden(enumTeachingGridCol.etg_intDigit) = False
+            .ColHidden(enumTeachingGridCol.etg_HexFlag) = False
+            .ColHidden(enumTeachingGridCol.etg_ShowAtt) = False
+            .ColHidden(enumTeachingGridCol.etg_intItemNo) = False
+            .ColHidden(enumTeachingGridCol.etg_BackSetVal) = False
+            '
+        End Select
+        '
+    End With
+    '
+End Sub
+' ------------------------------------------------------------------------
+
+' ---------------------------------------------------------------------------
+' ä÷êîñºÅFtxtParamID_Click
+' ã@  î\ÅFÉtÉHÅ[ÉÄÇ™ÉçÅ[ÉhÇ≥ÇÍÇƒÇ¢ÇÈÇ©í≤Ç◊ÇÈ
+' à¯  êîÅFñ≥Çµ
+' ---------------------------------------------------------------------------
+Private Sub txtParamID_Click()
+    '
+    If IsLoadForm(dlgKeyBoard) = True Then Unload dlgKeyBoard
+    Call InPutKeyBoard(txtParamID, INPUTFLAG_TXT, txtParamID.MaxLength, , , True, Me)
+End Sub
+'-----------------------------------------------------------------------
+
+' ---------------------------------------------------------------------------
+' ä÷êîñºÅFtxtParamID_GotFocus
+' ã@  î\ÅF⁄ºÀﬂIDì¸óÕŒﬁØ∏ΩÇÃÃ´∞∂Ωéû≤Õﬁ›ƒ
+' à¯  êîÅFñ≥Çµ
+' ---------------------------------------------------------------------------
+Private Sub txtParamID_GotFocus()
+
+    txtParamID.SelStart = 0
+    txtParamID.SelLength = Len(txtParamID.Text)
+
+End Sub
+'-----------------------------------------------------------------------
+
+' ---------------------------------------------------------------------------
+' ä÷êîñºÅFtxtEdit_Change
+' ã@  î\ÅFï“èWŒﬁØ∏ΩÇÃï“èWéû≤Õﬁ›ƒ
+' à¯  êîÅFInteger : ≤›√ﬁØ∏Ωî‘çÜ
+' ---------------------------------------------------------------------------
+Private Sub txtEdit_Change(Index As Integer)
+    If m_lngKeyBoard_Row& >= 1 Then
+        With gridParamOffLine(Index%)
+            .Row& = m_lngKeyBoard_Row&
+            .TopRow& = m_lngKeyBoard_TopRow&
+            If .TextMatrix$(.Row&, etg_strSetVal) <> txtEdit(Index%).Text Then
+                strOriginal = .TextMatrix$(.Row&, etg_strSetVal)
+'                Debug.Print txtEdit(Index%).Text
+'                Debug.Print .TextMatrix$(.Row&, etg_strSetVal) ' original
+                .TextMatrix$(.Row&, etg_strSetVal) = txtEdit(Index%).Text
+                Call gridParamOffLine_AfterEdit(Index%, .Row&, etg_strSetVal)
+            End If
+        End With
+    End If
+End Sub
+'-----------------------------------------------------------------------
+
+' ---------------------------------------------------------------------------
+' ä÷êîñºÅFgridParamOffLine_BeforeEdit
+' ã@  î\ÅFÉGÉfÉBÉbÉgëOÇÃê›íË
+' à¯  êîÅFInteger : ≤›√ﬁØ∏Ωî‘çÜ
+' Å@  Å@ÅFLong    : çsî‘çÜ
+' Å@  Å@ÅFLong    : óÒî‘çÜ
+' Å@  Å@ÅFBoolean : ∑¨›æŸÃ◊∏ﬁ
+' ---------------------------------------------------------------------------
+Private Sub gridParamOffLine_BeforeEdit(Index As Integer, ByVal Row As Long, ByVal Col As Long, Cancel As Boolean)
+
+    ' ïœêîêÈåæ
+    Dim intFileNo           As Integer
+    Dim intPos              As Integer
+    Dim intDigit            As Integer
+    Dim intWordNum          As Integer
+
+    With gridParamOffLine(Index%)
+        Select Case Index%
+        Case 0                                      ' RecipeID
+        Case 1                                      ' RecipeData
+            If CmbParamType.ListIndex% = 0 Then
+                ' ÉeÉBÅ[É`ÉìÉO
+                intFileNo% = CInt("0" & gridParamOffLine(Index%).TextMatrix$(.Row&, etg_FileNo))
+                intPos% = CInt("0" & gridParamOffLine(Index%).TextMatrix$(.Row&, etg_Pos))
+                With g_typParamListText.typTeachingText(intFileNo%, intPos%)
+                    intDigit% = .intDigit%              ' è¨êîì_à»â∫
+                    intWordNum% = .intSetUAddr%         ' Wordêî
+                End With
+                If (intWordNum% = 1) Or (intWordNum% = 2) Then
+                    ' ì¸óÕåÖêîê›íË
+                    If intDigit% = 0 Then
+                        .EditMaxLength& = GRID_VALINPUTLEN% - 1
+                    Else
+                        .EditMaxLength& = GRID_VALINPUTLEN%
+                    End If
+                Else
+                    .EditMaxLength& = intWordNum% * 2
+                End If
+            ElseIf CmbParamType.ListIndex% = 1 Then
+                ' ÉpÉâÉÅÅ[É^
+                intFileNo% = CInt("0" & gridParamOffLine(Index%).TextMatrix$(.Row&, etg_FileNo))
+                intPos% = CInt("0" & gridParamOffLine(Index%).TextMatrix$(.Row&, etg_Pos))
+                With g_typParamListText.typParameterText(intFileNo%, intPos%)
+                    intDigit% = .intDigit%              ' è¨êîì_à»â∫
+                    intWordNum% = .intSetUAddr%         ' Wordêî
+                End With
+                If (intWordNum% = 1) Or (intWordNum% = 2) Then
+                    ' ì¸óÕåÖêîê›íË
+                    If intDigit% = 0 Then
+                        .EditMaxLength& = GRID_VALINPUTLEN% - 1
+                    Else
+                        .EditMaxLength& = GRID_VALINPUTLEN%
+                    End If
+                Else
+                    .EditMaxLength& = intWordNum% * 2
+                End If
+            Else
+                ' É^ÉCÉ}Å[
+                intFileNo% = CInt("0" & gridParamOffLine(Index%).TextMatrix$(.Row&, etg_FileNo))
+                intPos% = CInt("0" & gridParamOffLine(Index%).TextMatrix$(.Row&, etg_Pos))
+                With g_typParamListText.typTimerText(intFileNo%, intPos%)
+                    intDigit% = .intDigit%              ' è¨êîì_à»â∫
+                End With
+                If intDigit% = 0 Then
+                    .EditMaxLength& = 4
+                Else
+                    .EditMaxLength& = 5
+                End If
+            End If
+        Case Else
+            '
+        End Select
+    End With
+
+End Sub
+' ------------------------------------------------------------------------
+
+' ---------------------------------------------------------------------------
+' ä÷êîñºÅFgridParamOffLine_AfterEdit
+' ã@  î\ÅFÉGÉfÉBÉbÉgå„ÇÃê›íË
+' à¯  êîÅFInteger : ≤›√ﬁØ∏Ωî‘çÜ
+' Å@  Å@ÅFLong    : çsî‘çÜ
+' Å@  Å@ÅFLong    : óÒî‘çÜ
+' ---------------------------------------------------------------------------
+Private Sub gridParamOffLine_AfterEdit(Index As Integer, ByVal Row As Long, ByVal Col As Long)
+
+    ' ïœêîêÈåæ
+    Dim intFileNo           As Integer
+    Dim intmFileNo          As Integer
+    Dim intPos              As Integer
+    Dim intWordNum          As Integer          ' WordêîàÍéûãLâØ(Integer)
+    Dim lngAns              As Long
+    Dim strLog              As String
+    Dim strPos              As String
+    Dim strInputData        As String           ' ì¸óÕÉfÅ[É^àÍéûãLâØ
+    Dim strDigit            As String           ' è¨êîì_à»â∫àÍéûãLâØ(Str)
+    Dim strHex              As String           ' HEXÉÇÅ[ÉhàÍéûãLâØ(Str)
+    Dim strMin              As String           ' MINílàÍéûãLâØ(Str)
+    Dim strMax              As String           ' MAXílàÍéûãLâØ(Str)
+    Dim strSetData          As String           ' É`ÉFÉbÉNå„ì¸óÕÉfÅ[É^
+    Dim strErrMsg           As String
+    Dim strData(2)          As String
+    
+    strLog$ = "gridParamOffLine_AfterEdit"
+
+    With gridParamOffLine(Index%)
+        If 0& >= .Row& Then
+            .Row& = 1&
+        End If
+
+        Select Case Index%
+        Case 0                                      ' RecipeID
+        Case 1                                      ' RecipeData
+            If CmbParamType.ListIndex% = 0 Then
+                ' ÉeÉBÅ[É`ÉìÉO
+                strInputData$ = .TextMatrix$(.Row&, etg_strSetVal)                          ' ì¸óÕÉfÅ[É^àÍéûãLâØ
+                intFileNo% = CInt("0" & gridParamOffLine(Index%).TextMatrix$(.Row&, etg_FileNo))
+                intPos% = CInt("0" & gridParamOffLine(Index%).TextMatrix$(.Row&, etg_Pos))
+                With g_typParamListText.typTeachingText(intFileNo%, intPos%)
+                    strDigit$ = CStr(.intDigit%)                                    ' è¨êîì_à»â∫
+                    strHex$ = "0"                                                   ' BCD/HEX
+                    strMin$ = CStr(.lngMin&)                                        ' MINíl
+                    strMax$ = CStr(.lngMax&)                                        ' MAXíl
+                    intWordNum% = .intSetUAddr%                                     ' Wordêî
+                End With
+                Dim boolOK As Boolean
+                ' ì¸óÕÉfÅ[É^É`ÉFÉbÉN
+'                .TextMatrix$(.Row&, etg_strSetVal)
+                strSetData$ = fncCheckInputParamData$(strInputData$, strDigit$, strHex$, strMin$, strMax$, GRID_VALINPUTLEN%) 'billy 0215 marked
+'                If boolOK = False Then
+'                    Call frmMsgBox.ShowMessageBox("Edit Failure", "Check Your Number Length.", 0, Me)
+'                End If
+'                '------------billy 0215---------------
+'                Dim tmp11 As Integer
+'
+'                If InStr(1, strInputData$, ".") <> 0 Then
+'                    Dim tmp10() As String
+'                    tmp10 = Split(strInputData$, ".")
+'                    Select Case Len(tmp10(1))
+'
+'                        Case 0
+'                            tmp11 = 0
+'                        Case 1
+'                            tmp11 = 1
+'                        Case 2
+'                            tmp11 = 2
+'                        Case Else
+'                            tmp11 = 3
+'
+'                    End Select
+'
+'                Else
+'                    tmp11 = 4
+'                End If
+'
+'                Select Case tmp11
+'
+'                    Case 0
+'                        strSetData$ = strInputData$ & "00"
+'                    Case 1
+'                        strSetData$ = strInputData$ & "0"
+'                    Case 2
+'                        strSetData$ = strInputData$
+'                    Case 3
+'                        strSetData$ = strInputData$
+'                    Case 4
+'                        strSetData$ = strInputData$ & ".00"
+'                End Select
+'
+''                'ok for me
+'                strSetData$ = strInputData$
+'
+'
+'                '------------billy 0215---------------
+                ' ì¸óÕÉfÅ[É^îªíË
+                If strSetData$ = String$(GRID_VALINPUTLEN%, "-") Then
+                    ' ÉfÅ[É^àŸèÌ(å≥Ç…ñﬂÇ∑)
+'add. 2014/07/14 K.Kimura èCê≥ --->
+                    strSetData$ = m_typParamData.strTeachingData(intFileNo%, intPos%)
+'<--- add. 2014/07/14 K.Kimura èCê≥
+                    With g_typParamListText.typTeachingText(intFileNo%, intPos%)
+                        If .intDigit% > 0 Then
+                            strData(0) = Trim$(CStr(.lngMin& \ (10 ^ .intDigit%))) & "." & Right$(String$(.intDigit%, "0") _
+                                         & Trim$(CStr(.lngMin& Mod (10 ^ .intDigit%))), .intDigit%)
+                            strData(1) = Trim$(CStr(.lngMax& \ (10 ^ .intDigit%))) & "." & Right$(String$(.intDigit%, "0") _
+                                         & Trim$(CStr(.lngMax& Mod (10 ^ .intDigit%))), .intDigit%)
+                        Else
+                            strData(0) = strMin$
+                            strData(1) = strMax$
+                        End If
+                    
+                            strErrMsg = "The error in the range " & Trim$(.strOtherTextE$) & vbCrLf _
+                                        & "Input Value = " & strInputData$ & vbCrLf _
+                                        & "Min = " & strData$(0) & " Max = " & strData$(1)
+                    End With
+                    Call frmMsgBox.ShowMessageBox("Edit Failure", strErrMsg, 0, Me)
+                    
+                    .TextMatrix$(.Row&, etg_strSetVal) = strSetData$
+                    Exit Sub
+                End If
+    
+                ' ÉfÅ[É^OK
+                .TextMatrix$(.Row&, etg_strSetVal) = strSetData$
+                m_typParamData.strTeachingData(intFileNo%, intPos%) = strSetData$
+                ' Ins. 2015/10/08 by Y.Tanabe ***>
+                m_blnInput = True
+                m_lngCurParType = CmbParamType.ListIndex%
+                ' <***
+                
+            ElseIf CmbParamType.ListIndex% = 1 Then
+                ' ÉpÉâÉÅÅ[É^
+                strInputData$ = .TextMatrix$(.Row&, etg_strSetVal)                          ' ì¸óÕÉfÅ[É^àÍéûãLâØ
+                intFileNo% = CInt("0" & gridParamOffLine(Index%).TextMatrix$(.Row&, etg_FileNo))
+                intPos% = CInt("0" & gridParamOffLine(Index%).TextMatrix$(.Row&, etg_Pos))
+                With g_typParamListText.typParameterText(intFileNo%, intPos%)
+                    strDigit$ = CStr(.intDigit%)                                    ' è¨êîì_à»â∫
+                    strHex$ = "0"                                                   ' BCD/HEX
+                    strMin$ = CStr(.lngMin&)                                        ' MINíl
+                    strMax$ = CStr(.lngMax&)                                        ' MAXíl
+                    intWordNum% = .intSetUAddr%                                     ' Wordêî
+                End With
+                
+                ' ì¸óÕÉfÅ[É^É`ÉFÉbÉN
+                strSetData$ = fncCheckInputParamData$(strInputData$, strDigit$, strHex$, strMin$, strMax$, GRID_VALINPUTLEN%) 'billy 0215 marked
+                If boolOK = False Then
+'                    Call frmMsgBox.ShowMessageBox("Edit Failure", "Check Your Number Length.", 0, Me)
+                End If
+'                '------------billy 0215---------------
+'
+'
+'                If InStr(1, strInputData$, ".") <> 0 Then
+'
+'                    tmp10 = Split(strInputData$, ".")
+'                    Select Case Len(tmp10(1))
+'
+'                        Case 0
+'                            tmp11 = 0
+'                        Case 1
+'                            tmp11 = 1
+'                        Case 2
+'                            tmp11 = 2
+'                        Case Else
+'                            tmp11 = 3
+'
+'                    End Select
+'
+'                Else
+'                    tmp11 = 4
+'                End If
+'
+'                Select Case tmp11
+'
+'                    Case 0
+'                        strSetData$ = strInputData$ & "00"
+'                    Case 1
+'                        strSetData$ = strInputData$ & "0"
+'                    Case 2
+'                        strSetData$ = strInputData$
+'                    Case 3
+'                        strSetData$ = strInputData$
+'                    Case 4
+'                        strSetData$ = strInputData$ & ".00"
+'                End Select
+'
+''                'ok for me
+'                strSetData$ = strInputData$
+'
+'
+'                '------------billy 0215---------------
+                ' ì¸óÕÉfÅ[É^îªíË
+                If strSetData$ = String$(GRID_VALINPUTLEN%, "-") Then
+                    ' ÉfÅ[É^àŸèÌ(å≥Ç…ñﬂÇ∑)
+'add. 2014/07/14 K.Kimura èCê≥ --->
+                    strSetData$ = m_typParamData.strModeData(intFileNo%, intPos%)
+'<--- add. 2014/07/14 K.Kimura èCê≥
+                    With g_typParamListText.typParameterText(intFileNo%, intPos%)
+                        If .intDigit% > 0 Then
+                            strData(0) = Trim$(CStr(.lngMin& \ (10 ^ .intDigit%))) & "." & Right$(String$(.intDigit%, "0") _
+                                         & Trim$(CStr(.lngMin& Mod (10 ^ .intDigit%))), .intDigit%)
+                            strData(1) = Trim$(CStr(.lngMax& \ (10 ^ .intDigit%))) & "." & Right$(String$(.intDigit%, "0") _
+                                         & Trim$(CStr(.lngMax& Mod (10 ^ .intDigit%))), .intDigit%)
+                        Else
+                            strData(0) = strMin$
+                            strData(1) = strMax$
+                        End If
+                    
+                            strErrMsg = "The error in the range " & Trim$(.strOtherTextE$) & vbCrLf _
+                                        & "Input Value = " & strInputData$ & vbCrLf _
+                                        & "Min = " & strData$(0) & " Max = " & strData$(1)
+                    End With
+                    Call frmMsgBox.ShowMessageBox("Edit Failure", strErrMsg, 0, Me)
+                    .TextMatrix$(.Row&, etg_strSetVal) = strSetData$
+                    Exit Sub
+                End If
+                
+                ' ÉfÅ[É^OK
+                .TextMatrix$(.Row&, etg_strSetVal) = strSetData$
+                m_typParamData.strModeData(intFileNo%, intPos%) = strSetData$
+                
+                ' Ins. 2015/10/08 by Y.Tanabe ***>
+                m_blnInput = True
+                m_lngCurParType = CmbParamType.ListIndex%
+                ' <***
+                                
+                ' ïiéÌï€ë∂
+                ' Rep. 2015/10/08 by Y.Tanabe ***>
+                'If m_typParamData.strModeData(1, 8) = 0 Then
+                '    m_typParamData.intModeFrag% = 1
+                'ElseIf m_typParamData.strModeData(1, 8) = 1 Then
+                '    m_typParamData.intModeFrag% = 2
+                'Else
+                '    m_typParamData.intModeFrag% = 0
+                'End If
+                
+                If g_typSystemParam.typRecipe.intRecipeTypeCount > 1 Then
+                    If m_typParamData.strModeData(1, 8) = "0" Then
+                        m_typParamData.intModeFrag% = 1
+                    ElseIf m_typParamData.strModeData(1, 8) = "1" Then
+                        m_typParamData.intModeFrag% = 2
+                    Else
+                        m_typParamData.intModeFrag% = 0
+                    End If
+                Else
+                    m_typParamData.intModeFrag% = 1
+                End If
+                ' <***
+                
+                GoSub MakeDataID
+                
+            Else
+                ' É^ÉCÉ}Å[
+                strInputData$ = .TextMatrix$(.Row&, etg_strSetVal)                          ' ì¸óÕÉfÅ[É^àÍéûãLâØ
+                intFileNo% = CInt("0" & gridParamOffLine(Index%).TextMatrix$(.Row&, etg_FileNo))
+                intPos% = CInt("0" & gridParamOffLine(Index%).TextMatrix$(.Row&, etg_Pos))
+                With g_typParamListText.typTimerText(intFileNo%, intPos%)
+                    strDigit$ = CStr(.intDigit%)                                    ' è¨êîì_à»â∫
+                    strHex$ = "0"                                                   ' BCD/HEX
+                    strMin$ = CStr(.lngMin&)                                        ' MINíl
+                    strMax$ = CStr(.lngMax&)                                        ' MAXíl
+                End With
+                
+                ' ì¸óÕÉfÅ[É^É`ÉFÉbÉN
+                strSetData$ = fncCheckInputParamData$(strInputData$, strDigit$, strHex$, strMin$, strMax$, GRID_VALINPUTLEN%) 'billy 0215 marked
+                If boolOK = False Then
+'                    Call frmMsgBox.ShowMessageBox("Edit Failure", "Check Your Number Length.", 0, Me)
+                End If
+'                '------------billy 0215---------------
+'
+'
+'                If InStr(1, strInputData$, ".") <> 0 Then
+'
+'                    tmp10 = Split(strInputData$, ".")
+'                    Select Case Len(tmp10(1))
+'
+'                        Case 0
+'                            tmp11 = 0
+'                        Case 1
+'                            tmp11 = 1
+'                        Case 2
+'                            tmp11 = 2
+'                        Case Else
+'                            tmp11 = 3
+'
+'                    End Select
+'
+'                Else
+'                    tmp11 = 4
+'                End If
+'
+'                Select Case tmp11
+'
+'                    Case 0
+'                        strSetData$ = strInputData$ & "00"
+'                    Case 1
+'                        strSetData$ = strInputData$ & "0"
+'                    Case 2
+'                        strSetData$ = strInputData$
+'                    Case 3
+'                        strSetData$ = strInputData$
+'                    Case 4
+'                        strSetData$ = strInputData$ & ".00"
+'                End Select
+'
+''                'ok for me
+'                strSetData$ = strInputData$
+'
+'
+'                '------------billy 0215---------------
+                ' ì¸óÕÉfÅ[É^îªíË
+                If strSetData$ = String$(GRID_VALINPUTLEN%, "-") Then
+                    ' ÉfÅ[É^àŸèÌ(å≥Ç…ñﬂÇ∑)
+'add. 2014/07/14 K.Kimura èCê≥ --->
+                    strSetData$ = m_typParamData.strTimerData(intFileNo%, intPos%)
+'<--- add. 2014/07/14 K.Kimura èCê≥
+                    With g_typParamListText.typTimerText(intFileNo%, intPos%)
+                        If .intDigit% > 0 Then
+                            strData(0) = Trim$(CStr(.lngMin& \ (10 ^ .intDigit%))) & "." & Right$(String$(.intDigit%, "0") _
+                                         & Trim$(CStr(.lngMin& Mod (10 ^ .intDigit%))), .intDigit%)
+                            strData(1) = Trim$(CStr(.lngMax& \ (10 ^ .intDigit%))) & "." & Right$(String$(.intDigit%, "0") _
+                                         & Trim$(CStr(.lngMax& Mod (10 ^ .intDigit%))), .intDigit%)
+                        Else
+                            strData(0) = strMin$
+                            strData(1) = strMax$
+                        End If
+                    
+                            strErrMsg = "The error in the range " & Trim$(.strOtherTextE$) & vbCrLf _
+                                        & "Input Value = " & strInputData$ & vbCrLf _
+                                        & "Min = " & strData$(0) & " Max = " & strData$(1)
+                    End With
+                    Call frmMsgBox.ShowMessageBox("Edit Failure", strErrMsg, 0, Me)
+                    .TextMatrix$(.Row&, etg_strSetVal) = strSetData$
+                    Exit Sub
+                End If
+    
+                ' ÉfÅ[É^OK
+                .TextMatrix$(.Row&, etg_strSetVal) = strSetData$
+                m_typParamData.strTimerData(intFileNo%, intPos%) = strSetData$
+                
+                ' Ins. 2015/10/08 by Y.Tanabe ***>
+                m_blnInput = True
+                m_lngCurParType = CmbParamType.ListIndex%
+                ' <***
+                
+                GoSub MakeDataID
+                
+            End If
+            '
+        Case Else
+            
+        End Select
+    End With
+
+    Exit Sub
+    '
+MakeDataID:
+    strPos$ = Format(CmbParamType.ListIndex%, "00") & "," & Format(intFileNo%, "00") & "," & Format(intPos%, "0000")
+    If m_clsEditItem.SearchStrings&(strPos$) < 0 Then
+        ' êVãKï“èW±≤√—Çìoò^
+        Call m_clsEditItem.Add&(strPos$)
+    End If
+Return
+End Sub
+' ------------------------------------------------------------------------
+
+' ---------------------------------------------------------------------------
+' ä÷êîñºÅFgridParamOffLine_EnterCell
+' ã@  î\ÅFÉZÉãÉJÅ[É\ÉãÇÃï\é¶(çsÉJÅ[É\ÉãÇÃï\é¶)
+' à¯  êîÅFInteger : ≤›√ﬁØ∏Ωî‘çÜ
+' ---------------------------------------------------------------------------
+Private Sub gridParamOffLine_EnterCell(Index As Integer)
+    ' ÉJÉåÉìÉgRowÇ™0ÇÃéûÇÕÉJÅ[É\ÉãÇï\é¶ÇµÇ»Ç¢
+    If gridParamOffLine(Index%).Row& <= 0 Then
+        Exit Sub
+    End If
+
+    Select Case Index%
+    Case 0                                          ' RecipeID
+    Case 1                                          ' RecipeData
+        With gridParamOffLine(Index%)
+            ' É}ÉEÉXÉNÉäÉbÉNÇ…ÇÊÇËÉZÉãÇ™ëIëÇ≥ÇÍÇΩéûÇÃÉJÉåÉìÉgÉZÉãîªíË
+            If m_blnEditMode = True Then
+                .Col& = GRID_SETVALCOL%
+            End If
+        End With
+    Case Else
+    End Select
+End Sub
+' ------------------------------------------------------------------------
+
+' ---------------------------------------------------------------------------
+' ä÷êîñºÅFgridParamOffLine_DblClick
+' ã@  î\ÅFÉOÉäÉbÉhçÄñ⁄É_ÉuÉãÉNÉäÉbÉN
+' à¯  êîÅFInteger : ≤›√ﬁØ∏Ωî‘çÜ
+' ---------------------------------------------------------------------------
+Private Sub gridParamOffLine_DblClick(Index As Integer)
+    If m_blnEditMode = True Then
+        Select Case Index%
+        Case 0                                      ' RecipeID
+        Case 1                                      ' RecipeData
+            gridParamOffLine(Index%).Col = GRID_SETVALCOL
+            Call gridParamOffLine_BeforeEdit(Index%, gridParamOffLine(Index%).Row&, GRID_SETVALCOL%, False)
+            m_lngKeyBoard_Row& = gridParamOffLine(Index%).Row&
+            m_lngKeyBoard_TopRow& = gridParamOffLine(Index%).TopRow&
+            txtEdit(Index%).Text = gridParamOffLine(Index%).TextMatrix$(gridParamOffLine(Index%).Row&, GRID_SETVALCOL%)
+            ' ÉtÉHÅ[ÉÄÇ™ÉçÅ[ÉhÇ≥ÇÍÇƒÇ¢ÇÈÇ©í≤Ç◊ÇÈ
+            If IsLoadForm(dlgKeyBoard) = True Then Unload dlgKeyBoard
+            Call InPutKeyBoard(txtEdit(Index%), INPUTFLAG_TXT, gridParamOffLine(Index%).EditMaxLength&, , , True, Me)
+        Case Else
+        End Select
+    End If
+
+End Sub
+'-----------------------------------------------------------------------
+
+' ---------------------------------------------------------------------------
+' ä÷êîñºÅFgridParamOffLine_KeyDown
+' ã@  î\ÅFÉLÅ[ì¸óÕèàóù
+' à¯  êîÅFInteger : ≤›√ﬁØ∏Ωî‘çÜ
+' Å@  Å@ÅFInteger : ∑∞∫∞ƒﬁ
+' Å@  Å@ÅFInteger : ºÃƒ∫∞ƒﬁ
+' ---------------------------------------------------------------------------
+Private Sub gridParamOffLine_KeyDown(Index As Integer, KeyCode As Integer, Shift As Integer)
+    If m_blnEditMode = True Then
+        Select Case Index%
+        Case 0                                      ' RecipeID
+        Case 1                                      ' RecipeData
+            With gridParamOffLine(Index%)
+                Select Case KeyCode%
+                Case vbKeyLeft
+                    .Col& = GRID_SETVALCOL%
+                Case vbKeyRight
+                    .Col& = GRID_SETVALCOL%
+                Case Else
+                End Select
+            End With
+        Case Else
+        End Select
+    End If
+End Sub
+' ------------------------------------------------------------------------
+
+' ---------------------------------------------------------------------------
+' ä÷êîñºÅFgridParamOffLine_KeyPress
+' ã@  î\ÅFNo sound
+' à¯  êîÅFInteger : ≤›√ﬁØ∏Ωî‘çÜ
+' Å@  Å@ÅFInteger : ∑∞±Ω∑∞
+' ---------------------------------------------------------------------------
+Private Sub gridParamOffLine_KeyPress(Index As Integer, KeyAscii As Integer)
+    If KeyAscii% = vbKeyReturn Then
+        KeyAscii% = 0
+    End If
+End Sub
+' ------------------------------------------------------------------------
+
+' ---------------------------------------------------------------------------
+' ä÷êîñºÅFsubChangeScrollbar
+' ã@  î\ÅFΩ∏€∞Ÿ ﬁ∞ÇÃílïœçX
+' à¯  êîÅFInteger : ≤›√ﬁØ∏Ωî‘çÜ
+' ---------------------------------------------------------------------------
+Private Sub subChangeScrollbar(ByVal intTab As Integer)
+
+    Dim intLp1          As Integer
+    Dim lngGridWidth    As Long
+    Dim lngRow          As Long
+    Dim gridParam       As VSFlexGrid
+
+    Set gridParam = gridParamOffLine(intTab%)
+
+    ' ÉXÉNÉçÅ[ÉãÉoÅ[ÅAÉXÉNÉçÅ[ÉãÉ{É^Éìà íuÇÃèâä˙âª
+    With gridParam
+        If .Enabled = True Then
+            Call P_ScrollbarModule.subChangeEnabled( _
+                                    .Rows, ListScroll(intTab%).LargeChange, _
+                                    cmdScroll0(intTab%), cmdScroll1(intTab%), _
+                                    cmdPage0(intTab%), cmdPage1(intTab%), _
+                                    cmdTip0(intTab%), cmdTip1(intTab%) _
+                                               )
+        Else
+            Call subScrollDisEnable(intTab)
+        End If
+        Call P_ScrollbarModule.subInitVScrollBarValue(ListScroll(intTab%), 1, .Rows - 1, .Row, 1, .BottomRow - 1)
+    End With
+    
+    Set gridParam = Nothing
+    
+End Sub
+'------------------------------------------------------------------------------
+
+' ---------------------------------------------------------------------------
+' ä÷êîñºÅFcmdScroll0_Click
+' ã@  î\ÅFè„Ω∏€∞Ÿ(Ω∏€∞Ÿ0)Œﬁ¿›âüâ∫éû≤Õﬁ›ƒ
+' à¯  êîÅFInteger : ≤›√ﬁØ∏Ωî‘çÜ
+' ---------------------------------------------------------------------------
+Private Sub cmdScroll0_Click(Index As Integer)
+    If m_blnNoScroll Then Exit Sub
+    Call P_ScrollbarModule.subChangeVScrollBarValue(0, ListScroll(Index%))
+End Sub
+'------------------------------------------------------------------------------
+
+' ---------------------------------------------------------------------------
+' ä÷êîñºÅFcmdScroll0_Click
+' ã@  î\ÅFâ∫Ω∏€∞Ÿ(Ω∏€∞Ÿ1)Œﬁ¿›âüâ∫éû≤Õﬁ›ƒ
+' à¯  êîÅFInteger : ≤›√ﬁØ∏Ωî‘çÜ
+' ---------------------------------------------------------------------------
+Private Sub cmdScroll1_Click(Index As Integer)
+    If m_blnNoScroll Then Exit Sub
+    Call P_ScrollbarModule.subChangeVScrollBarValue(1, ListScroll(Index%))
+    If ListScroll(Index%).Value > gridParamOffLine(Index%).TopRow + (ListScroll(Index%).LargeChange - 1) Then
+        gridParamOffLine(Index%).TopRow = gridParamOffLine(Index%).TopRow + 1
+    End If
+End Sub
+'------------------------------------------------------------------------------
+
+' ---------------------------------------------------------------------------
+' ä÷êîñºÅFcmdPage0_Click
+' ã@  î\ÅFÉyÅ[ÉWup(ÉyÅ[ÉW0)Œﬁ¿›âüâ∫éû≤Õﬁ›ƒ
+' à¯  êîÅFInteger : ≤›√ﬁØ∏Ωî‘çÜ
+' ---------------------------------------------------------------------------
+Private Sub cmdPage0_Click(Index As Integer)
+
+    If m_blnNoScroll Then Exit Sub
+    Call P_ScrollbarModule.subChangeVScrollBarValuePage(0, gridParamOffLine(Index%), ListScroll(Index%))
+
+End Sub
+'----------------------------------------------------------------------------
+
+' ---------------------------------------------------------------------------
+' ä÷êîñºÅFcmdPage1_Click
+' ã@  î\ÅFÉyÅ[ÉWdown(ÉyÅ[ÉW1)Œﬁ¿›âüâ∫éû≤Õﬁ›ƒ
+' à¯  êîÅFInteger : ≤›√ﬁØ∏Ωî‘çÜ
+' ---------------------------------------------------------------------------
+Private Sub cmdPage1_Click(Index As Integer)
+
+    If m_blnNoScroll Then Exit Sub
+    Call P_ScrollbarModule.subChangeVScrollBarValuePage(1, gridParamOffLine(Index%), ListScroll(Index%))
+    If gridParamOffLine(Index%).TopRow + ListScroll(Index%).LargeChange > gridParamOffLine(Index%).Rows Then
+        gridParamOffLine(Index%).TopRow = gridParamOffLine(Index%).Rows - ListScroll(Index%).LargeChange
+    Else
+        gridParamOffLine(Index%).TopRow = gridParamOffLine(Index%).TopRow + ListScroll(Index%).LargeChange
+    End If
+
+End Sub
+'----------------------------------------------------------------------------
+
+'----------------------------------------------------------------------------
+' ä÷êîñºÅFcmdTip0_Click
+' ã@  î\ÅFêÊì™É{É^Éìâüâ∫éû
+' à¯  êîÅFInteger : ≤›√ﬁØ∏Ωî‘çÜ
+' statusÅF¡™Ø∏çœ
+' ---------------------------------------------------------------------------
+Private Sub cmdTip0_Click(Index As Integer)
+    ListScroll(Index%).Value = 1
+End Sub
+
+'----------------------------------------------------------------------------
+' ä÷êîñºÅFcmdTip1_Click
+' ã@  î\ÅFèIí[É{É^Éìâüâ∫éû
+' à¯  êîÅFInteger : ≤›√ﬁØ∏Ωî‘çÜ
+' statusÅF¡™Ø∏çœ
+' ---------------------------------------------------------------------------
+Private Sub cmdTip1_Click(Index As Integer)
+    ListScroll(Index%).Value = gridParamOffLine(Index%).Rows - ListScroll(Index%).LargeChange
+    gridParamOffLine(Index%).TopRow = gridParamOffLine(Index%).Rows - ListScroll(Index%).LargeChange
+End Sub
+' ---------------------------------------------------------------------------
+
+' ---------------------------------------------------------------------------
+' ä÷êîñºÅFListScroll_Change
+' ã@  î\ÅFècÉXÉNÉçÅ[ÉãÉoÅ[ïœçX
+' à¯  êîÅFInteger : ≤›√ﬁØ∏Ωî‘çÜ
+' ---------------------------------------------------------------------------
+Private Sub ListScroll_Change(Index As Integer)
+    If m_blnNoScroll Then Exit Sub
+    Call P_ScrollbarModule.subVScrollGrid(gridParamOffLine(Index%), ListScroll(Index%))
+    If gridParamOffLine(Index%).TopRow > ListScroll(Index%).Value Then
+        gridParamOffLine(Index%).TopRow = ListScroll(Index%).Value
+    End If
+End Sub
+'------------------------------------------------------------------------------
+
+' ---------------------------------------------------------------------------
+' ä÷êîñºÅFListScroll_Scroll
+' ã@  î\ÅFècÉXÉNÉçÅ[ÉãÉoÅ[ïœçX
+' à¯  êîÅFInteger : ≤›√ﬁØ∏Ωî‘çÜ
+' ---------------------------------------------------------------------------
+Private Sub ListScroll_Scroll(Index As Integer)
+    If m_blnNoScroll Then Exit Sub
+    Call ListScroll_Change(Index%)
+End Sub
+'------------------------------------------------------------------------------
+
+' ---------------------------------------------------------------------------
+' ä÷êîñºÅFgridParamOffLine_SelChange
+' ã@  î\ÅFÉOÉäÉbÉhÉZÉãïœçXéûÇÃÉXÉNÉçÅ[ÉãÉoÅ[ìØä˙
+' à¯  êîÅFInteger : ≤›√ﬁØ∏Ωî‘çÜ
+' ---------------------------------------------------------------------------
+Private Sub gridParamOffLine_SelChange(Index As Integer)
+
+    Dim lngRowPos   As Long
+    Dim lngIndex    As Long
+    Dim lngAns      As Long
+    Dim lngRcpType  As Long ' ⁄ºÀﬂéÌï î‘çÜ
+    Dim lngTypePos  As Long ' ⁄ºÀﬂéÌï îzóÒî‘çÜ
+    Dim lngRcpNum   As Long
+    Dim lngParamTyp As Long
+    Dim lngParamNum As Long
+    Dim intParamNum As Integer
+    Dim intParamId  As Integer
+    Dim intFileNum  As Integer
+    Dim intCmbPos   As Integer
+    Dim intRowNo    As Integer
+    Dim intRowTop   As Integer
+    Dim strLog      As String
+    
+    Call Err.Clear
+    On Error GoTo ErrExit
+    
+    strLog$ = "gridParamOffLine_SelChange"
+    
+    ' Ins 2015/10/08 by Y.Tanabe ***>
+    m_blnInput = False
+    m_lngCurParType = -1
+    ' <***
+
+    ' ÉOÉäÉbÉhÉZÉãïœçXéûÇÃÉXÉNÉçÅ[ÉãÉoÅ[ìØä˙
+    m_blnNoScroll = True
+    Call P_ScrollbarModule.subGridScrollVScroll(gridParamOffLine(Index%), ListScroll(Index%))
+    m_blnNoScroll = False
+
+    ' Parameterçƒï\é¶
+    If Index% = 0 Then
+        ' æŸà íuÇÃéÊìæ
+        lngRowPos& = gridParamOffLine(Index%).Row&
+        If lngRowPos& < 1 Or DEFP_PARAMETER_MAX& < lngRowPos& Then
+            ' ëIëÇ≥ÇÍÇΩÉZÉãà íuÇ™ñ≥å¯Ç»ŒﬂºﬁºÆ›ÇæÇ¡ÇΩ
+            GoTo ExitSub
+        End If
+        '
+        ' æŸà íuÇÃ ﬂ◊“∞¿√ﬁ∞¿ÇæØƒ
+        m_typParamData = g_typParamData(lngRowPos&)
+        
+        ' ÉpÉâÉÅÅ[É^ï\é¶
+        intRowNo% = gridParamOffLine(1).Row
+        intRowTop% = gridParamOffLine(1).TopRow
+        Call CmbParamTop_Click
+        gridParamOffLine(1).Row = intRowNo%
+        gridParamOffLine(1).TopRow = intRowTop%
+    End If
+
+ExitSub:
+    On Error GoTo 0
+Exit Sub
+ErrExit:
+    Call zsubErrLog(strLog$, Err.Number&, Err.Source$, Err.Description$)
+GoTo ExitSub
+End Sub
+'-----------------------------------------------------------------------
+
+
+Private Function zfunDispTeaching(ByVal intFileNo As Integer, ByVal intParamNo As Integer) As Long
+    
+    Dim pLine         As New StringListClass
+    Dim lngItemLp     As Long
+    Dim lngItemCount  As Long
+    Dim lngValue      As Long
+    Dim intCount1     As Integer
+    Dim intCount2     As Integer
+    Dim strValue      As String
+    Dim strName       As String
+    Dim strFunction   As String
+    Dim strOther      As String
+    
+    Dim lngFileLp   As Long
+    Dim lngFileMax  As Long
+    
+    Call pLine.Clear
+    
+    pLine.Delimiter$ = Chr$(9)
+    
+    If 0 < intFileNo% Then
+        ' íPçÄñ⁄
+        lngItemCount = intFileNo + 1
+        lngItemLp = intFileNo
+    Else
+        ' AllëIë
+        lngItemCount = 9
+        lngItemLp = 0
+    End If
+    
+    lngItemLp = 1
+    For intCount1% = 1 To g_typParamListIndex.typTeachingIndex.intFileMaxCount%
+        For intCount2% = CInt(lngItemLp&) To FRM_TEXTLINEMAX%
+            With g_typParamListText.typTeachingText(intCount1%, intCount2%)
+        
+                If 0 < Len(Trim$(.strNo$)) And .strAt$ <> "@" Then
+                    
+                    lngValue& = fncGetMelsecData_DWord(.intSetLAddr%)
+                    If .intDigit% = 0 Then
+                        strValue$ = CStr(lngValue&)
+                    Else
+                        strValue$ = Trim$(CStr(lngValue& \ (10 ^ .intDigit%))) & "." & Right$(String$(.intDigit%, "0") & Trim$(CStr(lngValue& Mod (10 ^ .intDigit%))), .intDigit%)
+                    End If
+                    
+                        ' English
+                        strName$ = .strNameTextE$
+                        strFunction$ = .strFunctionTextE$
+                        strOther$ = .strOtherTextE$
+                    
+                    Call pLine.Add&(Right$("0000" & CStr(.intSetLAddr%), 4))
+                    Call pLine.Add&(.strNo$)
+                    Call pLine.Add&(strName$)
+                    Call pLine.Add&(strFunction$)
+                    Call pLine.Add&(strOther$)
+                    Call pLine.Add&(.strUnit$)
+                    Call pLine.Add&(strValue$)
+                    Call pLine.Add&(CStr(.lngMin&))
+                    Call pLine.Add&(CStr(.lngMax&))
+                    Call pLine.Add&(CStr(.intEdit%))
+                    Call pLine.Add&(CStr(.intDigit%))
+                    Call pLine.Add&("")
+                    Call pLine.Add&(CStr(.intShow%))
+                    Call pLine.Add&(CStr(.lngItemNo&))
+                    Call pLine.Add&("")
+                    
+                    gridParamOffLine(1).AddItem pLine.CommaText$
+                    
+    
+                    ' ÉOÉäÉbÉhÇÃçÇÇ≥ÇÇQî{Ç…Ç∑ÇÈ
+                    gridParamOffLine(1).RowHeight&(gridParamOffLine(1).Rows& - 1) = gridParamOffLine(1).RowHeight&(gridParamOffLine(1).Rows& - 1) * 2
+    
+                    ' SetïœçXïsâ¬ëÆê´îªíË
+                    If .intEdit% = 1 Then
+                        '
+                        gridParamOffLine(1).Cell(flexcpFontBold, gridParamOffLine(1).Rows& - 1, GRID_SETVALCOL%) = False                  ' SetílïœçXïsâ¬(ÉtÉHÉìÉgïWèÄ)
+                        ' 1çsêFÇïtÇØÇÈ
+                        gridParamOffLine(1).Cell(flexcpForeColor, gridParamOffLine(1).Rows& - 1, 0, gridParamOffLine(1).Rows& - 1, GRID_SETVALCOL%) = &HFF    ' SetílïœçXïsâ¬(ï∂éöêFïœçX)
+    
+                    End If
+                    '
+                    ' 1çsêFÇïœçXÇ∑ÇÈÅAManualéûÇÃÇ›ïœçXâ¬î\çÄñ⁄ÇÃï\é¶êFÇÃïœçX
+                    If .intEdit% = 0 Then
+    
+                        gridParamOffLine(1).Cell(flexcpFontBold, gridParamOffLine(1).Rows& - 1, GRID_SETVALCOL%) = True                       ' SetílïœçXâ¬(ÉtÉHÉìÉgïWèÄ)
+                        gridParamOffLine(1).Cell(flexcpForeColor, gridParamOffLine(1).Rows& - 1, 0, gridParamOffLine(1).Rows& - 1, GRID_SETVALCOL%) = vbCyan       ' SetílïœçXâ¬(ï∂éöêFïœçX)
+                    End If
+                    ' ï\é¶ëÆê´îªíË
+                    If .intShow% = 1 Then
+                        '
+                        gridParamOffLine(1).RowHidden(gridParamOffLine(1).Rows& - 1) = True                          ' í èÌï\é¶ÇµÇ»Ç¢
+                        '
+                    End If
+                        '
+                End If
+        
+            End With
+        Next intCount2%
+    Next intCount1%
+    
+    Call pLine.Add&("")
+    
+    If 0 < intFileNo% Then
+        ' íPçÄñ⁄ï\é¶
+        
+    Else
+        ' ëSï\é¶
+        
+    End If
+    
+    
+End Function
+
+' ---------------------------------------------------------------------------
+' ä÷êîñºÅFfncConvRcpType2RcpIndex
+' ã@  î\ÅF⁄ºÀﬂéÌï î‘çÜÇ⁄ºÀﬂîzóÒî‘çÜÇ…ïœä∑Ç∑ÇÈ
+' à¯  êîÅFInteger : ⁄ºÀﬂÇÃéÌï î‘çÜ
+' Å@  Å@ÅFInteger : ⁄ºÀﬂç\ë¢ëÃÇÃîzóÒî‘çÜ
+' ñﬂÇËílÅFê≥èÌéû:0, ¥◊∞éû:n
+' ---------------------------------------------------------------------------
+Private Function fncConvRcpType2RcpIndex(ByVal intRcpType As Integer, _
+                                         ByVal intListIndex As Integer) As Integer
+
+    Dim intRet  As Integer
+    Dim intMax  As Integer
+    Dim intLp1  As Integer
+    Dim intPos  As Integer
+    
+    intRet% = 0
+    
+    intPos% = 0
+    intMax% = m_typRecipeListIndex.intFileMaxCount%
+    For intLp1% = 1 To intMax%
+        If m_typRecipeListIndex.intTypeNo%(intLp1%) = intRcpType% Then
+            intPos = intPos + 1
+            If intPos = intListIndex% Then
+                intRet% = intLp1%
+                Exit For
+            End If
+        End If
+    Next intLp1%
+    
+    fncConvRcpType2RcpIndex% = intRet%
+
+End Function
+
+' ÉåÉVÉsî‘çÜÅ®ÉåÉVÉséÌï î‘çÜïœä∑
+' ---------------------------------------------------------------------------
+' ä÷êîñºÅFRecipeNumGetByRowPos
+' ã@  î\ÅF⁄ºÀﬂîzóÒî‘çÜÇ⁄ºÀﬂéÌï î‘çÜÇ…ïœä∑Ç∑ÇÈ
+' à¯  êîÅFLong : ⁄ºÀﬂÇÃéÌï î‘çÜ
+' Å@  Å@ÅFLong : ⁄ºÀﬂç\ë¢ëÃÇÃîzóÒî‘çÜ
+' ñﬂÇËílÅFê≥èÌéû:0, ¥◊∞éû:n
+' ---------------------------------------------------------------------------
+Private Function RecipeNumGetByRowPos(ByVal lngRowPos As Long, _
+                                      ByRef lngRcpNum As Long) As Long
+    
+    Dim lngRet  As Long
+    Dim lngAdj  As Long
+    Dim strLog  As String
+    
+    Call Err.Clear
+    On Error GoTo ErrExit
+    
+    strLog$ = "RecipeNumGetByRowPos: "
+    lngRet& = -1
+    
+    lngAdj& = 0
+    If 0 < Me.CmbParamType.ListIndex Then
+        ' ⁄ºÀﬂ¿≤ÃﬂÇ™ALLà»äO
+        If 1 < m_lngCurParType& Then
+            lngAdj& = (m_lngCurParType& - 1) * DEFP_RECIPE_MAX%
+        End If
+    End If
+    ' ëSï\é¶ÇÃéûÇÕçsî‘çÜ=⁄ºÀﬂî‘çÜ
+    lngRcpNum& = lngAdj& + lngRowPos&
+    
+    lngRet& = 0
+    
+ExitFunc:
+    On Error GoTo 0
+    If lngRet& <> 0 Then
+        Call zsubLog(strLog$, "Ret:[" & lngRet& & "], Ans:[ & lngans& & ], Row:[ & lngRow& & ]", True)
+    End If
+    RecipeNumGetByRowPos& = lngRet&
+Exit Function
+'
+ErrExit:
+    Call zsubErrLog(strLog$, Err.Number&, Err.Source$, Err.Description$)
+GoTo ExitFunc
+End Function
+
+' ---------------------------------------------------------------------------
+' ä÷êîñºÅFfncConvRowPos2RcpIndex
+' ã@  î\ÅFÉåÉVÉséÌï ëIëÉRÉìÉ{ÇÃçXêV
+' à¯  êîÅFInteger : ëIëÇ≥ÇÍÇÈCmbParamTopÇÃ≤›√ﬁØ∏Ωî‘çÜ
+' ñﬂÇËílÅFê≥èÌéû:0, ¥◊∞éû:n
+' ---------------------------------------------------------------------------
+Private Function subUpdateCmbParamTop(Optional ByVal intIndex As Integer = -1) As Long
+    
+    Dim intLp1  As Integer
+    Dim lngRet  As Long
+    Dim intPos  As Integer
+    Dim intNum  As Integer
+    Dim strLog  As String
+    
+    Call Err.Clear
+    On Error GoTo ErrExit
+    
+    strLog$ = "subUpdateCmbParamTop"
+    
+    lngRet = -1
+    
+    'ÉåÉVÉsëIëÉvÉãÉ_ÉEÉìÉÅÉjÉÖÅ[çÏê¨
+    CmbParamTop.Clear
+    For intLp1% = 1 To m_typRecipeListIndex.intFileMaxCount%
+        If Len(Trim$(m_typRecipeListIndex.strFileNames$(intLp1%))) > 0 Then
+            If m_typRecipeListIndex.intTypeNo%(intLp1%) = m_lngCurParType& Then
+                ' ÉåÉVÉsÉ^ÉCÉvÇ™àÍívÇ∑ÇÈÇ‡ÇÃÇæÇØÇï\é¶
+                Me.CmbParamTop.AddItem Left$(Trim$(m_typRecipeListIndex.strAreaType$(intLp1%)) & Space$(20), 20)
+            End If
+        End If
+    Next intLp1%
+    
+    ' êÊì™çÄñ⁄ê›íË
+    intPos% = CmbParamTop.ListIndex%
+    If -1 < intIndex% Or intPos% < 0 Then
+        ' ï\é¶à íuÇÃéwíËÇ™Ç†Ç¡ÇΩÇ©,ÿΩƒ≤›√ﬁØ∏ΩÇ™ñ¢ëIëÇæÇ¡ÇΩ
+        intNum% = Me.CmbParamTop.ListCount%
+        If intNum% <= intIndex% Or intPos% < 0 Then
+            ' îÕàÕäOÇ…Ç»Ç¡ÇΩèÍçáÇÕListIndex:0ÇæØƒ
+            intIndex% = 0
+        End If
+        If 0 < intNum% And intIndex% < intNum% Then
+            ' ï\é¶à íuÉZÉbÉg(intIndex% Ç™ ListIndexì‡ÇÃóLå¯îÕàÕÇ…Ç†Ç¡ÇΩ)
+            Me.CmbParamTop.ListIndex% = intIndex%
+        End If
+    End If
+    
+    lngRet& = 0
+    
+ExitFunc:
+    On Error GoTo 0
+    subUpdateCmbParamTop = lngRet&
+Exit Function
+ErrExit:
+    Call zsubErrLog(strLog$, Err.Number&, Err.Source$, Err.Description$)
+GoTo ExitFunc
+End Function
+
+' ---------------------------------------------------------------------------
+' ä÷êîñºÅFzsubErrLog
+' ã@  î\ÅF”ºﬁ≠∞ŸêÍóp¥◊∞€∏ﬁ◊Ø ﬂ∞ä÷êî
+' à¯  êîÅFString  : €∏ﬁï∂éöóÒ(”ºﬁ≠∞Ÿñº)
+' Å@  Å@ÅFBoolean : ¥◊∞ópÃ◊∏ﬁ
+' ---------------------------------------------------------------------------
+Private Sub zsubErrLog(ByVal strModName As String, _
+                       ByVal lngErrNum As Long, _
+                       ByVal strErrSrc As String, _
+                       ByVal strErrDesc As String)
+
+    Dim strLog  As String
+    
+    If strModName$ = "" Then Exit Sub          ' ëŒè€√ﬁ∞¿ñ≥Çµ
+    
+    strLog$ = strModName$ & ": Error Occured "
+    
+    Call GS_LogError("frmParamEdit." & strLog$, lngErrNum&, strErrSrc$, strErrDesc$)
+    
+End Sub
+
+' ---------------------------------------------------------------------------
+' ä÷êîñºÅFzsubLog
+' ã@  î\ÅF”ºﬁ≠∞ŸêÍóp€∏ﬁ◊Ø ﬂ∞ä÷êî
+' à¯  êîÅFString  : €∏ﬁï∂éöóÒ(”ºﬁ≠∞Ÿñº)
+' Å@  Å@ÅFString  : €∏ﬁï∂éöóÒ(è⁄ç◊)
+' Å@  Å@ÅFBoolean : ¥◊∞ópÃ◊∏ﬁ
+' ---------------------------------------------------------------------------
+Private Sub zsubLog(ByVal strModName As String, _
+                    Optional ByVal strDesc As String = "", _
+                    Optional ByVal blnErr As Boolean = False)
+    
+    Dim strLog  As String
+    Dim strFail As String
+    
+    If strModName$ = "" Then Exit Sub         ' ëŒè€√ﬁ∞¿ñ≥Çµ
+    
+    If blnErr Then
+        strFail$ = ": ProcessFail "
+    Else
+        strFail$ = ""
+    End If
+    
+    strLog$ = strModName$ & strFail$ & strDesc$
+    
+    Call GS_LogEvt("frmParamEdit." & strLog$, blnErr)
+    
+End Sub
+
+' ---------------------------------------------------------------------------
+' ä÷êîñºÅFzsubDispDialog
+' ã@  î\ÅFämîF¿ﬁ≤±€∏ﬁÇï\é¶Ç∑ÇÈ
+' à¯  êîÅFenumDlgFuncNum  : ämîF¿ﬁ≤±€∏ﬁã@î\î‘çÜ
+' ---------------------------------------------------------------------------
+Private Sub zsubDispDialog(ByVal enmFuncNum As enumDlgFuncNum)
+    
+    Dim Lp1         As Integer
+    Dim intMax      As Integer
+    Dim strCaption  As String
+    Dim strMsg      As String
+    
+    ' ämîFÉ_ÉCÉA?ÉOï\é¶ëOÇ…É`ÉFÉbÉNÇçsÇ§
+    Select Case enmFuncNum
+    
+        Case enumDlgFuncNum.edfn_Delete
+        
+            ' RecipeIDÇ™óLå¯Ç©Ç«Ç§Ç©îªíËÇçsÇ§
+            If gridParamOffLine(0).TextMatrix(gridParamOffLine(0).Row&, 1) = "" Then
+                strMsg$ = "There is not data."
+                Call frmMsgBox.ShowMessageBox("Delete Failure", strMsg$, 5000)
+                Exit Sub
+            End If
+            
+            ' ?çH?Ç©Ç«Ç§Ç©îªíËÇçsÇ§
+            intMax% = g_typSystemParam.typWaferMax.intPortCount%
+
+            For Lp1% = 1 To intMax%
+
+                If fncGetProStart(Lp1%) = True Then
+                    strMsg$ = "Under processing, it isn't possible to delete."
+                    Call frmMsgBox.ShowMessageBox("Delete Failure", strMsg$, 5000)
+                    Exit Sub
+                End If
+
+            Next Lp1%
+            
+        Case enumDlgFuncNum.edfn_Save
+            intMax% = g_typSystemParam.typWaferMax.intPortCount%
+
+'            For Lp1% = 1 To intMax%
+            For Lp1% = 1 To (intMax% - 2) ' 20231214 allen modify
+
+                If fncGetProStart(Lp1%) = True Then
+                    strMsg$ = "Under processing, it isn't possible to change."
+                    Call frmMsgBox.ShowMessageBox("Save Failure", strMsg$, 5000)
+                    Exit Sub
+                End If
+            
+            Next Lp1%
+            
+    End Select
+    
+    Select Case enmFuncNum
+    
+        Case enumDlgFuncNum.edfn_Delete
+
+            strCaption$ = "Confirmation of the parameter delete"
+            strMsg$ = "Selected recipe will be deleted." & vbCrLf & "Do you continue parameter DELETE operation?"
+
+        Case enumDlgFuncNum.edfn_Save
+
+            strCaption$ = "Confirmation of the parameter save"
+            strMsg$ = "Selected parameter will be changed." & vbCrLf & "Do you continue parameter SAVE operation?"
+            
+        Case Else
+            m_enmFuncNum = enumDlgFuncNum.edfn_Void
+    
+    End Select
+    
+    m_enmFuncNum = enmFuncNum
+    
+    Me.Enabled = False
+    Call m_frmMsgDialog.ShowMessageDialog(strCaption$, strMsg$, eDialogRet.eRetCancel, eButtonType.eBtnOKCancel, Me)
+        
+End Sub
+
+' ---------------------------------------------------------------------------
+' ä÷êîñºÅFm_frmMsgDialog_ResponseSet
+' ã@  î\ÅFämîF¿ﬁ≤±€∏ﬁâûìöèàóùÇçsÇ§
+' à¯  êîÅFInteger  : âûìöåãâ î‘çÜ (eDialogRetå^)
+' ---------------------------------------------------------------------------
+Private Sub m_frmMsgDialog_ResponseSet(ByVal intResNo As Integer)
+    
+    If intResNo = eDialogRet.eRetOK Then
+        ' DialogÇ≈OKÇ™ëIëÇ≥ÇÍÇΩ
+        Select Case m_enmFuncNum
+            Case enumDlgFuncNum.edfn_Delete
+                ' ïœêîì‡ÉNÉäÉA
+                Call subParameterTableDelete
+                
+            Case enumDlgFuncNum.edfn_Save
+                ' ÉZÅ[Éuèàóù
+                Call subSaveFunction
+                
+        End Select
+        
+    End If
+    
+    ' ílÇÃÿæØƒ
+    m_enmFuncNum = enumDlgFuncNum.edfn_Void
+    ' ÉÅÉbÉZÅ[ÉWÉ_ÉCÉAÉçÉOÇï¬Ç∂ÇÈ
+    Call m_frmMsgDialog.HideMessageDialog
+    
+    Me.Enabled = True
+    
+End Sub
+
+' +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+' ä÷êîñºÅFParameterDataRefresh
+' ã@  î\ÅFÉpÉâÉÅÅ[É^ÉfÅ[É^çXêV
+' à¯  êîÅFÇ»Çµ
+' çÏÅ@ê¨ÅF2009/11/25 K.Okutani(YPE)
+' +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Public Sub ParameterDataRefresh()
+
+    Dim strDate     As String
+    Dim strTime     As String
+
+    If m_blnCopy = True Then
+        Exit Sub
+    End If
+    
+    ' Ins. 2015/10/08 by Y.Tanabe ***>
+    If m_blnInput Or m_blnEditMode Then
+        Exit Sub
+    End If
+    ' <***
+
+    m_typParamData = g_typParamData(gridParamOffLine(0).Row&)
+
+    Me.lblDate.Caption = ""
+    If m_typParamData.strParamEntDate <> "" Then
+            strDate$ = CDate(Format$(Left$(m_typParamData.strParamEntDate, 8), "@@@@/@@/@@"))
+            strTime$ = Format$(Right$(m_typParamData.strParamEntDate, 6), "@@:@@:@@")
+        If IsDate(strDate$) Then
+                Me.lblDate.Caption = "Last Update: " & Format$(strDate$, "mm/dd/yyyy") & Space$(1) _
+                                    & Format$(strTime$, "hh:nn:ss AM/PM")
+        End If
+    End If
+
+End Sub
+
+Private Sub subScrollDisEnable(ByVal intNo As Integer)
+
+    cmdTip0(intNo).Enabled = False
+    cmdTip1(intNo).Enabled = False
+    cmdPage0(intNo).Enabled = False
+    cmdPage1(intNo).Enabled = False
+    cmdScroll0(intNo).Enabled = False
+    cmdScroll1(intNo).Enabled = False
+
+End Sub
+
+' Ins. 2015/10/08 by Y.Tanabe ***>
+Private Sub subSetGridEditData(ByVal lngBeforeParamType As Long, ByVal lngSelectParamType As Long)
+
+    ' GridÇ©ÇÁàÍéûïœêîÇ÷ÉRÉsÅ[
+    Call subCopyGridData(lngBeforeParamType, True)
+    
+    ' Del. 2015/11/17 by Y.Tanabe ***>
+    '' àÍéûïœêîÇ©ÇÁGridÇ÷ÉRÉsÅ[
+    'Call subCopyGridData(lngSelectParamType, False)
+    ' <***
+
+End Sub
+
+Private Sub subCopyGridData(ByVal lngParamType As Long, ByVal blnFromGrid As Boolean)
+
+    Dim Lp1             As Integer
+    Dim Lp2             As Integer
+    Dim intFileMax      As Integer
+    Dim intLineMax      As Integer
+    Dim strData         As String
+    
+    If Not m_blnEditMode Then
+        Exit Sub
+    End If
+
+    Select Case m_lngCurParType
+    Case 0 ' √®∞¡›∏ﬁ√ﬁ∞¿
+        intFileMax% = g_typParamListIndex.typTeachingIndex.intFileMaxCount%
+        For Lp1% = 1 To intFileMax%
+        
+            For Lp2% = 1 To FRM_TEXTLINEMAX%
+                If g_typParamListText.typTeachingText(Lp1%, Lp2%).strNo$ = "" Then
+                    Exit For
+                End If
+                If g_typParamListText.typTeachingText(Lp1%, Lp2%).strAt$ <> "@" Then
+                    If blnFromGrid Then
+                        strData$ = gridParamOffLine(1).Cell(flexcpText&, Lp1%, enumTeachingGridCol.etg_strSetVal)
+                        m_typParamData.strTeachingData(Lp1%, Lp2%) = strData$
+                    Else
+                        strData$ = m_typParamData.strTeachingData(Lp1%, Lp2%)
+                        gridParamOffLine(1).Cell(flexcpText&, Lp1%, enumTeachingGridCol.etg_strSetVal) = strData$
+                    End If
+                End If
+            Next Lp2%
+            
+        Next Lp1%
+    
+    Case 1 ' ”∞ƒﬁ√ﬁ∞¿
+        intFileMax% = g_typParamListIndex.typParameterIndex.intFileMaxCount%
+        For Lp1% = 1 To intFileMax%
+        
+            For Lp2% = 1 To FRM_TEXTLINEMAX%
+                If g_typParamListText.typParameterText(Lp1%, Lp2%).strNo$ = "" Then
+                    Exit For
+                End If
+                If g_typParamListText.typParameterText(Lp1%, Lp2%).strAt$ <> "@" Then
+                    If blnFromGrid Then
+                        strData$ = gridParamOffLine(1).Cell(flexcpText&, Lp1%, enumTeachingGridCol.etg_strSetVal)
+                        m_typParamData.strModeData(Lp1%, Lp2%) = strData$
+                    Else
+                        strData$ = m_typParamData.strModeData(Lp1%, Lp2%)
+                        gridParamOffLine(1).Cell(flexcpText&, Lp1%, enumTeachingGridCol.etg_strSetVal) = strData$
+                    End If
+                End If
+            Next Lp2%
+            
+        Next Lp1%
+    
+    Case 2 ' ¿≤œ∞√ﬁ∞¿
+        intFileMax% = g_typParamListIndex.typTimerIndex.intFileMaxCount%
+        For Lp1% = 1 To intFileMax%
+        
+            For Lp2% = 1 To FRM_TEXTLINEMAX%
+                If g_typParamListText.typTimerText(Lp1%, Lp2%).strNo$ = "" Then
+                    Exit For
+                End If
+                If g_typParamListText.typTimerText(Lp1%, Lp2%).strAt$ <> "@" Then
+                    If blnFromGrid Then
+                        strData$ = gridParamOffLine(1).Cell(flexcpText&, Lp1%, enumTeachingGridCol.etg_strSetVal)
+                        m_typParamData.strTimerData(Lp1%, Lp2%) = strData$
+                    Else
+                        strData$ = m_typParamData.strTimerData(Lp1%, Lp2%)
+                        gridParamOffLine(1).Cell(flexcpText&, Lp1%, enumTeachingGridCol.etg_strSetVal) = strData$
+                    End If
+                End If
+            Next Lp2%
+            
+        Next Lp1%
+        
+    End Select
+
+End Sub
+' <***

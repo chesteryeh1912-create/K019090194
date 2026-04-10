@@ -1,0 +1,132 @@
+; --------------------------------------------------------------------------------
+;
+; ECID List define file.
+;
+; Create: 2009/03/12 By T.Tometsuka.
+;  Moify: 2009/03/26 By T.Tometsuka. ECID1000 既定値修正
+;  Moify: 2009/04/07 By T.Tometsuka. ECID1011 to 1016
+;  Modify: 2012/01/16 By K.Okutani(YPE) Timer format, Add items in parameter
+;
+; --------------------------------------------------------------------------------
+
+;-----------------------------------------------------------------------------------------------------------------------
+; ﾌｨｰﾙﾄﾞの内訳と?意
+;      No : 単なる行番? (このﾌｨｰﾙﾄﾞは内?では読み捨てているので飛び番でも可)
+;    ECID : 仕様?記載のECIDの値 (内?では文?の扱いなので??は仕様?定義のECIDの最大??に?一させる?)
+;    Area : 値が記憶されているﾃﾞｰﾀ領域  0:PLCのﾀｲﾏｰｴﾘ? 1:PLCのﾊﾟﾗﾒｰﾀｴﾘ? 2:PC固有のﾌｧｲﾙ
+;     Grp : 各ﾃｷｽﾄのｸﾞﾙｰﾌﾟ番? (MonitorText.Iniの?該ｾｸｼｮ?ﾌTEXT##番?と?わせる?)
+;  ListNo : ﾃｷｽﾄの物?的番? (各ﾃｷｽﾄﾌｧｲﾙの最左列の番?と?わせる)
+;    Type : ECVﾃﾞｰﾀを格納するｱｲﾃﾑの型 (仕様?のECID定義に記載されているｱｲﾃﾑ型と?わせる)
+;  Format : ﾌｫｰﾏｯﾄ記述文? (これによって小??の??や整??の??の判定を行っている。省略?はﾁｪｯｸなし)
+; Default : 既定値(小?点を付けないで設定すること)
+;     Min : 最小値(小?点を付けないで設定すること)
+;     Max : 最大値(小?点を付けないで設定すること)
+;   Units : 単位
+;  ECName : EC Name
+;-----------------------------------------------------------------------------------------------------------------------
+
+
+; PC固有ﾃﾞｰﾀを示すECIDﾘｽ?
+;-----------------------------------------------------------------------------------------------------------------------
+; No    ECID Area Grp ListNo   Type   Format    Default     Min      Max      Units   ECName
+;-----------------------------------------------------------------------------------------------------------------------
+0001,   5001,   2,  0,  0001,   F52,        ,   65535,        0,   65535,       sec,  EstablishCommunicationsTimeout
+0002,   5002,   2,  0,  0002,   F51,        ,       1,        0,       2,          ,  TimeFormat
+0003,   5003,   2,  0,  0003,   F51,        ,       1,        0,       1,          ,  LocalRemoteState
+0004,   5004,   2,  0,  0004,   F51,        ,       2,        0,       3,          ,  InitializeControlState
+0005,   5005,   2,  0,  0005,   F51,        ,       0,        0,       1,          ,  CommunicationErrorState
+0006,   5006,   2,  0,  0006,   F20,        ,        ,         ,        ,          ,  EqpName
+0007,   5021,   2,  0,  0007,   F52,        ,      45,        0,     240,       sec,  FrameIDRecoveryWaitTime
+0008,   5022,   2,  0,  0008,   F51,        ,       4,        0,       4,          ,  FrameIDRecoveryActionType
+0009,   5023,   2,  0,  0009,   F52,        ,      45,        0,     240,       sec,  WaferIDRecoveryWaitTime
+0010,   5024,   2,  0,  0010,   F51,        ,       3,        0,       3,          ,  WaferIDRecoveryActionType
+0011,   5025,   2,  0,  0011,   F52,        ,      45,        0,     240,       sec,  QRCodeRecoveryWaitTime
+0012,   5026,   2,  0,  0012,   F51,        ,       3,        0,       3,          ,  QRCodeRecoveryActionType
+0013,   5031,   2,  0,  0013,   F52,        ,      45,        0,     240,       sec,  AlignmentRecoveryWaitTime
+0014,   5032,   2,  0,  0014,   F51,        ,       1,        0,       3,          ,  AlignmentRecoveryActionType
+0015,   5041,   2,  0,  0015,   F52,        ,      45,        0,     240,       sec,  PeelRecoveryWaitTime
+0016,   5042,   2,  0,  0016,   F51,        ,       3,        0,       3,          ,  PeelRecoveryActionType
+0017,   5051,   2,  0,  0017,   F52,        ,       2,        1,     999,       sec,  TP1
+0018,   5052,   2,  0,  0018,   F52,        ,       2,        1,     999,       sec,  TP2
+0019,   5053,   2,  0,  0019,   F52,        ,      60,        1,     999,       sec,  TP3
+0020,   5054,   2,  0,  0020,   F52,        ,      60,        1,     999,       sec,  TP4
+0021,   5055,   2,  0,  0021,   F52,        ,       2,        1,     999,       sec,  TP5
+0022,   5056,   2,  0,  0022,   F52,        ,       2,        1,     999,       sec,  TP6
+0023,   5061,   2,  0,  0023,   F11,        ,       1,        0,       1,          ,  EnableSubstReadingSM
+0024,   5062,   2,  0,  0024,   F11,        ,       1,        0,       1,          ,  EnableFrameIDVerification
+;-----------------------------------------------------------------------------------------------------------------------
+
+
+; PLCﾊﾟﾗﾒｰﾀﾃﾞｰﾀを示すECIDﾘｽ?
+;-----------------------------------------------------------------------------------------------------------------------
+; No    ECID Area Grp ListNo   Type   Format    Default     Min      Max      Units   ECName
+;-----------------------------------------------------------------------------------------------------------------------
+0101,   5101,   1,  0,  0001,   F51,        ,       0,        0,       1,          ,  Buzzer(0=no use 1=use)
+0104,   5104,   1,  0,  0004,   F51,        ,       0,        0,       1,          ,  Glass ID read (0=Disable 1=Enable)
+0108,   5108,   1,  0,  0008,   F51,        ,       0,        0,       1,          ,  Wafer ID read (0=Disable 1=Enable)
+0109,   5109,   1,  0,  0009,   F51,        ,       0,        0,       1,          ,  Frame ID read (0=Disable 1=Enable)
+0113,   5113,   1,  0,  0013,   F51,        ,       0,        0,       1,          ,  XY Measurement(0:no use 1:use)
+0114,   5114,   1,  0,  0014,   F51,        ,       0,        0,       1,          ,  Ionizer(0:no use 1:use)
+0201,   5201,   1,  1,  0001,   F51,        ,       0,        0,       2,          ,  Table select(0:both 1:TT1 2:TT2)
+0202,   5202,   1,  1,  0002,   F52,        ,       1,        1,      99,         %,  TR Normal Speed
+0203,   5203,   1,  1,  0003,   F52,        ,       1,        1,      99,         %,  TR Load/Unload Speed
+0204,   5204,   1,  1,  0004,   F52,        ,       1,        1,      99,         %,  TR 1Step Motion Speed
+0207,   5207,   1,  1,  0007,   F20,   ##.##,       0,        0,    7000,        mm,  Distance (Peel Bar Edge to Roller Top)
+0209,   5209,   1,  1,  0008,   F20,  ##.###,    1000,     1000,   20000,        mm,  25-Slot Cassette Slot Pitch
+0210,   5210,   1,  1,  0010,   F20,    #.##,      10,        0,     500,        mm,  Frame Thickness
+0211,   5211,   1,  1,  0011,   F52,        ,       0,        0,    9999,          ,  Warning Count of Peeling Counter
+0212,   5212,   1,  1,  0012,   F51,        ,       0,        0,       3,          ,  Alignment centering count
+0213,   5213,   1,  1,  0013,   F20,   ##.##,       0,        0,    4000,         W,  Laser power low limit (0=No use)
+0301,   5301,   1,  2,  0001,   F20,   ###.#,     900,      900,    1100,         %,  Peel Tape Draw Rate
+0302,   5302,   1,  2,  0002,   F20,   ##.##,       0,        0,    5000,        mm,  Peel tape rewind distance
+0303,   5303,   1,  2,  0003,   F20,  ###.##,       0,        0,   99999,        mm,  Peeling unit contact point X
+0304,   5304,   1,  2,  0004,   F20,   ##.##,       0,        0,    9999,        mm,  Peeling unit contact point Z
+0305,   5305,   1,  2,  0005,   F51,        ,       0,        0,       2,          ,  Wafer edge(0=No 1=Wafer 2=Cassette)
+0306,   5306,   1,  2,  0006,   F52,        ,       0,        0,    8000,          ,  Standard Tape Widn Torgue
+0307,   5307,   1,  2,  0007,   F52,        ,       0,        0,     999,          ,  Automatic peel tape rewind time
+0308,   5308,   1,  2,  0008,   F20,     #.#,       5,        5,      50,         m,  Peel tape forwarding length
+0501,   5501,   1,  4,  0001,   F20,   ##.##,       0,        0,    2000,        mm,  Cassette Slot Pitch
+0502,   5502,   1,  4,  0002,   F52,        ,       0,        1,      50,     slots,  Cassette Slot Numbers
+0503,   5503,   1,  4,  0003,   F51,        ,       0,        0,       1,          ,  Glass stack mode(0=no use 1=use)
+0504,   5504,   1,  4,  0004,   F51,        ,       0,        0,       1,          ,  Glass stack (0=bottom to top 1=top to bottom)
+0505,   5505,   1,  4,  0005,   F51,        ,       0,        0,       1,          ,  Glass LTHC side select(0=Up 1=Down)
+0506,   5506,   1,  4,  0006,   F20,    #.##,       0,        0,     500,        mm,  [Cassette] Lower Space
+0507,   5507,   1,  4,  0007,   F20,    #.##,       0,        0,     500,        mm,  [Cassette] Upper Space
+0508,   5508,   1,  4,  0008,   F20,   ###.#,    2000,     2000,    5000,        mm,  [Cassette] Backward Space
+0511,   5511,   1,  4,  0011,   F20,   ##.##,     500,      500,    2000,        mm,  [G-AL] Upper Space
+0512,   5512,   1,  4,  0012,   F20,   ###.#,    2000,     2000,    5000,        mm,  [G-AL] Backward Space
+0516,   5516,   1,  4,  0016,   F20,   ##.##,     500,      500,    2000,        mm,  [G-TMP] Lower Space
+0517,   5517,   1,  4,  0017,   F20,   ##.##,     500,      500,    2000,        mm,  [G-TMP] Upper Space
+0518,   5518,   1,  4,  0018,   F20,   ###.#,    2000,     2000,    5000,        mm,  [G-TMP] Backward Space
+0601,   5601,   1,  5,  0001,   F52,        ,       0,        0,     100,         %,  Robot Over Ride
+0602,   5602,   1,  5,  0002,   F20,    #.##,       0,        0,     200,        mm,  Glass Thickness
+0701,   5701,   0,  0,  0001,   F20,    ##.#,       0,        0,     999,          ,  TR Vacuum On delay
+0702,   5702,   0,  0,  0002,   F20,    ##.#,       0,        0,     999,          ,  TR Vacuum Off delay
+0705,   5705,   0,  0,  0005,   F20,    ##.#,       0,        0,     999,          ,  Alignmnet Base Centering delay
+0706,   5706,   0,  0,  0006,   F20,    ##.#,       0,        0,     999,          ,  Alignment Centerling delay
+0707,   5707,   0,  0,  0007,   F20,    ##.#,       0,        0,     999,          ,  Alignment Measurement delay
+0708,   5708,   0,  0,  0008,   F20,    ##.#,       0,        0,     999,          ,  Alignment Head Vacuum On delay
+0709,   5709,   0,  0,  0009,   F20,    ##.#,       0,        0,     999,          ,  Alignment Head Vacuum Off delay
+0710,   5710,   0,  0,  0010,   F20,    ##.#,       0,        0,     999,          ,  Alignment Stage Vacuum On delay
+0711,   5711,   0,  0,  0011,   F20,    ##.#,       0,        0,     999,          ,  Alignment Stage Vacuum Off delay
+0716,   5716,   0,  0,  0016,   F20,    ##.#,       0,        0,     999,          ,  Turn Table Suction Time
+0717,   5717,   0,  0,  0017,   F20,    ##.#,       0,        0,     999,          ,  Turn Table rotate delay
+0720,   5720,   0,  0,  0020,   F20,    ##.#,       0,        0,     999,          ,  Laser Start Delay Time
+0723,   5723,   0,  0,  0023,   F20,    ##.#,       0,        0,     999,          ,  Glass Demount Head up delay
+0724,   5724,   0,  0,  0024,   F20,    ##.#,       0,        0,     999,          ,  Glass Demount Head vacuum delay
+0725,   5725,   0,  0,  0025,   F20,    ##.#,       0,        0,     999,          ,  Glass Demount Head suction break Time
+0726,   5726,   0,  0,  0026,   F20,    ##.#,       0,        0,     999,          ,  Glass Demount release Time
+0731,   5731,   0,  0,  0031,   F20,    ##.#,       0,        0,     999,          ,  Alignmnet suction break Time
+0733,   5733,   0,  0,  0033,   F20,    ##.#,       0,        0,     999,          ,  Turn Table 1 suction break Time
+0734,   5734,   0,  0,  0034,   F20,    ##.#,       0,        0,     999,          ,  Turn Table 2 suction break Time
+0736,   5736,   0,  0,  0036,   F20,    ##.#,       0,        0,     999,          ,  [LS]Loading Pin Up delay
+0737,   5737,   0,  0,  0037,   F20,    ##.#,       0,        0,     999,          ,  [LS]Loading Pin Down delay
+0740,   5740,   0,  0,  0040,   F20,    ##.#,       0,        0,     999,          ,  [FLU]Chuck close delay
+0741,   5741,   0,  0,  0041,   F20,    ##.#,       0,        0,     999,          ,  [FLU]Chuck open delay
+0742,   5742,   0,  0,  0042,   F20,    ##.#,       0,        0,     999,          ,  [FLU]Chuck Up-Down1 delay
+0743,   5743,   0,  0,  0043,   F20,    ##.#,       0,        0,     999,          ,  [FLU]Chuck Up-Down2 delay
+;
+0801,   5801,   0,  1,  0001,   F20,    ##.#,       0,        0,     999,          ,  Mapping Start Delay
+0802,   5802,   0,  1,  0002,   F20,    ##.#,       0,        0,     999,          ,  Robot Vacuum On Verification Delay
+0803,   5803,   0,  1,  0003,   F20,    ##.#,       0,        0,     999,          ,  Robot Vacuum Off Delay
+;-----------------------------------------------------------------------------------------------------------------------

@@ -1,0 +1,87 @@
+;------------------------------------------------------------------------------------------
+;
+;   Monitor System
+;                                                                      
+;	File name : 20Axis_Teaching_Para.txt
+;
+;	Convert-Date : 2015/09/18 00:00:00
+;
+;------------------------------------------------------------------------------------------
+;	Item	A. Device number
+;               B. Enabled or unenabled, @ = unenabled
+;               C. Group text: up to 20 half-characters
+;               D. Function text: up to 20 half-characters
+;               E. Name text: up to 30 half-characters
+;               F. Unit: up to 15 half-characters
+;         	G. Set value edit attribute: 0 = Can be modified, 1 = cannot be modified
+;          	H. Display attribute: 0 = always displayed, 1 = displayed by pass word input
+;          	I. Minimun value: Minimum valid setting value.
+;          	J. Maximum value: Maximum valid setting value.
+;         	K. Decimal number: 0 = 0000, 1 = 000.0,  2 = 00.00, 3 = 0.000, 4 = 00.0000
+;		   If the value is set to N, only the unit (D) is displayed, not the maximum value(H) and minimum value(G)
+;		L. The value of the PLC lower register(class D register)
+; 		M. Word: store wordsƒh
+;
+;          0         1     ,    0         1     ,    0         1         2     ,       0
+;234,1,12345678901234567890,12345678901234567890,123456789012345678901234567890,1234567890123456,1,1,12345678,12345678,1,1234,1234
+;-A-,B,---------C----------,---------D----------,--------------E---------------,-------F--------,G,H,----I---,----J---,K,--L-,--M-
+;
+; 20 axis position data
+;
+0001, ,LP1 For-Backward    ,Position data       ,Manual set position           ,mm              ,0,0,00000000,00020000,2,3300,3301
+0002, ,LP1 For-Backward    ,Position data       ,OHT receive position          ,mm              ,0,0,00000000,00020000,2,3302,3303
+0003, ,LP1 For-Backward    ,Position data       ,Cassette set position         ,mm              ,0,0,00000000,00020000,2,3304,3305
+0004,@,LP1 For-Backward    ,Position data       ,                              ,mm              ,0,0,00000000,00020000,2,3306,3307
+0005,@,LP1 For-Backward    ,Position data       ,                              ,mm              ,0,0,00000000,00020000,2,3308,3309
+0006,@,LP1 For-Backward    ,Position data       ,                              ,                ,0,0,00000000,00000000,0,3310,3311
+0007,@,LP1 For-Backward    ,Position data       ,                              ,                ,0,0,00000000,00000000,0,3312,3313
+0008,@,LP1 For-Backward    ,Position data       ,                              ,                ,0,0,00000000,00000000,0,3314,3315
+0009,@,LP1 For-Backward    ,Position data       ,                              ,                ,0,0,00000000,00000000,0,3316,3317
+0010,@,LP1 For-Backward    ,Position data       ,                              ,                ,0,0,00000000,00000000,0,3318,3319
+0011,@,LP1 For-Backward    ,Position data       ,                              ,                ,0,0,00000000,00000000,0,3320,3321
+0012,@,LP1 For-Backward    ,Position data       ,                              ,                ,0,0,00000000,00000000,0,3322,3323
+0013,@,LP1 For-Backward    ,Position data       ,                              ,                ,0,0,00000000,00000000,0,3324,3325
+0014,@,LP1 For-Backward    ,Position data       ,                              ,                ,0,0,00000000,00000000,0,3326,3327
+0015,@,LP1 For-Backward    ,Position data       ,                              ,                ,0,0,00000000,00000000,0,3328,3329
+0016,@,LP1 For-Backward    ,Position data       ,                              ,                ,0,0,00000000,00000000,0,3330,3331
+0017,@,LP1 For-Backward    ,Position data       ,                              ,                ,0,0,00000000,00000000,0,3332,3333
+0018,@,LP1 For-Backward    ,Position data       ,                              ,                ,0,0,00000000,00000000,0,3334,3335
+0019,@,LP1 For-Backward    ,Position data       ,                              ,                ,0,0,00000000,00000000,0,3336,3337
+0020,@,LP1 For-Backward    ,Position data       ,                              ,                ,0,0,00000000,00000000,0,3338,3339
+0021,@,LP1 For-Backward    ,Position data       ,Prohibition of use            ,                ,0,0,00000000,00000000,0,3340,3341
+0022,@,LP1 For-Backward    ,Position data       ,Prohibition of use            ,                ,0,0,00000000,00000000,0,3342,3343
+0023,@,LP1 For-Backward    ,Position data       ,Prohibition of use            ,                ,0,0,00000000,00000000,0,3344,3345
+0024,@,LP1 For-Backward    ,Position data       ,Prohibition of use            ,                ,0,0,00000000,00000000,0,3346,3347
+0025,@,LP1 For-Backward    ,Position data       ,Prohibition of use            ,                ,0,0,00000000,00000000,0,3348,3349
+;
+; 20 axis speed data
+;
+0026, ,LP1 For-Backward    ,Speed data          ,Manual set pos speed          ,mm/sec          ,0,0,00000001,00000050,0,3350,3351
+0027, ,LP1 For-Backward    ,Speed data          ,OHT receive pos speed         ,mm/sec          ,0,0,00000001,00000050,0,3352,3353
+0028, ,LP1 For-Backward    ,Speed data          ,Cassette set pos speed        ,mm/sec          ,0,0,00000001,00000050,0,3354,3355
+0029,@,LP1 For-Backward    ,Speed data          ,                              ,mm/sec          ,0,0,00000001,00000050,0,3356,3357
+0030,@,LP1 For-Backward    ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,3358,3359
+0031,@,LP1 For-Backward    ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,3360,3361
+0032,@,LP1 For-Backward    ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,3362,3363
+0033,@,LP1 For-Backward    ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,3364,3365
+0034,@,LP1 For-Backward    ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,3366,3367
+0035,@,LP1 For-Backward    ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,3368,3369
+0036,@,LP1 For-Backward    ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,3370,3371
+0037,@,LP1 For-Backward    ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,3372,3373
+0038,@,LP1 For-Backward    ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,3374,3375
+0039,@,LP1 For-Backward    ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,3376,3377
+0040,@,LP1 For-Backward    ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,3378,3379
+0041,@,LP1 For-Backward    ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,3380,3381
+0042,@,LP1 For-Backward    ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,3382,3383
+0043,@,LP1 For-Backward    ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,3384,3385
+0044,@,LP1 For-Backward    ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,3386,3387
+0045,@,LP1 For-Backward    ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,3388,3389
+;
+; 20 axis acceleration and deceleration time
+;
+0046, ,LP1 For-Backward    ,Ac/Deceleration time,Ac/Deceleration time          ,msec            ,0,0,00000001,00000500,0,3390,3391
+0047,@,LP1 For-Backward    ,                    ,                              ,                ,0,0,00000000,00000000,0,3392,3393
+0048,@,LP1 For-Backward    ,                    ,                              ,                ,0,0,00000000,00000000,0,3394,3395
+0049,@,LP1 For-Backward    ,                    ,                              ,                ,0,0,00000000,00000000,0,3396,3397
+0050,@,LP1 For-Backward    ,                    ,                              ,                ,0,0,00000000,00000000,0,3398,3399
+;

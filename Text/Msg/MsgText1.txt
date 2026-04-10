@@ -1,0 +1,33 @@
+;------------------------------------------------------------------------------------------
+;
+;   Monitor System
+;
+;	File name : MsgText1.txt
+;
+;     	Convert-Date	: 2009/01/20 15:00:00
+;     			: 2009/12/21 K.Goto
+;			: 2011/06/14 "No50" is used for port control messages K.Okutani
+;
+;------------------------------------------------------------------------------------------
+;	Item	A. Text ID
+;		B. Text: up to 80 half-characters
+;
+;        0         1         2         3         4         5         6         7
+;234,12345678901234567890123456789012345678901234567890123456789012345678901234567890
+;-A-,-------------------------------------------------B------------------------------
+0001,Access level is not selected.
+0002,Maintenance mode now. Turn off the "MAINTENANCE" key switch.
+0003,Not ready. Press the "READY" button on the main panel.
+0004,Stopped.
+0005,Wafers are popping out from the cassette1.
+0006,Wafers are popping out from the cassette2.
+0007,Please close glass collection door.
+0008,Please turn on the "CONTROL POWER" key switch.
+0010,Press the "AUTO" button. Change to auto mode.
+0011,The power supply of servo amp turns off.
+0012,Lot stop operating due to peel tape empty or full.
+0013,PC-PLC Communication error.Please press the Alarm reset button
+0050,Please press the OP.Access button on Load Port 1.
+0051,Please remove the cassette on Load Port 1
+0100,Particle Test Mode.
+0101,Measurement Mode.

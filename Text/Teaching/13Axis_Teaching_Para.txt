@@ -1,0 +1,87 @@
+;------------------------------------------------------------------------------------------
+;
+;   Monitor System
+;
+;	File name : 13Axis_Teaching_Para.txt
+;
+;	Convert-Date : 2015/09/18 00:00:00
+;
+;------------------------------------------------------------------------------------------
+;	Item	A. Device number
+;               B. Enabled or unenabled, @ = unenabled
+;               C. Group text: up to 20 half-characters
+;               D. Function text: up to 20 half-characters
+;               E. Name text: up to 30 half-characters
+;               F. Unit: up to 15 half-characters
+;         	G. Set value edit attribute: 0 = Can be modified, 1 = cannot be modified
+;          	H. Display attribute: 0 = always displayed, 1 = displayed by pass word input
+;          	I. Minimun value: Minimum valid setting value.
+;          	J. Maximum value: Maximum valid setting value.
+;         	K. Decimal number: 0 = 0000, 1 = 000.0,  2 = 00.00, 3 = 0.000, 4 = 00.0000
+;		   If the value is set to N, only the unit (D) is displayed, not the maximum value(H) and minimum value(G)
+;		L. The value of the PLC lower register(class D register)
+; 		M. Word: store wordsƒh
+;
+;          0         1     ,    0         1     ,    0         1         2     ,       0
+;234,1,12345678901234567890,12345678901234567890,123456789012345678901234567890,1234567890123456,1,1,12345678,12345678,1,1234,1234
+;-A-,B,---------C----------,---------D----------,--------------E---------------,-------F--------,G,H,----I---,----J---,K,--L-,--M-
+;
+; 13 axis position data
+;
+0001, ,Alignment up-down   ,Position data       ,Waiting position              ,mm              ,0,0,00000000,00006500,2,2700,2701
+0002, ,Alignment up-down   ,Position data       ,Frame suction position        ,mm              ,0,0,00000000,00006750,2,2702,2703
+0003, ,Alignment up-down   ,Position data       ,Rotate Enable position        ,mm              ,0,0,00000000,00006500,2,2704,2705
+0004, ,Alignment up-down   ,Position data       ,Measurement position          ,mm              ,0,0,00000000,00006500,2,2706,2707
+0005, ,Alignment up-down   ,Position data       ,Wafer ID read position        ,mm              ,0,0,00000000,00006500,2,2708,2709
+0006, ,Alignment up-down   ,Position data       ,Frame ID read position        ,mm              ,0,0,00000000,00006500,2,2710,2711
+0007,@,Alignment up-down   ,Position data       ,                              ,                ,0,0,00000000,00000000,0,2712,2713
+0008,@,Alignment up-down   ,Position data       ,                              ,                ,0,0,00000000,00000000,0,2714,2715
+0009,@,Alignment up-down   ,Position data       ,                              ,                ,0,0,00000000,00000000,0,2716,2717
+0010,@,Alignment up-down   ,Position data       ,                              ,                ,0,0,00000000,00000000,0,2718,2719
+0011,@,Alignment up-down   ,Position data       ,                              ,                ,0,0,00000000,00000000,0,2720,2721
+0012,@,Alignment up-down   ,Position data       ,                              ,                ,0,0,00000000,00000000,0,2722,2723
+0013,@,Alignment up-down   ,Position data       ,                              ,                ,0,0,00000000,00000000,0,2724,2725
+0014,@,Alignment up-down   ,Position data       ,                              ,                ,0,0,00000000,00000000,0,2726,2727
+0015,@,Alignment up-down   ,Position data       ,                              ,                ,0,0,00000000,00000000,0,2728,2729
+0016,@,Alignment up-down   ,Position data       ,                              ,                ,0,0,00000000,00000000,0,2730,2731
+0017,@,Alignment up-down   ,Position data       ,                              ,                ,0,0,00000000,00000000,0,2732,2733
+0018,@,Alignment up-down   ,Position data       ,                              ,                ,0,0,00000000,00000000,0,2734,2735
+0019,@,Alignment up-down   ,Position data       ,                              ,                ,0,0,00000000,00000000,0,2736,2737
+0020,@,Alignment up-down   ,Position data       ,                              ,                ,0,0,00000000,00000000,0,2738,2739
+0021,@,Alignment up-down   ,Position data       ,Prohibition of use            ,                ,0,0,00000000,00000000,0,2740,2741
+0022,@,Alignment up-down   ,Position data       ,Prohibition of use            ,                ,0,0,00000000,00000000,0,2742,2743
+0023,@,Alignment up-down   ,Position data       ,Prohibition of use            ,                ,0,0,00000000,00000000,0,2744,2745
+0024,@,Alignment up-down   ,Position data       ,Prohibition of use            ,                ,0,0,00000000,00000000,0,2746,2747
+0025,@,Alignment up-down   ,Position data       ,Prohibition of use            ,                ,0,0,00000000,00000000,0,2748,2749
+;
+; 13 axis speed data
+;
+0026, ,Alignment up-down   ,Speed data          ,Waiting pos speed             ,mm/sec          ,0,0,00000001,00010000,2,2750,2751
+0027, ,Alignment up-down   ,Speed data          ,Frame suction pos speed       ,mm/sec          ,0,0,00000001,00010000,2,2752,2753
+0028, ,Alignment up-down   ,Speed data          ,Rotate Enable pos speed       ,mm/sec          ,0,0,00000001,00010000,2,2754,2755
+0029, ,Alignment up-down   ,Speed data          ,Measurement pos speed         ,mm/sec          ,0,0,00000001,00010000,2,2756,2757
+0030, ,Alignment up-down   ,Speed data          ,Wafer ID read pos speed       ,mm/sec          ,0,0,00000001,00010000,2,2758,2759
+0031, ,Alignment up-down   ,Speed data          ,Frame ID read pos speed       ,mm/sec          ,0,0,00000001,00010000,2,2760,2761
+0032,@,Alignment up-down   ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,2762,2763
+0033,@,Alignment up-down   ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,2764,2765
+0034,@,Alignment up-down   ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,2766,2767
+0035,@,Alignment up-down   ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,2768,2769
+0036,@,Alignment up-down   ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,2770,2771
+0037,@,Alignment up-down   ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,2772,2773
+0038,@,Alignment up-down   ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,2774,2775
+0039,@,Alignment up-down   ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,2776,2777
+0040,@,Alignment up-down   ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,2778,2779
+0041,@,Alignment up-down   ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,2780,2781
+0042,@,Alignment up-down   ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,2782,2783
+0043,@,Alignment up-down   ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,2784,2785
+0044,@,Alignment up-down   ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,2786,2787
+0045,@,Alignment up-down   ,Speed data          ,                              ,                ,0,0,00000000,00000000,0,2788,2789
+;
+; 13 axis acceleration and deceleration time
+;
+0046, ,Alignment up-down   ,Acceleration time   ,Acceleration time             ,msec            ,0,0,00000001,00009999,0,2790,2791
+0047, ,Alignment up-down   ,Deceleration time   ,Deceleration time             ,msec            ,0,0,00000001,00009999,0,2792,2793
+0048,@,Alignment up-down   ,                    ,                              ,                ,0,0,00000000,00000000,0,2794,2795
+0049,@,Alignment up-down   ,                    ,                              ,                ,0,0,00000000,00000000,0,2796,2797
+0050,@,Alignment up-down   ,                    ,                              ,                ,0,0,00000000,00000000,0,2798,2799
+;

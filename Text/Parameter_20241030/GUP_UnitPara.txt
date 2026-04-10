@@ -1,0 +1,46 @@
+	;------------------------------------------------------------------------------------------
+;
+;   Monitor System
+;
+;       File name : GUP_UnitPara.txt
+;
+;	Convert-Date : 2013/11/14 00:00:00
+;
+;------------------------------------------------------------------------------------------
+;	Item	A. Device number
+;               B. Enabled or unenabled, @ = unenabled
+;               C. Loop text: up to 20 half-characters
+;               D. Name text: up to 50 half-characters
+;               E. Unit: up to 15 half-characters
+;         	F. Set value edit attribute: 0 = Can be modified, 1 = cannot be modified
+;          	G. Display attribute: 0 = always displayed, 1 = displayed by pass word input
+;          	H. Minimun value: Minimum valid setting value.
+;          	I. Maximum value: Maximum valid setting value.
+;         	J. Decimal number: 0 = 0000, 1 = 000.0,  2 = 00.00, 3 = 0.000, 4 = 00.0000
+;		   If the value is set to N, only the unit (D) is displayed, not the maximum value(H) and minimum value(G)
+;		K. The value of the PLC lower register(class D register)
+; 		L. Word: store words
+;
+;          0         1     ,    0         1         2         3         4     ,       0
+;234,1,12345678901234567890,12345678901234567890123456789012345678901234567890,123456789012345,1,1,12345678,12345678,1,12345,12
+;-A-,B,---------C----------,-------------------D------------------------------,-------E-------,F,G,----H---,----I---,J,--K--,-L
+0001, ,GUP_Unit Parameter  ,Cassette Slot Pitch                               ,mm             ,0,0,00000000,00002000,2,22865,01
+0002, ,GUP_Unit Parameter  ,Cassette Slot Numbers                             ,slots          ,0,0,00000001,00000050,0,22866,01
+0003,@,GUP_Unit Parameter  ,Glass stack mode(0=no use 1=use)                  ,               ,0,0,00000000,00000001,0,22867,01
+0004,@,GUP_Unit Parameter  ,Glass stack (0=bottom to top 1=top to bottom)     ,               ,0,0,00000000,00000001,0,22868,01
+0005,@,GUP_Unit Parameter  ,Glass LTHC side select(0=Up 1=Down)               ,               ,0,0,00000000,00000001,0,22869,01
+0006,@,GUP_Unit Parameter  ,[Cassette] Lower Space                            ,mm             ,0,0,00000000,00000500,2,22870,01
+0007,@,GUP_Unit Parameter  ,[Cassette] Upper Space                            ,mm             ,0,0,00000000,00000500,2,22871,01
+0008,@,GUP_Unit Parameter  ,[Cassette] Backward Space                         ,mm             ,0,0,00002000,00005000,1,22872,01
+0009,@,GUP_Unit Parameter  ,                                                  ,               ,0,0,00000000,00009999,0,22873,01
+0010,@,GUP_Unit Parameter  ,                                                  ,               ,0,0,00000000,00000010,0,22874,01
+0011,@,GUP_Unit Parameter  ,[G-AL] Upper Space                                ,mm             ,0,0,00000000,00000500,2,22875,01
+0012,@,GUP_Unit Parameter  ,[G-AL] Backward Space                             ,mm             ,0,0,00002000,00005000,1,22876,01
+0013,@,GUP_Unit Parameter  ,                                                  ,               ,0,0,00000000,00001000,0,22877,01
+0014,@,GUP_Unit Parameter  ,                                                  ,               ,0,0,00000000,00001000,0,22878,01
+0015,@,GUP_Unit Parameter  ,                                                  ,               ,0,0,00000000,00001000,0,22879,01
+0016,@,GUP_Unit Parameter  ,[G-TMP] Lower Space                               ,mm             ,0,0,00000000,00000500,2,22880,01
+0017,@,GUP_Unit Parameter  ,[G-TMP] Upper Space                               ,mm             ,0,0,00000000,00000500,2,22881,01
+0018,@,GUP_Unit Parameter  ,[G-TMP] Backward Space                            ,mm             ,0,0,00002000,00005000,1,22882,01
+0019,@,GUP_Unit Parameter  ,                                                  ,               ,0,0,00000000,00001000,0,22883,01
+0020,@,GUP_Unit Parameter  ,                                                  ,               ,0,0,00000000,00001000,0,22884,01

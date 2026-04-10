@@ -1,0 +1,41 @@
+;------------------------------------------------------------------------------------------
+;
+;   Monitor System
+;
+;       File name : Eq_Para.txt
+;
+;     	Convert-Date : 2010/09/21 00:00:00
+;
+;------------------------------------------------------------------------------------------
+;	Item	A. Device number
+;               B. Enabled or unenabled, @ = unenabled
+;               C. Group text: up to 20 half-characters
+;               D. Name text: up to 50 half-characters
+;               E. Unit: up to 15 half-characters
+;         	F. Set value edit attribute: 0 = Can be modified, 1 = cannot be modified
+;          	G. Display attribute: 0 = always displayed, 1 = displayed by pass word input
+;          	H. Minimun value: Minimum valid setting value.
+;          	I. Maximum value: Maximum valid setting value.
+;         	J. Decimal number: 0 = 0000, 1 = 000.0,  2 = 00.00, 3 = 0.000, 4 = 00.0000
+;		   If the value is set to N, only the unit (D) is displayed, not the maximum value(H) and minimum value(G)
+;		K. The value of the PLC lower register(class D register)
+; 		L. Word: store words
+;
+;          0         1     ,    0         1         2         3         4     ,       0
+;234,1,12345678901234567890,12345678901234567890123456789012345678901234567890,123456789012345,1,1,12345678,12345678,1,1234,12
+;-A-,B,---------C----------,-------------------D------------------------------,-------E-------,F,G,----H---,----I---,J,--K-,-L
+0001, ,Equipment constant  ,Table select(0:both 1:TT1 2:TT2)                  ,               ,0,0,00000000,00000002,0,1364,01
+0002, ,Equipment constant  ,TR Normal Speed                                   ,%              ,0,0,00000001,00000099,0,1365,01
+0003, ,Equipment constant  ,TR Load/Unload Speed                              ,%              ,0,0,00000001,00000099,0,1366,01
+0004, ,Equipment constant  ,TR 1Step Motion Speed                             ,%              ,0,0,00000001,00000099,0,1367,01
+0005,@,Equipment constant  ,Chuck Table Loading Offset X                      ,mm             ,0,0,-0000200,00000200,2,1368,02
+0006,@,Equipment constant  ,Chuck Table Loading Offset Y                      ,mm             ,0,0,-0000200,00000200,2,1370,02
+0007,@,Equipment constant  ,Distance (Peel Bar Edge to Roller Top)            ,mm             ,0,0,00000000,00007000,2,1372,02
+0008,@,Equipment constant  ,Peeling tape total length                         ,M              ,0,0,00000000,00050000,1,1374,02
+0009, ,Equipment constant  ,25-Slot Cassette Slot Pitch                       ,mm             ,0,0,00001000,00200000,3,1376,02
+0010, ,Equipment constant  ,Frame Thickness                                   ,mm             ,0,0,00000000,00000500,2,1378,02
+0011,@,Equipment constant  ,Warning Count of Peeling Counter                  ,               ,0,0,00000000,00009999,0,1380,02
+0012, ,Equipment constant  ,Alignment Centering Times                         ,               ,0,0,00000000,00000003,0,1382,02
+0013, ,Equipment constant  ,Laser power low limit (0=No use)                  ,W              ,0,0,00000000,00004000,2,1384,02
+0014, ,Equipment constant  ,Glass Demount Failed Auto Retry Times             ,               ,0,0,00000000,00000010,0,1325,01
+0015,@,Equipment constant  ,glass demounter torque critical value             ,T              ,0,0,00000000,00009999,1,1326,01

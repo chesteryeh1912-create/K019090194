@@ -1,0 +1,410 @@
+; --------------------------------------------------------------------------------
+;
+; SEMI Session Configuration file.
+;
+; Create: 2009/02/19 By SEMILIB.zfunCreateConfigFile
+;  Moify: ----/--/--
+;
+; --------------------------------------------------------------------------------
+
+[SESSION]
+
+; Common Setting.
+NAME,FDM1                               ; Session name.
+EqMDLN,12001D                           ; Model Name.
+EqSOFTREV,REV1.0                        ; Software Revision.
+TYPE,True                               ; Connect media. False:SECS True:HSMS
+CYCLE,50                                ; Process clock. 1ms to 1000ms (Recommend 50ms)
+SESSIONID,0                             ; Session/Device ID. 0x0000 to 0x7FFF
+T3,45000                                ; Reply timer (T3). 1000ms to 120000ms (Recommend 45000ms)
+T9,45000                                ; Conversation timer (T9). 0ms to 86400000ms (0:OFF)
+OPENTRANSACTION,0                       ; Open transaction countlimit. 0 to 32767 (0:Free)
+SDINTERLEAVE,False                      ; To host interleave inhibit. False:Permit True:Inhibit
+HISTORYSW,True                          ; Message history write switch. False:OFF True:ON
+HISTORYPATH,D:\Scientech\K019090194\Logs\MonitorSystem\HostLogs\His     ; Message history write rootpath. (ex. d:\History\Host )
+HISTORYDAY,30                           ; Message history remain day count. 0 to 32767 (0:Free)
+
+; DLL Debug Log Setting.
+DLOGENABLE,True                         ; For debug use only.
+DLOGPATH,D:\Scientech\K019090194\Logs\MonitorSystem\HostLogs\Dll                     ; ^
+DLOGSIZE,0                              ; ^
+DLOGHIS,7                               ; ^
+
+; BIN Debug Log Setting.
+BLOGENABLE,True                         ; For debug use only.
+BLOGPATH,D:\Scientech\K019090194\Logs\MonitorSystem\HostLogs\Bin                     ; ^
+BLOGSIZE,0                              ; ^
+BLOGHIS,7                               ; ^
+
+; TEXT Debug Log Setting.
+TLOGENABLE,True                         ; For debug use only.
+TLOGPATH,D:\Scientech\K019090194\Logs\MonitorSystem\HostLogs\Text                    ; ^
+TLOGSIZE,0                              ; ^
+TLOGHIS,30                               ; ^
+
+; SECS Setting.
+SERIALPORT,1                            ; SECS Communication port. 1 to 25
+BPS,9600                                ; Baud rate. 300,1200,2400,4800,9600 and 19200 (19200 is optional value in the SEMI standard.)
+CHARBIT,8                               ; Deta length bit. 7 or 8 (This value is 8 in the SEMI standard.)
+STOPBIT,1                               ; Stop bit. 1 or 2 (This value is 1 in the SEMI standard.)
+PARITYBIT,0                             ; Parity bit. 0:Non 1:Odd 2:Even (This value is 0 in the SEMI standard.)
+DIRECTION,False                         ; Terminal type. False:Equipment True:Host (This terminal is Equipment.)
+MODE,True                               ; Master or Slave. False:Master True:Slave (Recommended value in equipment is master.)
+T1,500                                  ; Charactor timer (T1). 100ms to 10000ms (Recommend 500ms)
+T2,10000                                ; Protcol timer (T2). 200ms to 25000ms (Recommend 10000ms)
+T4,45000                                ; Block timer (T4). 1000ms to 120000ms (This value recommends the same value as T3.)
+RTY,3                                   ; Retry count limit. 0 to 31 (Recommend 3)
+
+; HSMS Setting.
+CONNECT,True                            ; Terminal type. False:Active True:Passive (Recommended value in equipment is active.)
+; LOCALIP,                                ; Local Tcp/Ip setting. Writes blank or IP address. (ex. 127.0.0.1:5000)
+;REMOTEIP,172.16.204.150:5000            ; Remote Tcp/Ip setting. Writes blank or IP address. (ex. 127.0.0.1:5000)
+; REMOTEIP,                            ; Remote Tcp/Ip setting. Writes blank or IP address. (ex. 127.0.0.1:5000)
+INIT,2                                  ; Boot Connect type. (0:Standby 1:Connect 2:Select)
+BRAKE,2                                 ; Disconnect after connect type. (0:Standby 1:Connect 2:Select)
+TCP,10000                               ; Connection timer. 0ms to 240000ms (0ms:Free This function is not defined in the SEMI standard.)
+T5,10000                                ; Connect separate timer. 1000ms to 240000ms (Recommend 10000ms)
+T6,5000                                 ; Control transaction timer. 1000ms to 240000ms (Recommend 5000ms)
+T7,10000                                ; Not selected timer. 1000ms to 240000ms (Recommend 10000ms)
+T8,5000                                 ; Charactor timer. 1000ms to 240000ms (Recommend 5000ms)
+TLK,0                                   ; Link check timer. 0ms to 86400000ms (0:OFF)
+
+; End of configuration file.
+; LOCALIP,                                ; Terminal type. False:Active True:Passive (Recommended value in equipment is active.)
+;LOCALIP,172.16.204.118:5000 
+;
+LOCALIP,10.56.172.166:5000   
+;LOCALIP,10.56.172.166:5000
+REMOTEIP,0.0.0.0:5000       
+EqMDLN,12001D
+EqSOFTREV,REV3.3
+EqMDLN,12001D
+EqSOFTREV,REV3.3
+EqMDLN,12001D
+EqSOFTREV,REV1.0
+EqMDLN,12001D
+EqSOFTREV,REV1.0
+EqMDLN,12001D
+EqSOFTREV,REV1.0
+EqMDLN,12001D
+EqSOFTREV,REV1.0
+EqMDLN,12001D
+EqSOFTREV,REV1.0
+EqMDLN,12001D
+EqSOFTREV,REV1.0
+EqMDLN,12001D
+EqSOFTREV,REV1.0
+EqMDLN,12001D
+EqSOFTREV,1.0.181026
+EqMDLN,12001D
+EqSOFTREV,1.0.181101
+EqMDLN,12001D
+EqSOFTREV,1.0.181101
+EqMDLN,12001D
+EqSOFTREV,1.0.181113
+EqMDLN,12001D
+EqSOFTREV,1.0.181113
+EqMDLN,12001D
+EqSOFTREV,1.0.181113
+EqMDLN,12001D
+EqSOFTREV,1.0.181113
+EqMDLN,12001D
+EqSOFTREV,1.0.181114
+EqMDLN,12001D
+EqSOFTREV,1.0.181114
+EqMDLN,12001D
+EqSOFTREV,1.0.181116
+EqMDLN,12001D
+EqSOFTREV,1.0.181116
+EqMDLN,12001D
+EqSOFTREV,1.0.181116
+EqMDLN,12001D
+EqSOFTREV,1.0.181129
+EqMDLN,12001D
+EqSOFTREV,1.0.181129
+EqMDLN,12001D
+EqSOFTREV,1.0.181129
+EqMDLN,12001D
+EqSOFTREV,1.0.181129
+EqMDLN,12001D
+EqSOFTREV,1.0.181129
+EqMDLN,12001D
+EqSOFTREV,1.0.181129
+EqMDLN,12001D
+EqSOFTREV,1.0.181129
+EqMDLN,12001D
+EqSOFTREV,1.0.181129
+EqMDLN,12001D
+EqSOFTREV,1.0.181129
+EqMDLN,12001D
+EqSOFTREV,1.0.181129
+EqMDLN,12001D
+EqSOFTREV,1.0.181129
+EqMDLN,12001D
+EqSOFTREV,1.0.181129
+EqMDLN,12001D
+EqSOFTREV,1.0.181129
+EqMDLN,12001D
+EqSOFTREV,1.0.181129
+EqMDLN,12001D
+EqSOFTREV,1.0.181129
+EqMDLN,12001D
+EqSOFTREV,1.0.181129
+EqMDLN,12001D
+EqSOFTREV,1.0.181129
+EqMDLN,12001D
+EqSOFTREV,1.0.181129
+EqMDLN,12001D
+EqSOFTREV,1.0.181129
+EqMDLN,12001D
+EqSOFTREV,1.0.181129
+EqMDLN,12001D
+EqSOFTREV,1.0.181210
+EqMDLN,12001D
+EqSOFTREV,1.0.181210
+EqMDLN,12001D
+EqSOFTREV,1.0.181210
+EqMDLN,12001D
+EqSOFTREV,1.0.181214
+EqMDLN,12001D
+EqSOFTREV,1.0.181214
+EqMDLN,12001D
+EqSOFTREV,1.0.181214
+EqMDLN,12001D
+EqSOFTREV,1.0.181218
+EqMDLN,12001D
+EqSOFTREV,1.0.181219
+EqMDLN,12001D
+EqSOFTREV,1.0.181219
+EqMDLN,12001D
+EqSOFTREV,1.0.181219
+EqMDLN,12001D
+EqSOFTREV,1.0.181219
+EqMDLN,12001D
+EqSOFTREV,1.0.181221
+EqMDLN,12001D
+EqSOFTREV,1.0.181225
+EqMDLN,12001D
+EqSOFTREV,1.0.181225
+EqMDLN,12001D
+EqSOFTREV,1.0.181225
+EqMDLN,12001D
+EqSOFTREV,1.0.181225
+EqMDLN,12001D
+EqSOFTREV,1.0.181225
+EqMDLN,12001D
+EqSOFTREV,1.0.200217
+EqMDLN,12001D
+EqSOFTREV,1.0.200217
+EqMDLN,12001D
+EqSOFTREV,1.0.200217
+EqMDLN,12001D
+EqSOFTREV,1.0.200217
+EqMDLN,12001D
+EqSOFTREV,1.0.200217
+EqMDLN,12001D
+EqSOFTREV,1.0.200217
+EqMDLN,12001D
+EqSOFTREV,1.0.200217
+EqMDLN,12001D
+EqSOFTREV,1.0.200224
+EqMDLN,12001D
+EqSOFTREV,1.0.200224
+EqMDLN,12001D
+EqSOFTREV,1.0.200224
+EqMDLN,12001D
+EqSOFTREV,1.0.200224
+EqMDLN,12001D
+EqSOFTREV,1.0.200224
+EqMDLN,12001D
+EqSOFTREV,1.0.200224
+EqMDLN,12001D
+EqSOFTREV,1.0.200224
+EqMDLN,12001D
+EqSOFTREV,1.0.200224
+EqMDLN,12001D
+EqSOFTREV,1.0.201223
+EqMDLN,12001D
+EqSOFTREV,1.0.201223
+EqMDLN,12001D
+EqSOFTREV,1.0.201223
+EqMDLN,12001D
+EqSOFTREV,1.0.201223
+EqMDLN,12001D
+EqSOFTREV,1.0.201223
+EqMDLN,12001D
+EqSOFTREV,1.0.201223
+EqMDLN,12001D
+EqSOFTREV,1.0.210706
+EqMDLN,12001D
+EqSOFTREV,1.0.210707
+EqMDLN,12001D
+EqSOFTREV,1.0.210707
+EqMDLN,12001D
+EqSOFTREV,1.0.210707
+EqMDLN,12001D
+EqSOFTREV,1.0.210707
+EqMDLN,12001D
+EqSOFTREV,1.0.210707
+EqMDLN,12001D
+EqSOFTREV,1.0.210707
+EqMDLN,12001D
+EqSOFTREV,1.0.210707
+EqMDLN,12001D
+EqSOFTREV,1.0.210707
+EqMDLN,12001D
+EqSOFTREV,1.0.210707
+EqMDLN,12001D
+EqSOFTREV,1.0.210707
+EqMDLN,12001D
+EqSOFTREV,1.0.210707
+EqMDLN,12001D
+EqSOFTREV,1.0.210707
+EqMDLN,12001D
+EqSOFTREV,1.0.210707
+EqMDLN,12001D
+EqSOFTREV,1.0.210707
+EqMDLN,12001D
+EqSOFTREV,1.0.210707
+EqMDLN,12001D
+EqSOFTREV,1.0.210707
+EqMDLN,12001D
+EqSOFTREV,1.0.210707
+EqMDLN,12001D
+EqSOFTREV,1.0.210707
+EqMDLN,12001D
+EqSOFTREV,1.0.210707
+EqMDLN,12001D
+EqSOFTREV,1.0.210707
+EqMDLN,12001D
+EqSOFTREV,1.0.210707
+EqMDLN,12001D
+EqSOFTREV,1.0.210707
+EqMDLN,12001D
+EqSOFTREV,1.0.210707
+EqMDLN,12001D
+EqSOFTREV,1.0.210707
+EqMDLN,12001D
+EqSOFTREV,1.0.210707
+EqMDLN,12001D
+EqSOFTREV,1.0.210707
+EqMDLN,12001D
+EqSOFTREV,1.0.210707
+EqMDLN,12001D
+EqSOFTREV,1.0.210707
+EqMDLN,12001D
+EqSOFTREV,1.0.210707
+EqMDLN,12001D
+EqSOFTREV,1.0.210707
+EqMDLN,12001D
+EqSOFTREV,1.0.210707
+EqMDLN,12001D
+EqSOFTREV,1.0.210727
+EqMDLN,12001D
+EqSOFTREV,1.0.210727
+EqMDLN,12001D
+EqSOFTREV,1.0.210727
+EqMDLN,12001D
+EqSOFTREV,1.0.210727
+EqMDLN,12001D
+EqSOFTREV,1.0.210727
+EqMDLN,12001D
+EqSOFTREV,1.0.210727
+EqMDLN,12001D
+EqSOFTREV,1.0.210727
+EqMDLN,12001D
+EqSOFTREV,1.0.210727
+EqMDLN,12001D
+EqSOFTREV,1.0.210727
+EqMDLN,12001D
+EqSOFTREV,1.0.210727
+EqMDLN,12001D
+EqSOFTREV,1.0.210727
+EqMDLN,12001D
+EqSOFTREV,1.0.210811
+EqMDLN,12001D
+EqSOFTREV,1.0.210811
+EqMDLN,12001D
+EqSOFTREV,1.0.210811
+EqMDLN,12001D
+EqSOFTREV,1.0.210811
+EqMDLN,12001D
+EqSOFTREV,1.0.210811
+EqMDLN,12001D
+EqSOFTREV,1.0.210811
+EqMDLN,12001D
+EqSOFTREV,1.0.210811
+EqMDLN,12001D
+EqSOFTREV,1.0.210811
+EqMDLN,12001D
+EqSOFTREV,1.0.210811
+EqMDLN,12001D
+EqSOFTREV,1.0.210811
+EqMDLN,12001D
+EqSOFTREV,1.0.210811
+EqMDLN,12001D
+EqSOFTREV,1.0.210816
+EqMDLN,12001D
+EqSOFTREV,1.0.210816
+EqMDLN,12001D
+EqSOFTREV,1.0.210816
+EqMDLN,12001D
+EqSOFTREV,1.0.210816
+EqMDLN,12001D
+EqSOFTREV,1.0.210816
+EqMDLN,12001D
+EqSOFTREV,1.0.210816
+EqMDLN,12001D
+EqSOFTREV,1.0.230109
+EqMDLN,12001D
+EqSOFTREV,1.0.230109
+EqMDLN,12001D
+EqSOFTREV,1.0.230109
+EqMDLN,12001D
+EqSOFTREV,1.0.230109
+EqMDLN,12001D
+EqSOFTREV,1.0.230109
+EqMDLN,12001D
+EqSOFTREV,1.0.230109
+EqMDLN,12001D
+EqSOFTREV,1.0.230109
+EqMDLN,12001D
+EqSOFTREV,1.0.230109
+EqMDLN,12001D
+EqSOFTREV,1.0.230109
+EqMDLN,12001D
+EqSOFTREV,1.0.230109
+EqMDLN,12001D
+EqSOFTREV,1.0.230109
+EqMDLN,12001D
+EqSOFTREV,1.0.230109
+EqMDLN,12001D
+EqSOFTREV,1.0.230109
+EqMDLN,12001D
+EqSOFTREV,1.0.230109
+EqMDLN,12001D
+EqSOFTREV,1.0.230109
+EqMDLN,12001D
+EqSOFTREV,1.0.230109
+EqMDLN,12001D
+EqSOFTREV,1.0.230109
+EqMDLN,12001D
+EqSOFTREV,1.0.230109
+EqMDLN,12001D
+EqSOFTREV,1.0.230109
+EqMDLN,12001D
+EqSOFTREV,1.0.230109
+EqMDLN,12001D
+EqSOFTREV,1.0.230109
+EqMDLN,12001D
+EqSOFTREV,1.0.230109
+EqMDLN,12001D
+EqSOFTREV,1.0.230109
+EqMDLN,12001D
+EqSOFTREV,1.0.230109
+EqMDLN,12001D
+EqSOFTREV,1.0.230109
+EqMDLN,12001D
+EqSOFTREV,1.0.230109
+EqMDLN,12001D
+EqSOFTREV,1.0.230109

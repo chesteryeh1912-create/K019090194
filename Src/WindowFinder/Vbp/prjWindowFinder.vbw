@@ -1,0 +1,5 @@
+frmMain = 22, 29, 770, 612, C, 66, 87, 814, 670, C
+modEnumWindow = 88, 116, 836, 699, C
+OpalClass = 88, 116, 836, 698, C
+StringListClass = 44, 58, 792, 640, C
+IniFileCtrl = 132, 174, 880, 756, C
